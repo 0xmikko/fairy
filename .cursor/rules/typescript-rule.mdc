@@ -1,0 +1,5 @@
+---
+alwaysApply: true
+---
+This projecty use typescript, try to avoid any as any cost. Bun is a package manager, do not try to use alternative ones like npm, yearn or pnpm.
+ALWAYS put needed imports in the beging of file.
