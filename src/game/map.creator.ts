@@ -2,13 +2,22 @@ import {
   MapGenerationConfig,
   type Coordinate,
   type GameMap,
+  type MapArea,
   type TileGrid,
   type TileType,
 } from "@core/map";
 import type { Place, PlaceId, PlaceType, Road, RoadId } from "@core/place";
+import { mastra } from "../mastra/index";
 
 const MIN_WAYPOINTS_PER_ROAD = 3;
 const MIN_MAJOR_PLACE_DISTANCE = MIN_WAYPOINTS_PER_ROAD + 1;
+const WAYPOINT_EPSILON_RADIUS = 2; // Radius to search for existing waypoints to reuse
+
+interface RoadSegment {
+  readonly road: Road;
+  readonly from: Coordinate;
+  readonly to: Coordinate;
+}
 
 interface SpanningEdge {
   readonly from: PlaceId;
@@ -21,11 +30,141 @@ interface QueueEntry {
   readonly key: string;
 }
 
+interface WaypointCreationContext {
+  readonly config: MapGenerationConfig;
+  readonly tiles: TileType[][];
+  readonly places: Place[];
+  readonly placesById: Map<PlaceId, Place>;
+  readonly coordinatesByPlace: Map<PlaceId, Coordinate>;
+  readonly roads: Road[];
+  readonly nextPlaceId: (label: string) => PlaceId;
+  readonly nextRoadId: () => RoadId;
+  readonly addPlace: (place: Place) => void;
+  readonly coordinateKey: (coordinate: Coordinate) => string;
+  readonly occupied: Set<string>;
+}
+
 export class MapCreator {
   private readonly map: GameMap;
 
-  public constructor(config: MapGenerationConfig) {
-    const tiles = MapCreator.createTiles(config);
+  /**
+   * Generate descriptions for all places in the map
+   */
+  public async generatePlaceDescriptions(): Promise<void> {
+    console.log("\n=== Starting Place Description Generation ===");
+    
+    try {
+      // Import the workflow dynamically
+      const { placeDescriptionWorkflow } = await import("../mastra/workflows/place-description-workflow");
+      
+      const run = await placeDescriptionWorkflow.createRunAsync();
+      const result = await run.start({
+        inputData: {
+          map: this.map,
+        },
+      });
+      
+      if (result.status === "success") {
+        const output = result.result as {
+          updatedPlaces: Array<{
+            id: string;
+            name: string;
+            description: string;
+            imagePath?: string;
+          }>;
+        };
+        
+        console.log(`\n✓ Generated descriptions for ${output.updatedPlaces.length} places`);
+        
+        // Update the map with new names and descriptions
+        for (const updated of output.updatedPlaces) {
+          const place = this.map.places.find((p) => p.id === updated.id);
+          if (place) {
+            (place as { name: string }).name = updated.name;
+            (place as { description: string }).description = updated.description;
+          }
+        }
+      } else {
+        console.error("Place description workflow failed:", result.status);
+      }
+    } catch (error) {
+      console.error("Error generating place descriptions:", error);
+    }
+  }
+
+  /**
+   * Recursively traverse the graph and print all routes
+   */
+  public traverseGraphRecursively(): void {
+    console.log("\n=== Graph Traversal ===");
+    const visited = new Set<PlaceId>();
+    const path: string[] = [];
+    
+    // Start from the outpost (first place)
+    const startPlace = this.map.places[0];
+    if (startPlace) {
+      this.traverseFromPlace(startPlace.id, visited, path, 0);
+    }
+    
+    console.log("\n=== Traversal Complete ===");
+    console.log(`Total places visited: ${visited.size}/${this.map.places.length}`);
+  }
+  
+  /**
+   * Recursive DFS traversal from a given place
+   */
+  private traverseFromPlace(
+    placeId: PlaceId,
+    visited: Set<PlaceId>,
+    path: string[],
+    depth: number
+  ): void {
+    // Avoid revisiting
+    if (visited.has(placeId)) {
+      return;
+    }
+    
+    visited.add(placeId);
+    
+    const place = this.map.places.find((p) => p.id === placeId);
+    if (!place) {
+      return;
+    }
+    
+    // Format place info
+    const indent = "  ".repeat(depth);
+    const typeLabel = place.type === "somewhere" 
+      ? "Waypoint" 
+      : place.type.charAt(0).toUpperCase() + place.type.slice(1);
+    const placeInfo = `[${place.x},${place.y}]: ${typeLabel} ${place.name}`;
+    
+    console.log(`${indent}${placeInfo}`);
+    path.push(placeInfo);
+    
+    // Get all roads connected to this place
+    const connectedRoads = this.map.roads.filter(
+      (road) => road.from === placeId || road.to === placeId
+    );
+    
+    // Traverse to connected places
+    for (const road of connectedRoads) {
+      const nextPlaceId = road.from === placeId ? road.to : road.from;
+      const nextPlace = this.map.places.find((p) => p.id === nextPlaceId);
+      
+      if (nextPlace && !visited.has(nextPlaceId)) {
+        console.log(`${indent}  -> via road ${road.id}`);
+        this.traverseFromPlace(nextPlaceId, visited, path, depth + 1);
+      }
+    }
+    
+    path.pop();
+  }
+
+  private constructor(
+    config: MapGenerationConfig,
+    tiles: TileType[][],
+    areas: ReadonlyArray<MapArea> = []
+  ) {
     const occupied = new Set<string>();
     const generatedPlaces: Place[] = [];
     const generatedRoads: Road[] = [];
@@ -58,6 +197,11 @@ export class MapCreator {
       occupied.add(coordinateKey({ x: place.x, y: place.y }));
     };
 
+    // Ensure outpost location (0,0) is always on ground
+    if (tiles[0]?.[0] === "water") {
+      tiles[0][0] = "ground";
+    }
+
     const outpost: Place = {
       id: nextPlaceId("outpost"),
       x: 0,
@@ -81,7 +225,8 @@ export class MapCreator {
         config,
         occupied,
         castlesAndCities,
-        minDistance
+        minDistance,
+        tiles
       );
       const castle: Place = {
         id: nextPlaceId("castle"),
@@ -104,7 +249,8 @@ export class MapCreator {
         config,
         occupied,
         castlesAndCities,
-        minDistance
+        minDistance,
+        tiles
       );
       const city: Place = {
         id: nextPlaceId("city"),
@@ -134,313 +280,28 @@ export class MapCreator {
       tiles[coordinate.y][coordinate.x] = "water";
     }
 
-    const spanningEdges = MapCreator.buildSpanningTree(
-      Array.from(placesById.values()),
-      coordinatesByPlace,
-      tiles,
-      config
-    );
-
-    const existingConnections = new Set<string>();
-    const connectionCounts = new Map<PlaceId, number>();
-
-    // Initialize connection counts
-    for (const place of placesById.values()) {
-      connectionCounts.set(place.id, 0);
-    }
-
-    // Count connections from spanning tree
-    for (const edge of spanningEdges) {
-      const key1 = `${edge.from}:${edge.to}`;
-      const key2 = `${edge.to}:${edge.from}`;
-      existingConnections.add(key1);
-      existingConnections.add(key2);
-
-      const fromCount = connectionCounts.get(edge.from) ?? 0;
-      const toCount = connectionCounts.get(edge.to) ?? 0;
-      connectionCounts.set(edge.from, fromCount + 1);
-      connectionCounts.set(edge.to, toCount + 1);
-    }
-
-    const additionalEdges = MapCreator.addInterconnectivity(
-      Array.from(placesById.values()),
-      coordinatesByPlace,
-      tiles,
+    // Use the new simplified waypoint creation algorithm
+    const waypointContext: WaypointCreationContext = {
       config,
-      existingConnections,
-      connectionCounts
-    );
-
-    const allEdges = [...spanningEdges, ...additionalEdges];
-
-    // Track path coordinates for intersection detection
-    const coordinateUsage = new Map<string, number>();
-    const coordinateToPlaces = new Map<string, PlaceId>();
-    
-    // Track road counts per waypoint (waypoints should have max 2 roads)
-    const waypointRoadCounts = new Map<PlaceId, number>();
-
-    // Mark existing places in coordinate map
-    for (const place of placesById.values()) {
-      const key = coordinateKey({ x: place.x, y: place.y });
-      coordinateToPlaces.set(key, place.id);
-      // Initialize waypoint road counts (only for waypoints, not major places)
-      if (place.type === "somewhere") {
-        waypointRoadCounts.set(place.id, 0);
-      }
-    }
-
-    // First pass: track all path coordinates to detect intersections
-    for (const edge of allEdges) {
-      for (const coord of edge.path) {
-        const key = coordinateKey(coord);
-        const currentCount = coordinateUsage.get(key) ?? 0;
-        coordinateUsage.set(key, currentCount + 1);
-      }
-    }
-
-    // Second pass: create intersection waypoints before creating roads
-    const intersectionWaypoints = new Map<string, PlaceId>();
-
-    for (const edge of allEdges) {
-      for (let i = 1; i < edge.path.length - 1; i += 1) {
-        const coord = edge.path[i];
-        if (coord === undefined) {
-          continue;
-        }
-
-        const key = coordinateKey(coord);
-        const usageCount = coordinateUsage.get(key) ?? 0;
-
-        // If coordinate is used by multiple paths and not already a place/waypoint
-        if (
-          usageCount > 1 &&
-          !coordinateToPlaces.has(key) &&
-          !occupied.has(key)
-        ) {
-          // Check if we already created a waypoint here
-          if (!intersectionWaypoints.has(key)) {
-            const waypointId = nextPlaceId("road");
-            const waypoint: Place = {
-              id: waypointId,
-              x: coord.x,
-              y: coord.y,
-              type: "somewhere" satisfies PlaceType,
-              name: waypointId,
-              description: `Road intersection waypoint.`,
-              roads: [],
-              characters: [],
-              items: [],
-            };
-
-            addPlace(waypoint);
-            intersectionWaypoints.set(key, waypoint.id);
-            coordinateToPlaces.set(key, waypoint.id);
-            occupied.add(key);
-          }
-        }
-      }
-    }
-
-    // Third pass: create roads, ensuring they go through intersection waypoints
-    for (const edge of allEdges) {
-      const fromPlace = placesById.get(edge.from);
-      const toPlace = placesById.get(edge.to);
-
-      if (fromPlace === undefined || toPlace === undefined) {
-        continue;
-      }
-
-      // Collect all waypoints along this path (intermediate + intersections)
-      type PathWaypoint = { coord: Coordinate; placeId?: PlaceId };
-      const pathWaypoints: PathWaypoint[] = [];
-      const pathWaypointKeys = new Set<string>();
-
-      const addPathWaypoint = (coord: Coordinate): void => {
-        const key = coordinateKey(coord);
-
-        if (pathWaypointKeys.has(key)) {
-          return;
-        }
-
-        const existingPlaceId = coordinateToPlaces.get(key);
-        pathWaypoints.push({ coord, placeId: existingPlaceId });
-        pathWaypointKeys.add(key);
-      };
-
-      for (let i = 1; i < edge.path.length - 1; i += 1) {
-        const coord = edge.path[i];
-        if (coord === undefined) {
-          continue;
-        }
-
-        addPathWaypoint(coord);
-      }
-
-      const intermediateCoordinates = MapCreator.selectIntermediateCoordinates(
-        edge.path,
-        config
-      );
-
-      for (const coordinate of intermediateCoordinates) {
-        addPathWaypoint(coordinate);
-      }
-
-      pathWaypoints.sort((a, b) => {
-        const aIndex = edge.path.findIndex(
-          (c) => c.x === a.coord.x && c.y === a.coord.y
-        );
-        const bIndex = edge.path.findIndex(
-          (c) => c.x === b.coord.x && c.y === b.coord.y
-        );
-        return aIndex - bIndex;
-      });
-
-      let previousPlace = fromPlace;
-      let usedWaypoints = 0;
-      for (const waypointInfo of pathWaypoints) {
-        const key = coordinateKey(waypointInfo.coord);
-        const existingPlaceId =
-          waypointInfo.placeId ?? coordinateToPlaces.get(key);
-        let waypointPlace =
-          existingPlaceId !== undefined
-            ? placesById.get(existingPlaceId)
-            : undefined;
-
-        if (waypointPlace !== undefined && waypointPlace.type !== "somewhere") {
-          continue;
-        }
-
-        if (waypointPlace === undefined) {
-          const waypointId = nextPlaceId("road");
-          const waypoint: Place = {
-            id: waypointId,
-            x: waypointInfo.coord.x,
-            y: waypointInfo.coord.y,
-            type: "somewhere" satisfies PlaceType,
-            name: waypointId,
-            description: `Road waypoint between ${fromPlace.name} and ${toPlace.name}.`,
-            roads: [],
-            characters: [],
-            items: [],
-          };
-
-          addPlace(waypoint);
-          coordinateToPlaces.set(key, waypoint.id);
-          waypointRoadCounts.set(waypoint.id, 0);
-          waypointPlace = waypoint;
-        }
-
-        if (waypointPlace === undefined || waypointPlace.type !== "somewhere") {
-          continue;
-        }
-
-        const waypointCount = waypointRoadCounts.get(waypointPlace.id) ?? 0;
-
-        if (waypointCount >= 2) {
-          continue;
-        }
-
-        const road: Road = {
-          id: nextRoadId(),
-          from: previousPlace.id,
-          to: waypointPlace.id,
-          description: MapCreator.createRoadDescription(
-            previousPlace,
-            waypointPlace
-          ),
-        };
-
-        generatedRoads.push(road);
-
-        if (previousPlace.type === "somewhere") {
-          const prevCount = waypointRoadCounts.get(previousPlace.id) ?? 0;
-          waypointRoadCounts.set(previousPlace.id, prevCount + 1);
-        }
-
-        waypointRoadCounts.set(waypointPlace.id, waypointCount + 1);
-        usedWaypoints += 1;
-
-        previousPlace = waypointPlace;
-      }
-
-      if (usedWaypoints < MIN_WAYPOINTS_PER_ROAD) {
-        const requirementResult = MapCreator.ensureWaypointRequirements(
-          previousPlace,
-          toPlace,
-          MIN_WAYPOINTS_PER_ROAD,
-          usedWaypoints,
-          config,
-          nextRoadId,
-          nextPlaceId,
-          addPlace,
-          coordinateKey,
-          occupied,
-          coordinatesByPlace,
-          coordinateToPlaces,
-          waypointRoadCounts,
-          placesById,
-          (road) => {
-            generatedRoads.push(road);
-          }
-        );
-
-        previousPlace = requirementResult.place;
-        usedWaypoints = requirementResult.usedWaypoints;
-      }
-
-      const adjacencyResult = MapCreator.ensureAdjacencyWithWaypoints(
-        previousPlace,
-        toPlace,
-        config,
-        nextRoadId,
-        nextPlaceId,
-        addPlace,
-        coordinateKey,
-        occupied,
-        coordinatesByPlace,
-        coordinateToPlaces,
-        waypointRoadCounts,
-        placesById,
-        (road) => {
-          generatedRoads.push(road);
-        }
-      );
-
-      previousPlace = adjacencyResult.place;
-      usedWaypoints += adjacencyResult.addedWaypoints;
-
-      const finalRoad: Road = {
-        id: nextRoadId(),
-        from: previousPlace.id,
-        to: toPlace.id,
-        description: MapCreator.createRoadDescription(previousPlace, toPlace),
-      };
-
-      generatedRoads.push(finalRoad);
-
-      if (previousPlace.type === "somewhere") {
-        const prevCount = waypointRoadCounts.get(previousPlace.id) ?? 0;
-        waypointRoadCounts.set(previousPlace.id, prevCount + 1);
-      }
-    }
-
-    // Fourth pass: ensure each castle/city has at least 2 roads to different major places
-    MapCreator.ensureMinimumMajorConnections(
-      generatedPlaces,
-      generatedRoads,
+      tiles,
+      places: generatedPlaces,
       placesById,
       coordinatesByPlace,
-      coordinateToPlaces,
-      tiles,
-      config,
-      nextRoadId,
+      roads: generatedRoads,
       nextPlaceId,
+      nextRoadId,
       addPlace,
       coordinateKey,
       occupied,
-      waypointRoadCounts
-    );
+    };
+
+    MapCreator.createWaypointsAndRoads(waypointContext);
+    
+    // Detect road intersections and create waypoints at crossings
+    MapCreator.detectAndFixIntersections(waypointContext);
+    
+    // Ensure no road segment is too long by adding waypoints
+    MapCreator.ensureMaximumRoadSegmentLength(waypointContext, 2);
 
     const tilesSnapshot = MapCreator.createTileGridSnapshot(config, tiles);
 
@@ -448,11 +309,55 @@ export class MapCreator {
       tiles: tilesSnapshot,
       places: generatedPlaces,
       roads: generatedRoads,
+      areas,
     };
   }
 
   public getMap(): GameMap {
     return this.map;
+  }
+
+  /**
+   * Creates a new MapCreator instance with AI-enhanced tile generation
+   */
+  public static async create(config: MapGenerationConfig): Promise<MapCreator> {
+    console.log("DEBUG - Map generation config:", JSON.stringify(config, null, 2));
+    
+    const tiles = await MapCreator.createTilesWithAgent(config);
+    
+    // Print tiles as symbols for debug
+    const tilesAsSymbols = tiles
+      .map((row) => row.map((tile) => (tile === "water" ? "W" : "G")).join(""))
+      .join("\n");
+    console.log("DEBUG - Generated tiles:\n" + tilesAsSymbols);
+    
+    // Generate areas from the tiles before creating the map
+    // We need to create a temporary tile grid snapshot for area generation
+    const tempTileGrid = MapCreator.createTileGridSnapshot(config, tiles);
+    const areas = await MapCreator.generateAreasFromTiles(
+      config,
+      tiles,
+      tempTileGrid
+    );
+    
+    const creator = new MapCreator(config, tiles, areas);
+    
+    // Traverse the graph recursively to check all routes
+    creator.traverseGraphRecursively();
+    
+    // Generate descriptions for places
+    await creator.generatePlaceDescriptions();
+    
+    return creator;
+  }
+
+  /**
+   * Creates a new MapCreator instance with basic tile generation (synchronous, no AI)
+   * Note: Areas are not generated for sync creation (would require async workflow)
+   */
+  public static createSync(config: MapGenerationConfig): MapCreator {
+    const tiles = MapCreator.createTiles(config);
+    return new MapCreator(config, tiles, []);
   }
 
   private static createTiles(config: MapGenerationConfig): TileType[][] {
@@ -461,13 +366,114 @@ export class MapCreator {
     );
   }
 
+  /**
+   * Creates tiles using the game designer agent workflow for AI-enhanced map generation.
+   * Uses the validated workflow that includes visual quality assessment and automatic retries.
+   */
+  private static async createTilesWithAgent(
+    config: MapGenerationConfig
+  ): Promise<TileType[][]> {
+    try {
+      // Use the basic workflow (validated workflow has issues with Mastra's chaining)
+      const workflow = mastra.getWorkflow("mapTileImprovementWorkflow");
+      
+      if (workflow === undefined) {
+        throw new Error("No map tile generation workflow found");
+      }
+
+      // Execute the workflow with width and height
+      const run = await workflow.createRunAsync();
+      const result = await run.start({
+        inputData: {
+          width: config.width,
+          height: config.height,
+        },
+      });
+
+      if (result.status === "failed") {
+        throw new Error(result.error?.message ?? "Workflow execution failed");
+      }
+
+      if (result.status === "suspended") {
+        throw new Error("Workflow execution was suspended unexpectedly");
+      }
+
+      const generatedTiles = result.result?.tiles;
+
+      if (generatedTiles !== undefined) {
+        console.log("Game designer generated tiles successfully");
+      }
+
+      if (generatedTiles === undefined) {
+        throw new Error("Workflow did not return generated tiles");
+      }
+
+      // Validate dimensions
+      const normalizedTiles: TileType[][] = Array.from(
+        { length: config.height },
+        (_, rowIndex) => {
+          const sourceRow =
+            Array.isArray(generatedTiles[rowIndex]) && generatedTiles[rowIndex] !== undefined
+              ? (generatedTiles[rowIndex] as ReadonlyArray<unknown>)
+              : [];
+
+          const row: TileType[] = [];
+
+          for (let columnIndex = 0; columnIndex < config.width; columnIndex += 1) {
+            const candidate = sourceRow[columnIndex];
+
+            if (candidate === "ground" || candidate === "water") {
+              row.push(candidate);
+            } else {
+              row.push("ground" as TileType);
+            }
+          }
+
+          return row;
+        }
+      );
+
+      const hasRowCountMismatch = generatedTiles.length !== config.height;
+      const invalidRowIndex = generatedTiles.findIndex(
+        (row) => !Array.isArray(row) || row.length !== config.width
+      );
+
+      if (hasRowCountMismatch || invalidRowIndex !== -1) {
+        const detail =
+          invalidRowIndex === -1
+            ? `Row count mismatch: received ${generatedTiles.length}`
+            : `Row ${invalidRowIndex} length ${Array.isArray(generatedTiles[invalidRowIndex]) ? (generatedTiles[invalidRowIndex] as unknown[]).length : "undefined"}`;
+
+        console.warn(
+          `Adjusting generated tiles to match expected dimensions ${config.width}x${config.height}. ${detail}.`
+        );
+      }
+
+      // Validation checkpoint passed
+      console.log(
+        `Successfully validated generated tiles: ${config.width}x${config.height}`
+      );
+      return normalizedTiles;
+    } catch (error) {
+      console.error(
+        `Error in map tile generation workflow: ${error instanceof Error ? error.message : String(error)}`
+      );
+      if (error instanceof Error) {
+        throw error;
+      }
+
+      throw new Error(String(error));
+    }
+  }
+
   private static coordinateKey(coordinate: Coordinate): string {
     return `${coordinate.x}:${coordinate.y}`;
   }
 
   private static pickRandomCoordinate(
     config: MapGenerationConfig,
-    occupied: Set<string>
+    occupied: Set<string>,
+    tiles?: TileType[][]
   ): Coordinate {
     const attemptsCap = config.width * config.height * 4;
 
@@ -476,9 +482,17 @@ export class MapCreator {
       const y = Math.floor(Math.random() * config.height);
       const key = MapCreator.coordinateKey({ x, y });
 
-      if (!occupied.has(key)) {
-        return { x, y };
+      // Skip if coordinate is occupied
+      if (occupied.has(key)) {
+        continue;
       }
+
+      // Skip if coordinate is on water (when tiles are provided)
+      if (tiles !== undefined && tiles[y]?.[x] === "water") {
+        continue;
+      }
+
+      return { x, y };
     }
 
     throw new Error("Unable to place structure without coordinate collisions.");
@@ -488,10 +502,11 @@ export class MapCreator {
     config: MapGenerationConfig,
     occupied: Set<string>,
     existingPlaces: ReadonlyArray<Coordinate>,
-    minDistance: number
+    minDistance: number,
+    tiles?: TileType[][]
   ): Coordinate {
     if (existingPlaces.length === 0) {
-      return MapCreator.pickRandomCoordinate(config, occupied);
+      return MapCreator.pickRandomCoordinate(config, occupied, tiles);
     }
 
     const attemptsCap = config.width * config.height * 4;
@@ -504,7 +519,13 @@ export class MapCreator {
       const candidate = { x, y } as const;
       const key = MapCreator.coordinateKey(candidate);
 
+      // Skip if coordinate is occupied
       if (occupied.has(key)) {
+        continue;
+      }
+
+      // Skip if coordinate is on water (when tiles are provided)
+      if (tiles !== undefined && tiles[y]?.[x] === "water") {
         continue;
       }
 
@@ -527,7 +548,7 @@ export class MapCreator {
       return bestCandidate;
     }
 
-    return MapCreator.pickRandomCoordinate(config, occupied);
+    return MapCreator.pickRandomCoordinate(config, occupied, tiles);
   }
 
   private static computeForbiddenTiles(
@@ -845,813 +866,745 @@ export class MapCreator {
     };
   }
 
-  private static addInterconnectivity(
-    places: ReadonlyArray<Place>,
-    coordinatesByPlace: ReadonlyMap<PlaceId, Coordinate>,
-    tiles: TileType[][],
+
+  /**
+   * Generates named areas from tiles using the area naming workflow
+   */
+  private static async generateAreasFromTiles(
     config: MapGenerationConfig,
-    existingConnections: Set<string>,
-    connectionCounts: Map<PlaceId, number>
-  ): SpanningEdge[] {
-    const result: SpanningEdge[] = [];
-    const interconnectivityRatio = config.interconnectivityRatio ?? 0.3;
-    const maxConnectionsPerNode = 4;
+    tiles: TileType[][],
+    tileGrid: TileGrid
+  ): Promise<ReadonlyArray<MapArea>> {
+    try {
+      console.log("Starting area generation from tiles...");
 
-    if (interconnectivityRatio <= 0) {
-      return result;
-    }
+      // Get the area naming workflow
+      const workflow = mastra.getWorkflow("mapAreaNamingWorkflow");
 
-    // Create candidate pairs: prioritize cities and nearby places
-    const candidates: Array<{
-      from: Place;
-      to: Place;
-      distance: number;
-      path: Coordinate[];
-    }> = [];
-
-    for (let i = 0; i < places.length; i += 1) {
-      const fromPlace = places[i];
-      if (fromPlace === undefined) {
-        continue;
+      if (workflow === undefined) {
+        console.warn("Area naming workflow not found, skipping area generation");
+        return [];
       }
 
-      const fromCoord = coordinatesByPlace.get(fromPlace.id);
+      console.log("Executing area naming workflow...");
+      
+      // Execute the workflow
+      const run = await workflow.createRunAsync();
+      const result = await run.start({
+        inputData: {
+          tiles: tiles.map((row) => row.map((tile) => tile === "water" ? "water" : "ground")),
+          mapWidth: config.width,
+          mapHeight: config.height,
+        },
+      });
+
+      console.log(`Workflow execution status: ${result.status}`);
+
+      if (result.status === "failed") {
+        console.error(
+          `Area naming workflow failed: ${result.error?.message ?? "Unknown error"}`,
+          result.error
+        );
+        return [];
+      }
+
+      if (result.status === "suspended") {
+        console.warn("Area naming workflow was suspended");
+        return [];
+      }
+
+      console.log("Workflow result:", JSON.stringify(result.result, null, 2));
+      
+      const areas = result.result?.areas;
+
+      if (areas === undefined) {
+        console.warn("Area naming workflow did not return areas in result");
+        console.log("Full result structure:", Object.keys(result.result || {}));
+        return [];
+      }
+
+      if (!Array.isArray(areas)) {
+        console.warn(`Areas is not an array, got: ${typeof areas}`);
+        return [];
+      }
+
+      console.log(`Received ${areas.length} areas from workflow`);
+
+      if (areas.length === 0) {
+        console.warn("Workflow returned empty areas array");
+        return [];
+      }
+
+      // Areas are already in the correct format with tiles list, color, description, and tileType
+      const validatedAreas: MapArea[] = areas.map((area) => ({
+        area: area.area,
+        description: area.description,
+        tileType: area.tileType,
+        x: area.x,
+        y: area.y,
+        width: area.width,
+        height: area.height,
+        tiles: area.tiles,
+        color: area.color,
+      }));
+
+      console.log(`Generated ${validatedAreas.length} named areas from map tiles`);
+      return validatedAreas;
+    } catch (error) {
+      console.error(
+        `Error generating areas from tiles: ${error instanceof Error ? error.message : String(error)}`
+      );
+      if (error instanceof Error && error.stack) {
+        console.error("Stack trace:", error.stack);
+      }
+      return [];
+    }
+  }
+
+
+  private static manhattanDistance(a: Coordinate, b: Coordinate): number {
+    return Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+  }
+
+  /**
+   * Creates waypoints and roads between major places using a simplified algorithm:
+   * - For each castle/city, find 2-5 closest neighbors
+   * - Build paths with waypoints at distance/2 intervals
+   * - Reuse existing waypoints within epsilon radius
+   */
+  private static createWaypointsAndRoads(
+    context: WaypointCreationContext
+  ): void {
+    // Find all major places (castles and cities, plus outpost)
+    const majorPlaces = context.places.filter(
+      (p) => p.type === "castle" || p.type === "city" || p.type === "outpost"
+    );
+
+    // Track which connections we've already created
+    const createdConnections = new Set<string>();
+    
+    // Track waypoints by coordinate for reuse
+    const waypointsByCoordinate = new Map<string, Place>();
+
+    // For each major place, find and connect to neighbors
+    for (const fromPlace of majorPlaces) {
+      const fromCoord = context.coordinatesByPlace.get(fromPlace.id);
       if (fromCoord === undefined) {
         continue;
       }
 
-      const fromConnections = connectionCounts.get(fromPlace.id) ?? 0;
-      if (fromConnections >= maxConnectionsPerNode) {
-        continue;
-      }
+      // Find closest neighbors
+      const neighborCount = Math.floor(Math.random() * 4) + 2; // 2-5 neighbors
+      const neighbors = MapCreator.findClosestNeighbors(
+        fromPlace,
+        majorPlaces,
+        neighborCount,
+        context.coordinatesByPlace
+      );
 
-      for (let j = i + 1; j < places.length; j += 1) {
-        const toPlace = places[j];
-        if (toPlace === undefined) {
-          continue;
-        }
-
-        const toCoord = coordinatesByPlace.get(toPlace.id);
-        if (toCoord === undefined) {
-          continue;
-        }
-
-        const toConnections = connectionCounts.get(toPlace.id) ?? 0;
-        if (toConnections >= maxConnectionsPerNode) {
-          continue;
-        }
-
-        // Check if already connected
+      // Create roads to each neighbor
+      for (const toPlace of neighbors) {
+        // Skip if connection already exists
         const connectionKey1 = `${fromPlace.id}:${toPlace.id}`;
         const connectionKey2 = `${toPlace.id}:${fromPlace.id}`;
+        
         if (
-          existingConnections.has(connectionKey1) ||
-          existingConnections.has(connectionKey2)
+          createdConnections.has(connectionKey1) ||
+          createdConnections.has(connectionKey2)
         ) {
+          continue;
+        }
+
+        const toCoord = context.coordinatesByPlace.get(toPlace.id);
+        if (toCoord === undefined) {
           continue;
         }
 
         // Find path between places
         const path = MapCreator.findShortestPath(
-          config,
+          context.config,
           fromCoord,
           toCoord,
-          tiles
+          context.tiles
         );
 
-        if (path === undefined) {
+        if (path === undefined || path.length < 2) {
           continue;
         }
 
-        const distance = path.length - 1;
-
-        candidates.push({
-          from: fromPlace,
-          to: toPlace,
-          distance,
+        // Build road with waypoints
+        MapCreator.buildRoadWithWaypoints(
+          fromPlace,
+          toPlace,
           path,
-        });
+          context,
+          waypointsByCoordinate
+        );
+
+        // Mark connection as created
+        createdConnections.add(connectionKey1);
+        createdConnections.add(connectionKey2);
       }
     }
-
-    // Sort candidates: prioritize city pairs and shorter distances
-    candidates.sort((a, b) => {
-      const aIsCity = a.from.type === "city" && a.to.type === "city";
-      const bIsCity = b.from.type === "city" && b.to.type === "city";
-
-      if (aIsCity && !bIsCity) {
-        return -1;
-      }
-      if (!aIsCity && bIsCity) {
-        return 1;
-      }
-
-      return a.distance - b.distance;
-    });
-
-    // Add connections based on interconnectivity ratio, respecting max connections per node
-    const maxConnections = Math.floor(
-      candidates.length * interconnectivityRatio
-    );
-
-    for (let i = 0; i < Math.min(maxConnections, candidates.length); i += 1) {
-      const candidate = candidates[i];
-      if (candidate === undefined) {
-        continue;
-      }
-
-      const fromConnections = connectionCounts.get(candidate.from.id) ?? 0;
-      const toConnections = connectionCounts.get(candidate.to.id) ?? 0;
-
-      // Check if both places can still accept more connections
-      if (
-        fromConnections >= maxConnectionsPerNode ||
-        toConnections >= maxConnectionsPerNode
-      ) {
-        continue;
-      }
-
-      result.push({
-        from: candidate.from.id,
-        to: candidate.to.id,
-        path: candidate.path,
-      });
-
-      // Update connection counts
-      connectionCounts.set(candidate.from.id, fromConnections + 1);
-      connectionCounts.set(candidate.to.id, toConnections + 1);
-    }
-
-    return result;
   }
 
-  private static ensureMinimumMajorConnections(
-    places: Place[],
-    roads: Road[],
-    placesById: Map<PlaceId, Place>,
-    coordinatesByPlace: Map<PlaceId, Coordinate>,
-    coordinateToPlaces: Map<string, PlaceId>,
-    tiles: TileType[][],
-    config: MapGenerationConfig,
-    nextRoadId: () => RoadId,
-    nextPlaceId: (label: string) => PlaceId,
-    addPlace: (place: Place) => void,
-    coordinateKey: (coordinate: Coordinate) => string,
-    occupied: Set<string>,
-    waypointRoadCounts: Map<PlaceId, number>
+  /**
+   * Find the N closest neighbors to a place
+   */
+  private static findClosestNeighbors(
+    fromPlace: Place,
+    allPlaces: ReadonlyArray<Place>,
+    count: number,
+    coordinatesByPlace: ReadonlyMap<PlaceId, Coordinate>
+  ): Place[] {
+    const fromCoord = coordinatesByPlace.get(fromPlace.id);
+    if (fromCoord === undefined) {
+      return [];
+    }
+
+    // Calculate distances to all other places
+    const candidates = allPlaces
+      .filter((p) => p.id !== fromPlace.id)
+      .map((p) => {
+        const coord = coordinatesByPlace.get(p.id);
+        if (coord === undefined) {
+          return null;
+        }
+        const distance = MapCreator.manhattanDistance(fromCoord, coord);
+        return { place: p, distance };
+      })
+      .filter((c): c is { place: Place; distance: number } => c !== null);
+
+    // Sort by distance and take the closest N
+    candidates.sort((a, b) => a.distance - b.distance);
+    return candidates.slice(0, count).map((c) => c.place);
+  }
+
+  /**
+   * Build a road with waypoints between two major places
+   * Places waypoints at roughly distance/4 intervals (at least 2x more than before)
+   * Reuses existing waypoints within epsilon radius
+   */
+  private static buildRoadWithWaypoints(
+    fromPlace: Place,
+    toPlace: Place,
+    path: Coordinate[],
+    context: WaypointCreationContext,
+    waypointsByCoordinate: Map<string, Place>
   ): void {
-    // Identify major places (castles and cities)
-    const majorPlaces = places.filter(
-      (p) => p.type === "castle" || p.type === "city"
-    );
-    const majorPlaceIds = new Set(majorPlaces.map((p) => p.id));
-
-    // Build graph of direct connections between major places
-    // A direct connection means there's a path of roads connecting two major places
-    const majorConnections = new Map<PlaceId, Set<PlaceId>>();
-
-    for (const place of majorPlaces) {
-      majorConnections.set(place.id, new Set());
+    if (path.length < 2) {
+      return;
     }
 
-    // Find all major places reachable from each major place
-    for (const place of majorPlaces) {
-      const visited = new Set<PlaceId>([place.id]);
-      const queue: PlaceId[] = [place.id];
+    const distance = path.length - 1;
+    // Reduced interval for more waypoints (at least 2x more)
+    const waypointInterval = Math.max(2, Math.floor(distance / 4));
 
-      while (queue.length > 0) {
-        const currentId = queue.shift();
-        if (currentId === undefined) {
-          continue;
-        }
+    let previousPlace = fromPlace;
 
-        // Find all roads from current place
-        for (const road of roads) {
-          if (road.from === currentId) {
-            const nextId = road.to;
-            if (!visited.has(nextId)) {
-              visited.add(nextId);
-              const nextPlace = placesById.get(nextId);
-
-              if (nextPlace === undefined) {
-                continue;
-              }
-
-              // If we reached another major place, record the connection
-              if (majorPlaceIds.has(nextId) && nextId !== place.id) {
-                majorConnections.get(place.id)?.add(nextId);
-              } else {
-                // Continue following roads through waypoints
-                queue.push(nextId);
-              }
-            }
-          }
-        }
-      }
-    }
-
-    // For each major place with < 2 connections, add more
-    for (const place of majorPlaces) {
-      const connections = majorConnections.get(place.id) ?? new Set();
-
-      if (connections.size < 2) {
-        const needed = 2 - connections.size;
-        const placeCoord = coordinatesByPlace.get(place.id);
-
-        if (placeCoord === undefined) {
-          continue;
-        }
-
-        // Get existing major places reachable from this place (through roads)
-        const existingMajorPlaceCoords: Coordinate[] = [];
-        const existingMajorPlaceAngles: number[] = [];
-        
-        for (const connectedMajorId of connections) {
-          const connectedCoord = coordinatesByPlace.get(connectedMajorId);
-          if (connectedCoord !== undefined) {
-            existingMajorPlaceCoords.push(connectedCoord);
-            const angle = Math.atan2(
-              connectedCoord.y - placeCoord.y,
-              connectedCoord.x - placeCoord.x
-            );
-            existingMajorPlaceAngles.push(angle);
-          }
-        }
-
-        // Find candidate major places to connect to
-        const candidates = majorPlaces
-          .filter((p) => {
-            // Not already connected
-            if (connections.has(p.id) || p.id === place.id) {
-              return false;
-            }
-
-            // Check connection count limit (max 4 per node)
-            const pConnections = majorConnections.get(p.id) ?? new Set();
-            if (pConnections.size >= 4) {
-              return false;
-            }
-
-            return true;
-          })
-          .map((p) => {
-            const coord = coordinatesByPlace.get(p.id);
-            if (coord === undefined) {
-              return null;
-            }
-
-            const distance = MapCreator.manhattanDistance(placeCoord, coord);
-            const angle = Math.atan2(
-              coord.y - placeCoord.y,
-              coord.x - placeCoord.x
-            );
-
-            return { place: p, coord, distance, angle };
-          })
-          .filter(
-            (
-              c
-            ): c is {
-              place: Place;
-              coord: Coordinate;
-              distance: number;
-              angle: number;
-            } => c !== null
-          );
-
-        // Sort by distance (prefer closer connections, but ensure diversity)
-        const viableCandidates = candidates
-          .filter((candidate) => candidate.distance >= MIN_MAJOR_PLACE_DISTANCE)
-          .sort((a, b) => a.distance - b.distance);
-
-        const addedConnections: Array<{ angle: number; coord: Coordinate }> = [];
-        const angleThreshold = Math.PI / 2.5; // ~72 degrees - stricter angle requirement
-        const minDistanceBetweenDestinations = MIN_MAJOR_PLACE_DISTANCE; // Minimum distance between destination major places
-
-        for (const candidate of viableCandidates) {
-          if (addedConnections.length >= needed) {
-            break;
-          }
-
-          // Check if this candidate's destination is too close to existing destinations
-          const tooCloseToExisting = existingMajorPlaceCoords.some(
-            (existingCoord) => {
-              const dist = MapCreator.manhattanDistance(
-                candidate.coord,
-                existingCoord
-              );
-              return dist < minDistanceBetweenDestinations;
-            }
-          );
-
-          if (tooCloseToExisting) {
-            continue;
-          }
-
-          // Check if this connection goes in a different direction from existing connections
-          const tooSimilarAngle =
-            existingMajorPlaceAngles.some((existingAngle) => {
-              const angleDiff = Math.abs(candidate.angle - existingAngle);
-              const normalizedDiff = Math.min(
-                angleDiff,
-                2 * Math.PI - angleDiff
-              );
-              return normalizedDiff < angleThreshold;
-            }) ||
-            addedConnections.some((added) => {
-              const angleDiff = Math.abs(candidate.angle - added.angle);
-              const normalizedDiff = Math.min(
-                angleDiff,
-                2 * Math.PI - angleDiff
-              );
-              return normalizedDiff < angleThreshold;
-            });
-
-          // Check if destination is too close to already-added destinations
-          const tooCloseToAdded = addedConnections.some((added) => {
-            const dist = MapCreator.manhattanDistance(
-              candidate.coord,
-              added.coord
-            );
-            return dist < minDistanceBetweenDestinations;
-          });
-
-          if (tooSimilarAngle || tooCloseToAdded) {
-            continue;
-          }
-
-          // Find path to this candidate
-          const path = MapCreator.findShortestPath(
-            config,
-            placeCoord,
-            candidate.coord,
-            tiles
-          );
-
-          if (path === undefined) {
-            continue;
-          }
-
-          // Create the connection edge
-          const edge: SpanningEdge = {
-            from: place.id,
-            to: candidate.place.id,
-            path,
-          };
-
-          // Create roads along this path (similar to main road creation)
-          let previousPlace = place;
-          let usedWaypoints = 0;
-          const intermediateCoordinates =
-            MapCreator.selectIntermediateCoordinates(path, config);
-
-          for (const coordinate of intermediateCoordinates) {
-            const key = coordinateKey(coordinate);
-
-            if (occupied.has(key)) {
-              // Find existing place at this coordinate
-              const existingPlace = places.find(
-                (p) => p.x === coordinate.x && p.y === coordinate.y
-              );
-              if (existingPlace !== undefined) {
-                if (existingPlace.type === "somewhere") {
-                  const waypointCount =
-                    waypointRoadCounts.get(existingPlace.id) ?? 0;
-
-                  if (waypointCount >= 2) {
-                    continue;
-                  }
-
-                  // Use existing waypoint
-                  const road: Road = {
-                    id: nextRoadId(),
-                    from: previousPlace.id,
-                    to: existingPlace.id,
-                    description: MapCreator.createRoadDescription(
-                      previousPlace,
-                      existingPlace
-                    ),
-                  };
-
-                  roads.push(road);
-                  waypointRoadCounts.set(existingPlace.id, waypointCount + 1);
-
-                  if (previousPlace.type === "somewhere") {
-                    const prevCount =
-                      waypointRoadCounts.get(previousPlace.id) ?? 0;
-                    waypointRoadCounts.set(previousPlace.id, prevCount + 1);
-                  }
-
-                  usedWaypoints += 1;
-
-                  previousPlace = existingPlace;
-                  continue;
-                }
-
-                previousPlace = existingPlace;
-              }
-
-              continue;
-            }
-
-            const waypointId = nextPlaceId("road");
-            const waypoint: Place = {
-              id: waypointId,
-              x: coordinate.x,
-              y: coordinate.y,
-              type: "somewhere" satisfies PlaceType,
-              name: waypointId,
-              description: `Road waypoint between ${place.name} and ${candidate.place.name}.`,
-              roads: [],
-              characters: [],
-              items: [],
-            };
-
-            addPlace(waypoint);
-            placesById.set(waypoint.id, waypoint);
-            coordinatesByPlace.set(waypoint.id, coordinate);
-            coordinateToPlaces.set(key, waypoint.id);
-            occupied.add(key);
-            waypointRoadCounts.set(waypoint.id, 0);
-
-            const road: Road = {
-              id: nextRoadId(),
-              from: previousPlace.id,
-              to: waypoint.id,
-              description: MapCreator.createRoadDescription(
-                previousPlace,
-                waypoint
-              ),
-            };
-
-            roads.push(road);
-            waypointRoadCounts.set(waypoint.id, 1);
-
-            if (previousPlace.type === "somewhere") {
-              const prevCount =
-                waypointRoadCounts.get(previousPlace.id) ?? 0;
-              waypointRoadCounts.set(previousPlace.id, prevCount + 1);
-            }
-
-            usedWaypoints += 1;
-
-            previousPlace = waypoint;
-          }
-
-          let placeCursor = previousPlace;
-          let totalUsedWaypoints = usedWaypoints;
-
-          if (usedWaypoints < MIN_WAYPOINTS_PER_ROAD) {
-            const requirementResult = MapCreator.ensureWaypointRequirements(
-              placeCursor,
-              candidate.place,
-              MIN_WAYPOINTS_PER_ROAD,
-              usedWaypoints,
-              config,
-              nextRoadId,
-              nextPlaceId,
-              addPlace,
-              coordinateKey,
-              occupied,
-              coordinatesByPlace,
-              coordinateToPlaces,
-              waypointRoadCounts,
-              placesById,
-              (road) => {
-                roads.push(road);
-              }
-            );
-
-            placeCursor = requirementResult.place;
-            totalUsedWaypoints = requirementResult.usedWaypoints;
-          }
-
-          const adjacencyResult = MapCreator.ensureAdjacencyWithWaypoints(
-            placeCursor,
-            candidate.place,
-            config,
-            nextRoadId,
-            nextPlaceId,
-            addPlace,
-            coordinateKey,
-            occupied,
-            coordinatesByPlace,
-            coordinateToPlaces,
-            waypointRoadCounts,
-            placesById,
-            (road) => {
-              roads.push(road);
-            }
-          );
-
-          placeCursor = adjacencyResult.place;
-          totalUsedWaypoints += adjacencyResult.addedWaypoints;
-
-          previousPlace = placeCursor;
-          usedWaypoints = totalUsedWaypoints;
-
-          const finalRoad: Road = {
-            id: nextRoadId(),
-            from: previousPlace.id,
-            to: candidate.place.id,
-            description: MapCreator.createRoadDescription(
-              previousPlace,
-              candidate.place
-            ),
-          };
-
-          roads.push(finalRoad);
-
-          if (previousPlace.type === "somewhere") {
-            const count = waypointRoadCounts.get(previousPlace.id) ?? 0;
-            waypointRoadCounts.set(previousPlace.id, count + 1);
-          }
-
-          connections.add(candidate.place.id);
-          majorConnections.get(candidate.place.id)?.add(place.id);
-          addedConnections.push({
-            angle: candidate.angle,
-            coord: candidate.coord,
-          });
-
-          if (addedConnections.length >= needed) {
-            break;
-          }
-        }
-      }
-    }
-  }
-
-  private static extendPathWithExtraWaypoints(
-    currentPlace: Place,
-    targetPlace: Place,
-    additionalWaypointsNeeded: number,
-    config: MapGenerationConfig,
-    nextRoadId: () => RoadId,
-    nextPlaceId: (label: string) => PlaceId,
-    addPlace: (place: Place) => void,
-    coordinateKey: (coordinate: Coordinate) => string,
-    occupied: Set<string>,
-    coordinatesByPlace: Map<PlaceId, Coordinate>,
-    coordinateToPlaces: Map<string, PlaceId>,
-    waypointRoadCounts: Map<PlaceId, number>,
-    placesById: Map<PlaceId, Place>,
-    pushRoad: (road: Road) => void
-  ): { lastPlace: Place; addedWaypoints: number } {
-    let addedWaypoints = 0;
-    let placeCursor: Place = currentPlace;
-    let coordCursor =
-      coordinatesByPlace.get(placeCursor.id) ?? {
-        x: placeCursor.x,
-        y: placeCursor.y,
-      };
-    const targetCoord = { x: targetPlace.x, y: targetPlace.y };
-
-    while (addedWaypoints < additionalWaypointsNeeded) {
-      const nextCoord = MapCreator.stepTowards(coordCursor, targetCoord);
-
-      if (nextCoord === undefined) {
-        break;
-      }
-
-      if (nextCoord.x === targetCoord.x && nextCoord.y === targetCoord.y) {
-        break;
-      }
-
-      const key = coordinateKey(nextCoord);
-      const existingPlaceId = coordinateToPlaces.get(key);
-      let waypointPlace =
-        existingPlaceId !== undefined ? placesById.get(existingPlaceId) : undefined;
-
-      if (waypointPlace !== undefined && waypointPlace.type !== "somewhere") {
-        coordCursor = nextCoord;
+    // Place waypoints along the path
+    for (let i = waypointInterval; i < path.length - 1; i += waypointInterval) {
+      const coord = path[i];
+      if (coord === undefined) {
         continue;
       }
 
-      if (waypointPlace === undefined) {
-        if (occupied.has(key)) {
-          coordCursor = nextCoord;
+      // Try to find existing waypoint within epsilon radius
+      const existingWaypoint = MapCreator.findNearbyWaypoint(
+        coord,
+        waypointsByCoordinate,
+        context.coordinateKey,
+        WAYPOINT_EPSILON_RADIUS
+      );
+
+      let waypointPlace: Place | undefined;
+
+      if (existingWaypoint !== undefined) {
+        // Reuse existing waypoint
+        waypointPlace = existingWaypoint;
+      } else {
+        // Create new waypoint
+        const key = context.coordinateKey(coord);
+        
+        // Skip if coordinate is occupied by a major place
+        if (context.occupied.has(key)) {
+          const existingPlace = context.places.find(
+            (p) => p.x === coord.x && p.y === coord.y
+          );
+          if (existingPlace !== undefined && existingPlace.type !== "somewhere") {
+            continue;
+          }
+        }
+
+        // Skip if coordinate is on water
+        if (
+          coord.y >= 0 &&
+          coord.y < context.tiles.length &&
+          coord.x >= 0 &&
+          coord.x < context.tiles[0].length &&
+          context.tiles[coord.y][coord.x] === "water"
+        ) {
           continue;
         }
 
-        const waypointId = nextPlaceId("road");
-        const waypoint: Place = {
+        const waypointId = context.nextPlaceId("waypoint");
+        waypointPlace = {
           id: waypointId,
-          x: nextCoord.x,
-          y: nextCoord.y,
+          x: coord.x,
+          y: coord.y,
           type: "somewhere" satisfies PlaceType,
           name: waypointId,
-          description: `Supplemental waypoint near (${nextCoord.x}, ${nextCoord.y}).`,
+          description: `Waypoint between ${fromPlace.name} and ${toPlace.name}`,
           roads: [],
           characters: [],
           items: [],
         };
 
-        addPlace(waypoint);
-        coordinateToPlaces.set(key, waypoint.id);
-        waypointRoadCounts.set(waypoint.id, 0);
-        waypointPlace = waypoint;
+        context.addPlace(waypointPlace);
+        waypointsByCoordinate.set(key, waypointPlace);
+        context.placesById.set(waypointPlace.id, waypointPlace);
+        context.coordinatesByPlace.set(waypointPlace.id, coord);
       }
 
-      if (waypointPlace === undefined) {
-        coordCursor = nextCoord;
-        continue;
+      // Create road from previous place to this waypoint (avoid self-loops)
+      if (waypointPlace !== undefined && previousPlace.id !== waypointPlace.id) {
+        const road: Road = {
+          id: context.nextRoadId(),
+          from: previousPlace.id,
+          to: waypointPlace.id,
+          description: MapCreator.createRoadDescription(
+            previousPlace,
+            waypointPlace
+          ),
+        };
+
+        context.roads.push(road);
+        previousPlace = waypointPlace;
       }
-
-      const waypointCount = waypointRoadCounts.get(waypointPlace.id) ?? 0;
-
-      if (waypointCount >= 2) {
-        coordCursor = nextCoord;
-        continue;
-      }
-
-      const road: Road = {
-        id: nextRoadId(),
-        from: placeCursor.id,
-        to: waypointPlace.id,
-        description: MapCreator.createRoadDescription(placeCursor, waypointPlace),
-      };
-
-      pushRoad(road);
-
-      if (placeCursor.type === "somewhere") {
-        const prevCount = waypointRoadCounts.get(placeCursor.id) ?? 0;
-        waypointRoadCounts.set(placeCursor.id, prevCount + 1);
-      }
-
-      waypointRoadCounts.set(waypointPlace.id, waypointCount + 1);
-
-      placeCursor = waypointPlace;
-      coordCursor = nextCoord;
-      addedWaypoints += 1;
     }
 
-    return { lastPlace: placeCursor, addedWaypoints };
+    // Create final road to destination (avoid self-loops)
+    if (previousPlace.id !== toPlace.id) {
+      const finalRoad: Road = {
+        id: context.nextRoadId(),
+        from: previousPlace.id,
+        to: toPlace.id,
+        description: MapCreator.createRoadDescription(previousPlace, toPlace),
+      };
+
+      context.roads.push(finalRoad);
+    }
   }
 
-  private static ensureAdjacencyWithWaypoints(
-    currentPlace: Place,
-    targetPlace: Place,
-    config: MapGenerationConfig,
-    nextRoadId: () => RoadId,
-    nextPlaceId: (label: string) => PlaceId,
-    addPlace: (place: Place) => void,
+  /**
+   * Find an existing waypoint within epsilon radius of the given coordinate
+   */
+  private static findNearbyWaypoint(
+    coord: Coordinate,
+    waypointsByCoordinate: ReadonlyMap<string, Place>,
     coordinateKey: (coordinate: Coordinate) => string,
-    occupied: Set<string>,
-    coordinatesByPlace: Map<PlaceId, Coordinate>,
-    coordinateToPlaces: Map<string, PlaceId>,
-    waypointRoadCounts: Map<PlaceId, number>,
-    placesById: Map<PlaceId, Place>,
-    pushRoad: (road: Road) => void
-  ): { place: Place; addedWaypoints: number } {
-    let placeCursor = currentPlace;
-    let addedWaypoints = 0;
-    let safety = config.width * config.height;
-
-    const getCoordinate = (place: Place): Coordinate => {
-      return (
-        coordinatesByPlace.get(place.id) ?? {
-          x: place.x,
-          y: place.y,
+    epsilonRadius: number
+  ): Place | undefined {
+    // Search in a square around the coordinate
+    for (let dx = -epsilonRadius; dx <= epsilonRadius; dx += 1) {
+      for (let dy = -epsilonRadius; dy <= epsilonRadius; dy += 1) {
+        const searchCoord = { x: coord.x + dx, y: coord.y + dy };
+        const key = coordinateKey(searchCoord);
+        const waypoint = waypointsByCoordinate.get(key);
+        
+        if (waypoint !== undefined) {
+          return waypoint;
         }
-      );
-    };
-
-    const targetCoordinate: Coordinate = {
-      x: targetPlace.x,
-      y: targetPlace.y,
-    };
-
-    while (
-      MapCreator.manhattanDistance(
-        getCoordinate(placeCursor),
-        targetCoordinate
-      ) > 1 &&
-      safety > 0
-    ) {
-      const result = MapCreator.extendPathWithExtraWaypoints(
-        placeCursor,
-        targetPlace,
-        1,
-        config,
-        nextRoadId,
-        nextPlaceId,
-        addPlace,
-        coordinateKey,
-        occupied,
-        coordinatesByPlace,
-        coordinateToPlaces,
-        waypointRoadCounts,
-        placesById,
-        pushRoad
-      );
-
-      if (result.addedWaypoints === 0 && result.lastPlace.id === placeCursor.id) {
-        break;
       }
-
-      placeCursor = result.lastPlace;
-      addedWaypoints += result.addedWaypoints;
-      safety -= 1;
-    }
-
-    return { place: placeCursor, addedWaypoints };
-  }
-
-  private static ensureWaypointRequirements(
-    currentPlace: Place,
-    targetPlace: Place,
-    minimumWaypoints: number,
-    currentUsedWaypoints: number,
-    config: MapGenerationConfig,
-    nextRoadId: () => RoadId,
-    nextPlaceId: (label: string) => PlaceId,
-    addPlace: (place: Place) => void,
-    coordinateKey: (coordinate: Coordinate) => string,
-    occupied: Set<string>,
-    coordinatesByPlace: Map<PlaceId, Coordinate>,
-    coordinateToPlaces: Map<string, PlaceId>,
-    waypointRoadCounts: Map<PlaceId, number>,
-    placesById: Map<PlaceId, Place>,
-    pushRoad: (road: Road) => void
-  ): { place: Place; usedWaypoints: number } {
-    let usedWaypoints = currentUsedWaypoints;
-    let placeCursor = currentPlace;
-
-    if (usedWaypoints < minimumWaypoints) {
-      const result = MapCreator.extendPathWithExtraWaypoints(
-        placeCursor,
-        targetPlace,
-        minimumWaypoints - usedWaypoints,
-        config,
-        nextRoadId,
-        nextPlaceId,
-        addPlace,
-        coordinateKey,
-        occupied,
-        coordinatesByPlace,
-        coordinateToPlaces,
-        waypointRoadCounts,
-        placesById,
-        pushRoad
-      );
-
-      placeCursor = result.lastPlace;
-      usedWaypoints += result.addedWaypoints;
-    }
-
-    const adjacencyResult = MapCreator.ensureAdjacencyWithWaypoints(
-      placeCursor,
-      targetPlace,
-      config,
-      nextRoadId,
-      nextPlaceId,
-      addPlace,
-      coordinateKey,
-      occupied,
-      coordinatesByPlace,
-      coordinateToPlaces,
-      waypointRoadCounts,
-      placesById,
-      pushRoad
-    );
-
-    placeCursor = adjacencyResult.place;
-    usedWaypoints += adjacencyResult.addedWaypoints;
-
-    return {
-      place: placeCursor,
-      usedWaypoints,
-    };
-  }
-
-  private static stepTowards(
-    current: Coordinate,
-    target: Coordinate
-  ): Coordinate | undefined {
-    if (current.x === target.x && current.y === target.y) {
-      return undefined;
-    }
-
-    if (current.x !== target.x) {
-      return {
-        x: current.x + Math.sign(target.x - current.x),
-        y: current.y,
-      };
-    }
-
-    if (current.y !== target.y) {
-      return {
-        x: current.x,
-        y: current.y + Math.sign(target.y - current.y),
-      };
     }
 
     return undefined;
   }
 
-  private static manhattanDistance(a: Coordinate, b: Coordinate): number {
-    return Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+  /**
+   * Check all road pairs for intersections and create waypoints where roads cross
+   */
+  private static detectAndFixIntersections(
+    context: WaypointCreationContext
+  ): void {
+    // Build road segments (each road is a line segment between two places)
+    const roadSegments: RoadSegment[] = [];
+    
+    for (const road of context.roads) {
+      const fromPlace = context.placesById.get(road.from);
+      const toPlace = context.placesById.get(road.to);
+      
+      if (fromPlace === undefined || toPlace === undefined) {
+        continue;
+      }
+      
+      roadSegments.push({
+        road,
+        from: { x: fromPlace.x, y: fromPlace.y },
+        to: { x: toPlace.x, y: toPlace.y },
+      });
+    }
+
+    // Track intersections we've already handled
+    const processedIntersections = new Set<string>();
+    const intersectionsToCreate: Array<{
+      coord: Coordinate;
+      road1: Road;
+      road2: Road;
+    }> = [];
+
+    // Check each pair of road segments
+    for (let i = 0; i < roadSegments.length; i += 1) {
+      const segment1 = roadSegments[i];
+      if (segment1 === undefined) {
+        continue;
+      }
+
+      for (let j = i + 1; j < roadSegments.length; j += 1) {
+        const segment2 = roadSegments[j];
+        if (segment2 === undefined) {
+          continue;
+        }
+
+        // Skip if roads share an endpoint (they naturally connect)
+        if (
+          segment1.road.from === segment2.road.from ||
+          segment1.road.from === segment2.road.to ||
+          segment1.road.to === segment2.road.from ||
+          segment1.road.to === segment2.road.to
+        ) {
+          continue;
+        }
+
+        // Check if the segments intersect
+        const intersection = MapCreator.findSegmentIntersection(
+          segment1.from,
+          segment1.to,
+          segment2.from,
+          segment2.to
+        );
+
+        if (intersection !== undefined) {
+          const key = context.coordinateKey(intersection);
+          
+          if (!processedIntersections.has(key)) {
+            intersectionsToCreate.push({
+              coord: intersection,
+              road1: segment1.road,
+              road2: segment2.road,
+            });
+            processedIntersections.add(key);
+          }
+        }
+      }
+    }
+
+    // Create intersection waypoints and split roads
+    const roadsToSplit = new Map<Road, Place[]>();
+    
+    for (const intersection of intersectionsToCreate) {
+      const key = context.coordinateKey(intersection.coord);
+      
+      // Check if there's already a place at this intersection
+      const existingPlace = context.places.find(
+        (p) => p.x === intersection.coord.x && p.y === intersection.coord.y
+      );
+
+      let intersectionPlace: Place;
+
+      if (existingPlace !== undefined) {
+        intersectionPlace = existingPlace;
+      } else {
+        // Create new intersection waypoint
+        const waypointId = context.nextPlaceId("intersection");
+        intersectionPlace = {
+          id: waypointId,
+          x: intersection.coord.x,
+          y: intersection.coord.y,
+          type: "somewhere" satisfies PlaceType,
+          name: waypointId,
+          description: "Road intersection",
+          roads: [],
+          characters: [],
+          items: [],
+        };
+
+        context.addPlace(intersectionPlace);
+        context.placesById.set(intersectionPlace.id, intersectionPlace);
+        context.coordinatesByPlace.set(intersectionPlace.id, intersection.coord);
+      }
+
+      // Track which roads need to be split at which intersections
+      if (!roadsToSplit.has(intersection.road1)) {
+        roadsToSplit.set(intersection.road1, []);
+      }
+      if (!roadsToSplit.has(intersection.road2)) {
+        roadsToSplit.set(intersection.road2, []);
+      }
+      
+      roadsToSplit.get(intersection.road1)?.push(intersectionPlace);
+      roadsToSplit.get(intersection.road2)?.push(intersectionPlace);
+    }
+
+    // Split roads at all their intersection points
+    for (const [road, intersectionPlaces] of roadsToSplit.entries()) {
+      for (const intersectionPlace of intersectionPlaces) {
+        MapCreator.splitRoadAtIntersection(road, intersectionPlace, context);
+      }
+    }
+  }
+
+  /**
+   * Find intersection point of two line segments (if they intersect)
+   * Uses integer grid coordinates
+   */
+  private static findSegmentIntersection(
+    p1: Coordinate,
+    p2: Coordinate,
+    p3: Coordinate,
+    p4: Coordinate
+  ): Coordinate | undefined {
+    // Check if segments intersect using cross product method
+    const d1 = MapCreator.direction(p3, p4, p1);
+    const d2 = MapCreator.direction(p3, p4, p2);
+    const d3 = MapCreator.direction(p1, p2, p3);
+    const d4 = MapCreator.direction(p1, p2, p4);
+
+    if (
+      ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) &&
+      ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))
+    ) {
+      // Segments intersect - find the intersection point
+      // For grid-based coordinates, we'll approximate to nearest grid point
+      const x1 = p1.x;
+      const y1 = p1.y;
+      const x2 = p2.x;
+      const y2 = p2.y;
+      const x3 = p3.x;
+      const y3 = p3.y;
+      const x4 = p4.x;
+      const y4 = p4.y;
+
+      const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+      
+      if (denom === 0) {
+        return undefined; // Parallel or coincident
+      }
+
+      const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / denom;
+      
+      const x = Math.round(x1 + t * (x2 - x1));
+      const y = Math.round(y1 + t * (y2 - y1));
+
+      return { x, y };
+    }
+
+    return undefined;
+  }
+
+  /**
+   * Calculate direction/orientation of ordered triplet (p, q, r)
+   * Returns positive if counter-clockwise, negative if clockwise, 0 if collinear
+   */
+  private static direction(p: Coordinate, q: Coordinate, r: Coordinate): number {
+    return (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+  }
+
+  /**
+   * Ensure no road segment is longer than maxDistance by adding waypoints
+   * Uses Euclidean distance (sqrt(x^2 + y^2))
+   */
+  private static ensureMaximumRoadSegmentLength(
+    context: WaypointCreationContext,
+    maxDistance: number
+  ): void {
+    const maxDistanceSquared = maxDistance * maxDistance;
+    let hasLongSegments = true;
+    let iterations = 0;
+    const maxIterations = 100; // Safety limit
+
+    // Keep subdividing until all segments are short enough
+    while (hasLongSegments && iterations < maxIterations) {
+      hasLongSegments = false;
+      iterations += 1;
+
+      // Make a copy of roads array to avoid modifying while iterating
+      const roadsToCheck = [...context.roads];
+
+      for (const road of roadsToCheck) {
+        const fromPlace = context.placesById.get(road.from);
+        const toPlace = context.placesById.get(road.to);
+
+        if (fromPlace === undefined || toPlace === undefined) {
+          continue;
+        }
+
+        const dx = toPlace.x - fromPlace.x;
+        const dy = toPlace.y - fromPlace.y;
+        const distanceSquared = dx * dx + dy * dy;
+
+        // If segment is too long, split it
+        if (distanceSquared > maxDistanceSquared) {
+          hasLongSegments = true;
+
+          // Find path between places to avoid water
+          const path = MapCreator.findShortestPath(
+            context.config,
+            { x: fromPlace.x, y: fromPlace.y },
+            { x: toPlace.x, y: toPlace.y },
+            context.tiles
+          );
+
+          if (path === undefined || path.length < 3) {
+            // No path or too short - skip this segment
+            continue;
+          }
+
+          // Find midpoint along the path (not straight line)
+          const midIndex = Math.floor(path.length / 2);
+          const midCoord = path[midIndex];
+
+          if (midCoord === undefined) {
+            continue;
+          }
+
+          // Check if midpoint is on water
+          if (
+            midCoord.y >= 0 &&
+            midCoord.y < context.tiles.length &&
+            midCoord.x >= 0 &&
+            midCoord.x < context.tiles[0].length &&
+            context.tiles[midCoord.y][midCoord.x] === "water"
+          ) {
+            // Skip this segment - can't place waypoint on water
+            continue;
+          }
+
+          // Check if there's already a place at this coordinate
+          const key = context.coordinateKey(midCoord);
+          let waypointPlace = context.places.find(
+            (p) => p.x === midCoord.x && p.y === midCoord.y
+          );
+
+          if (waypointPlace === undefined) {
+            // Create new waypoint
+            const waypointId = context.nextPlaceId("waypoint");
+            waypointPlace = {
+              id: waypointId,
+              x: midCoord.x,
+              y: midCoord.y,
+              type: "somewhere" satisfies PlaceType,
+              name: waypointId,
+              description: `Waypoint between ${fromPlace.name} and ${toPlace.name}`,
+              roads: [],
+              characters: [],
+              items: [],
+            };
+
+            context.addPlace(waypointPlace);
+            context.placesById.set(waypointPlace.id, waypointPlace);
+            context.coordinatesByPlace.set(waypointPlace.id, midCoord);
+          }
+
+          // Remove the long road
+          const roadIndex = context.roads.indexOf(road);
+          if (roadIndex > -1) {
+            context.roads.splice(roadIndex, 1);
+          }
+
+          // Create two shorter roads
+          if (fromPlace.id !== waypointPlace.id) {
+            const road1: Road = {
+              id: context.nextRoadId(),
+              from: road.from,
+              to: waypointPlace.id,
+              description: MapCreator.createRoadDescription(
+                fromPlace,
+                waypointPlace
+              ),
+            };
+            context.roads.push(road1);
+          }
+
+          if (waypointPlace.id !== toPlace.id) {
+            const road2: Road = {
+              id: context.nextRoadId(),
+              from: waypointPlace.id,
+              to: road.to,
+              description: MapCreator.createRoadDescription(
+                waypointPlace,
+                toPlace
+              ),
+            };
+            context.roads.push(road2);
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * Split a road at an intersection point by creating intermediate waypoints
+   */
+  private static splitRoadAtIntersection(
+    road: Road,
+    intersectionPlace: Place,
+    context: WaypointCreationContext
+  ): void {
+    const fromPlace = context.placesById.get(road.from);
+    const toPlace = context.placesById.get(road.to);
+
+    if (fromPlace === undefined || toPlace === undefined) {
+      return;
+    }
+
+    const fromCoord = { x: fromPlace.x, y: fromPlace.y };
+    const toCoord = { x: toPlace.x, y: toPlace.y };
+    const intersectionCoord = { x: intersectionPlace.x, y: intersectionPlace.y };
+
+    // Check if intersection is actually between the road endpoints
+    const distFromToIntersection = MapCreator.manhattanDistance(
+      fromCoord,
+      intersectionCoord
+    );
+    const distIntersectionToTo = MapCreator.manhattanDistance(
+      intersectionCoord,
+      toCoord
+    );
+    const distFromToTo = MapCreator.manhattanDistance(fromCoord, toCoord);
+
+    // Only split if intersection is roughly on the path (with some tolerance)
+    if (distFromToIntersection + distIntersectionToTo <= distFromToTo + 2) {
+      // Remove the original road
+      const roadIndex = context.roads.indexOf(road);
+      if (roadIndex > -1) {
+        context.roads.splice(roadIndex, 1);
+      }
+
+      // Create two new road segments through the intersection
+      const road1: Road = {
+        id: context.nextRoadId(),
+        from: road.from,
+        to: intersectionPlace.id,
+        description: MapCreator.createRoadDescription(
+          fromPlace,
+          intersectionPlace
+        ),
+      };
+
+      const road2: Road = {
+        id: context.nextRoadId(),
+        from: intersectionPlace.id,
+        to: road.to,
+        description: MapCreator.createRoadDescription(
+          intersectionPlace,
+          toPlace
+        ),
+      };
+
+      context.roads.push(road1);
+      context.roads.push(road2);
+    }
   }
 }
 

@@ -6,7 +6,7 @@ import type {
 
 import type { Character, CharacterId } from "@core/character";
 import type { InventoryItem } from "@core/inventory";
-import type { GameMap, TileGrid, TileType } from "@core/map";
+import type { AreaTileType, GameMap, MapArea, TileGrid, TileType } from "@core/map";
 import type {
   CreatePlaceDTO,
   CreateRoadDTO,
@@ -174,6 +174,7 @@ export class MapRepository extends Neo4jRepository {
         tiles: tileGrid,
         places,
         roads,
+        areas: [], // Areas are not persisted in Neo4j yet
       };
     });
   }
@@ -265,10 +266,14 @@ export class MapRepository extends Neo4jRepository {
         places.push(place);
       }
 
+      // Load areas
+      const areas = await this.loadAreas(transaction);
+
       return {
         tiles: tileGrid,
         places,
         roads: Array.from(placeAggregates.values()).flatMap((aggregate) => aggregate.roads),
+        areas,
       };
     });
   }
@@ -290,6 +295,7 @@ export class MapRepository extends Neo4jRepository {
         },
       );
 
+      // Save places
       for (const place of map.places) {
         await this.assertPlaceDoesNotExist(transaction, place.id);
         await this.createPlace(transaction, {
@@ -302,10 +308,27 @@ export class MapRepository extends Neo4jRepository {
         });
       }
 
+      // Save roads
       for (const road of map.roads) {
         await this.assertRoadEndpointsExist(transaction, road);
         await this.assertRoadDoesNotExist(transaction, road.id);
         await this.createRoad(transaction, road);
+      }
+
+      // Save areas
+      for (const area of map.areas) {
+        await this.createArea(transaction, area);
+      }
+
+      // Create LOCATED_AT relationships from places to areas
+      for (const place of map.places) {
+        const placeArea = map.areas.find((area) => {
+          return area.tiles.some((tile) => tile.x === place.x && tile.y === place.y);
+        });
+
+        if (placeArea !== undefined) {
+          await this.createLocatedAtRelationship(transaction, place.id, placeArea.area);
+        }
       }
     });
   }
@@ -376,6 +399,53 @@ export class MapRepository extends Neo4jRepository {
         toId: road.to,
         roadId: road.id,
         description: road.description,
+      },
+    );
+  }
+
+  private async createArea(transaction: ManagedTransaction, area: MapArea): Promise<void> {
+    await transaction.run(
+      `
+      MERGE (area:Area { id: $areaId })
+      SET area.name = $name,
+          area.description = $description,
+          area.tileType = $tileType,
+          area.x = $x,
+          area.y = $y,
+          area.width = $width,
+          area.height = $height,
+          area.color = $color,
+          area.tiles = $tiles
+      `,
+      {
+        areaId: area.area,
+        name: area.area,
+        description: area.description,
+        tileType: area.tileType,
+        x: area.x,
+        y: area.y,
+        width: area.width,
+        height: area.height,
+        color: area.color,
+        tiles: area.tiles.map((tile) => [tile.x, tile.y]),
+      },
+    );
+  }
+
+  private async createLocatedAtRelationship(
+    transaction: ManagedTransaction,
+    placeId: PlaceId,
+    areaId: string
+  ): Promise<void> {
+    await transaction.run(
+      `
+      MATCH (place:Place { id: $placeId })
+      MATCH (area:Area { id: $areaId })
+      MERGE (place)-[:LOCATED_AT]->(area)
+      `,
+      {
+        placeId,
+        areaId,
       },
     );
   }
@@ -668,6 +738,49 @@ export class MapRepository extends Neo4jRepository {
 
   private createDefaultRow(width: number): TileType[] {
     return Array.from({ length: width }, () => "ground" as TileType);
+  }
+
+  private async loadAreas(transaction: ManagedTransaction): Promise<MapArea[]> {
+    const result = await transaction.run<{ area: Node }>(
+      `
+      MATCH (area:Area)
+      RETURN area
+      `,
+    );
+
+    const areas: MapArea[] = [];
+
+    for (const record of result.records) {
+      const areaNode = record.get("area");
+      const properties = areaNode.properties as {
+        readonly id: string;
+        readonly name: string;
+        readonly description: string;
+        readonly tileType: AreaTileType;
+        readonly x: number;
+        readonly y: number;
+        readonly width: number;
+        readonly height: number;
+        readonly color: string;
+        readonly tiles: ReadonlyArray<[number, number]>;
+      };
+
+      const tiles = (properties.tiles ?? []).map(([x, y]) => ({ x, y }));
+
+      areas.push({
+        area: properties.name,
+        description: properties.description,
+        tileType: properties.tileType,
+        x: properties.x,
+        y: properties.y,
+        width: properties.width,
+        height: properties.height,
+        tiles,
+        color: properties.color,
+      });
+    }
+
+    return areas;
   }
 }
 

@@ -20,7 +20,7 @@ export class MapService {
     let map = await repository.loadGeneratedMap();
 
     if (map === undefined) {
-      const creator = new MapCreator(DEFAULT_MAP_GENERATION_CONFIG);
+      const creator = await MapCreator.create(DEFAULT_MAP_GENERATION_CONFIG);
       map = creator.getMap();
       await repository.saveGeneratedMap(map);
     }

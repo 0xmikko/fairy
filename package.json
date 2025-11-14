@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "mastra dev",
     "build": "mastra build",
-    "start": "mastra start"
+    "start": "mastra start",
+    "generate_image": "bun /src/scripts/generate_image.ts"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +18,7 @@
     "node": ">=20.9.0"
   },
   "dependencies": {
+    "@huggingface/inference": "^4.13.2",
     "@mastra/core": "^0.24.0",
     "@mastra/evals": "^0.14.3",
     "@mastra/libsql": "^0.16.2",

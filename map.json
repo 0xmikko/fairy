@@ -1,41 +1,18 @@
 {
   "tiles": {
     "width": 21,
-    "height": 16,
+    "height": 10,
     "tiles": [
       [
         "ground",
         "ground",
-        "water",
         "ground",
         "ground",
         "ground",
         "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground"
-      ],
-      [
         "ground",
         "water",
-        "ground",
         "water",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
         "ground",
         "ground",
         "ground",
@@ -44,29 +21,6 @@
         "water",
         "ground",
         "water",
-        "ground",
-        "water",
-        "ground",
-        "ground"
-      ],
-      [
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "water",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
         "water",
         "ground",
         "ground",
@@ -74,7 +28,6 @@
       ],
       [
         "ground",
-        "water",
         "ground",
         "ground",
         "ground",
@@ -82,10 +35,34 @@
         "water",
         "ground",
         "ground",
+        "water",
         "ground",
         "ground",
         "ground",
         "ground",
+        "ground",
+        "water",
+        "ground",
+        "water",
+        "water",
+        "ground",
+        "ground",
+        "ground"
+      ],
+      [
+        "ground",
+        "ground",
+        "water",
+        "ground",
+        "ground",
+        "ground",
+        "water",
+        "water",
+        "water",
+        "water",
+        "ground",
+        "water",
+        "water",
         "ground",
         "ground",
         "ground",
@@ -99,65 +76,19 @@
         "ground",
         "ground",
         "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
         "water",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
         "ground",
         "ground",
         "ground",
         "water",
         "water",
         "water",
-        "ground",
-        "ground",
-        "ground"
-      ],
-      [
-        "ground",
+        "water",
+        "water",
         "water",
         "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
         "water",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground"
-      ],
-      [
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
         "water",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
         "ground",
         "ground",
         "ground",
@@ -173,63 +104,17 @@
         "ground",
         "ground",
         "ground",
+        "water",
         "ground",
         "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
+        "water",
+        "water",
+        "water",
         "water",
         "ground",
         "ground",
         "ground",
-        "ground",
-        "ground"
-      ],
-      [
-        "ground",
-        "ground",
         "water",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground"
-      ],
-      [
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "water",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "water",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
         "ground",
         "ground"
       ],
@@ -241,13 +126,13 @@
         "ground",
         "ground",
         "ground",
-        "ground",
         "water",
         "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
+        "water",
+        "water",
+        "water",
+        "water",
+        "water",
         "ground",
         "ground",
         "ground",
@@ -263,12 +148,12 @@
         "ground",
         "water",
         "ground",
+        "water",
+        "water",
         "ground",
+        "water",
         "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
+        "water",
         "ground",
         "ground",
         "ground",
@@ -293,76 +178,7 @@
         "ground",
         "ground",
         "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground"
-      ],
-      [
-        "ground",
-        "ground",
-        "ground",
-        "ground",
         "water",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground"
-      ],
-      [
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "water",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "water",
-        "ground",
-        "ground",
-        "ground"
-      ],
-      [
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "water",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
-        "ground",
         "ground",
         "ground",
         "ground",
@@ -370,6 +186,52 @@
         "ground",
         "ground",
         "water"
+      ],
+      [
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "water",
+        "water",
+        "water",
+        "water",
+        "water",
+        "ground",
+        "water",
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "ground"
+      ],
+      [
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "ground",
+        "water",
+        "water",
+        "water",
+        "water",
+        "water",
+        "ground",
+        "water",
+        "water",
+        "ground",
+        "water",
+        "ground"
       ]
     ]
   },
@@ -387,132 +249,132 @@
     },
     {
       "id": "place-castle-1",
-      "x": 8,
-      "y": 15,
+      "x": 19,
+      "y": 5,
       "type": "castle",
       "name": "Castle 1",
-      "description": "Castle established at (8, 15).",
+      "description": "Castle established at (19, 5).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-castle-2",
-      "x": 14,
-      "y": 6,
+      "x": 13,
+      "y": 0,
       "type": "castle",
       "name": "Castle 2",
-      "description": "Castle established at (14, 6).",
+      "description": "Castle established at (13, 0).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-castle-3",
-      "x": 11,
-      "y": 9,
+      "x": 2,
+      "y": 6,
       "type": "castle",
       "name": "Castle 3",
-      "description": "Castle established at (11, 9).",
+      "description": "Castle established at (2, 6).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-castle-4",
-      "x": 12,
-      "y": 1,
+      "x": 6,
+      "y": 3,
       "type": "castle",
       "name": "Castle 4",
-      "description": "Castle established at (12, 1).",
+      "description": "Castle established at (6, 3).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-castle-5",
-      "x": 0,
-      "y": 9,
+      "x": 9,
+      "y": 1,
       "type": "castle",
       "name": "Castle 5",
-      "description": "Castle established at (0, 9).",
+      "description": "Castle established at (9, 1).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-castle-6",
-      "x": 19,
-      "y": 14,
+      "x": 6,
+      "y": 9,
       "type": "castle",
       "name": "Castle 6",
-      "description": "Castle established at (19, 14).",
+      "description": "Castle established at (6, 9).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-castle-7",
-      "x": 8,
-      "y": 7,
+      "x": 0,
+      "y": 3,
       "type": "castle",
       "name": "Castle 7",
-      "description": "Castle established at (8, 7).",
+      "description": "Castle established at (0, 3).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-castle-8",
-      "x": 6,
-      "y": 11,
+      "x": 3,
+      "y": 1,
       "type": "castle",
       "name": "Castle 8",
-      "description": "Castle established at (6, 11).",
+      "description": "Castle established at (3, 1).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-city-9",
-      "x": 6,
-      "y": 0,
+      "x": 20,
+      "y": 9,
       "type": "city",
       "name": "City 1",
-      "description": "Bustling city located at (6, 0).",
+      "description": "Bustling city located at (20, 9).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-city-10",
-      "x": 4,
-      "y": 3,
+      "x": 14,
+      "y": 8,
       "type": "city",
       "name": "City 2",
-      "description": "Bustling city located at (4, 3).",
+      "description": "Bustling city located at (14, 8).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-city-11",
-      "x": 15,
+      "x": 18,
       "y": 0,
       "type": "city",
       "name": "City 3",
-      "description": "Bustling city located at (15, 0).",
+      "description": "Bustling city located at (18, 0).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-city-12",
-      "x": 12,
-      "y": 14,
+      "x": 16,
+      "y": 6,
       "type": "city",
       "name": "City 4",
-      "description": "Bustling city located at (12, 14).",
+      "description": "Bustling city located at (16, 6).",
       "roads": [],
       "characters": [],
       "items": []
@@ -520,1616 +382,747 @@
     {
       "id": "place-city-13",
       "x": 17,
-      "y": 7,
+      "y": 3,
       "type": "city",
       "name": "City 5",
-      "description": "Bustling city located at (17, 7).",
+      "description": "Bustling city located at (17, 3).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-city-14",
-      "x": 16,
-      "y": 12,
+      "x": 1,
+      "y": 9,
       "type": "city",
       "name": "City 6",
-      "description": "Bustling city located at (16, 12).",
+      "description": "Bustling city located at (1, 9).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
       "id": "place-city-15",
-      "x": 10,
-      "y": 12,
+      "x": 20,
+      "y": 2,
       "type": "city",
       "name": "City 7",
-      "description": "Bustling city located at (10, 12).",
+      "description": "Bustling city located at (20, 2).",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
-      "id": "place-road-16",
-      "x": 0,
-      "y": 1,
-      "type": "somewhere",
-      "name": "place-road-16",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-17",
+      "id": "place-waypoint-16",
       "x": 0,
       "y": 2,
       "type": "somewhere",
-      "name": "place-road-17",
-      "description": "Road intersection waypoint.",
+      "name": "place-waypoint-16",
+      "description": "Waypoint between Frontier Outpost and Castle 7",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
-      "id": "place-road-18",
+      "id": "place-waypoint-17",
       "x": 4,
-      "y": 2,
+      "y": 0,
       "type": "somewhere",
-      "name": "place-road-18",
-      "description": "Road intersection waypoint.",
+      "name": "place-waypoint-17",
+      "description": "Waypoint between Frontier Outpost and Castle 4",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
-      "id": "place-road-19",
-      "x": 4,
-      "y": 1,
-      "type": "somewhere",
-      "name": "place-road-19",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-20",
+      "id": "place-waypoint-18",
       "x": 5,
-      "y": 1,
-      "type": "somewhere",
-      "name": "place-road-20",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-21",
-      "x": 6,
-      "y": 1,
-      "type": "somewhere",
-      "name": "place-road-21",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-22",
-      "x": 7,
-      "y": 0,
-      "type": "somewhere",
-      "name": "place-road-22",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-23",
-      "x": 8,
-      "y": 0,
-      "type": "somewhere",
-      "name": "place-road-23",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-24",
-      "x": 9,
-      "y": 0,
-      "type": "somewhere",
-      "name": "place-road-24",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-25",
-      "x": 10,
-      "y": 0,
-      "type": "somewhere",
-      "name": "place-road-25",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-26",
-      "x": 11,
-      "y": 0,
-      "type": "somewhere",
-      "name": "place-road-26",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-27",
-      "x": 12,
-      "y": 0,
-      "type": "somewhere",
-      "name": "place-road-27",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-28",
-      "x": 13,
-      "y": 1,
-      "type": "somewhere",
-      "name": "place-road-28",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-29",
-      "x": 13,
-      "y": 0,
-      "type": "somewhere",
-      "name": "place-road-29",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-30",
-      "x": 14,
-      "y": 0,
-      "type": "somewhere",
-      "name": "place-road-30",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-31",
-      "x": 13,
-      "y": 2,
-      "type": "somewhere",
-      "name": "place-road-31",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-32",
-      "x": 14,
-      "y": 2,
-      "type": "somewhere",
-      "name": "place-road-32",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-33",
-      "x": 14,
       "y": 3,
       "type": "somewhere",
-      "name": "place-road-33",
-      "description": "Road intersection waypoint.",
+      "name": "place-waypoint-18",
+      "description": "Waypoint between Frontier Outpost and Castle 4",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
-      "id": "place-road-34",
-      "x": 14,
-      "y": 4,
-      "type": "somewhere",
-      "name": "place-road-34",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-35",
-      "x": 14,
+      "id": "place-waypoint-19",
+      "x": 17,
       "y": 5,
       "type": "somewhere",
-      "name": "place-road-35",
-      "description": "Road intersection waypoint.",
+      "name": "place-waypoint-19",
+      "description": "Waypoint between Castle 1 and City 4",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
-      "id": "place-road-36",
-      "x": 16,
-      "y": 6,
+      "id": "place-waypoint-20",
+      "x": 20,
+      "y": 4,
       "type": "somewhere",
-      "name": "place-road-36",
-      "description": "Road intersection waypoint.",
+      "name": "place-waypoint-20",
+      "description": "Waypoint between Castle 1 and City 7",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
-      "id": "place-road-37",
-      "x": 17,
-      "y": 6,
-      "type": "somewhere",
-      "name": "place-road-37",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-38",
-      "x": 13,
-      "y": 6,
-      "type": "somewhere",
-      "name": "place-road-38",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-39",
-      "x": 12,
-      "y": 6,
-      "type": "somewhere",
-      "name": "place-road-39",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-40",
-      "x": 11,
-      "y": 6,
-      "type": "somewhere",
-      "name": "place-road-40",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-41",
-      "x": 11,
-      "y": 7,
-      "type": "somewhere",
-      "name": "place-road-41",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-42",
-      "x": 10,
-      "y": 9,
-      "type": "somewhere",
-      "name": "place-road-42",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-43",
-      "x": 11,
-      "y": 12,
-      "type": "somewhere",
-      "name": "place-road-43",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-44",
-      "x": 12,
-      "y": 12,
-      "type": "somewhere",
-      "name": "place-road-44",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-45",
-      "x": 12,
-      "y": 13,
-      "type": "somewhere",
-      "name": "place-road-45",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-46",
-      "x": 9,
-      "y": 12,
-      "type": "somewhere",
-      "name": "place-road-46",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-47",
-      "x": 8,
-      "y": 12,
-      "type": "somewhere",
-      "name": "place-road-47",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-48",
-      "x": 6,
-      "y": 12,
-      "type": "somewhere",
-      "name": "place-road-48",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-49",
-      "x": 16,
-      "y": 7,
-      "type": "somewhere",
-      "name": "place-road-49",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-50",
-      "x": 16,
+      "id": "place-waypoint-21",
+      "x": 20,
       "y": 8,
       "type": "somewhere",
-      "name": "place-road-50",
-      "description": "Road intersection waypoint.",
+      "name": "place-waypoint-21",
+      "description": "Waypoint between Castle 1 and City 1",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
-      "id": "place-road-51",
-      "x": 16,
-      "y": 9,
+      "id": "place-waypoint-22",
+      "x": 11,
+      "y": 0,
       "type": "somewhere",
-      "name": "place-road-51",
-      "description": "Road intersection waypoint.",
+      "name": "place-waypoint-22",
+      "description": "Waypoint between Castle 2 and Castle 5",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
-      "id": "place-road-52",
-      "x": 16,
-      "y": 10,
-      "type": "somewhere",
-      "name": "place-road-52",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-53",
-      "x": 16,
-      "y": 11,
-      "type": "somewhere",
-      "name": "place-road-53",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-54",
-      "x": 17,
-      "y": 12,
-      "type": "somewhere",
-      "name": "place-road-54",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-55",
-      "x": 13,
-      "y": 14,
-      "type": "somewhere",
-      "name": "place-road-55",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-56",
-      "x": 14,
-      "y": 14,
-      "type": "somewhere",
-      "name": "place-road-56",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-57",
+      "id": "place-waypoint-23",
       "x": 15,
-      "y": 14,
-      "type": "somewhere",
-      "name": "place-road-57",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-58",
-      "x": 16,
-      "y": 14,
-      "type": "somewhere",
-      "name": "place-road-58",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-59",
-      "x": 16,
-      "y": 13,
-      "type": "somewhere",
-      "name": "place-road-59",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-60",
-      "x": 6,
-      "y": 7,
-      "type": "somewhere",
-      "name": "place-road-60",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-61",
-      "x": 7,
-      "y": 7,
-      "type": "somewhere",
-      "name": "place-road-61",
-      "description": "Road intersection waypoint.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-62",
-      "x": 1,
       "y": 2,
       "type": "somewhere",
-      "name": "place-road-62",
-      "description": "Road waypoint between Frontier Outpost and City 2.",
+      "name": "place-waypoint-23",
+      "description": "Waypoint between Castle 2 and City 3",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
-      "id": "place-road-63",
-      "x": 2,
-      "y": 2,
-      "type": "somewhere",
-      "name": "place-road-63",
-      "description": "Road waypoint between Frontier Outpost and City 2.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-64",
-      "x": 3,
-      "y": 2,
-      "type": "somewhere",
-      "name": "place-road-64",
-      "description": "Road waypoint between Frontier Outpost and City 2.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-65",
-      "x": 15,
-      "y": 6,
-      "type": "somewhere",
-      "name": "place-road-65",
-      "description": "Road waypoint between Castle 2 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-66",
-      "x": 11,
-      "y": 8,
-      "type": "somewhere",
-      "name": "place-road-66",
-      "description": "Road waypoint between Castle 2 and Castle 3.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-67",
-      "x": 10,
-      "y": 10,
-      "type": "somewhere",
-      "name": "place-road-67",
-      "description": "Road waypoint between Castle 3 and City 7.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-68",
-      "x": 10,
-      "y": 11,
-      "type": "somewhere",
-      "name": "place-road-68",
-      "description": "Road waypoint between Castle 3 and City 7.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-69",
-      "x": 9,
-      "y": 9,
-      "type": "somewhere",
-      "name": "place-road-69",
-      "description": "Road waypoint between Castle 3 and Castle 7.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-70",
-      "x": 8,
-      "y": 9,
-      "type": "somewhere",
-      "name": "place-road-70",
-      "description": "Road waypoint between Castle 3 and Castle 7.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-71",
-      "x": 8,
-      "y": 8,
-      "type": "somewhere",
-      "name": "place-road-71",
-      "description": "Road waypoint between Castle 3 and Castle 7.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-72",
-      "x": 8,
-      "y": 13,
-      "type": "somewhere",
-      "name": "place-road-72",
-      "description": "Road waypoint between City 7 and Castle 1.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-73",
-      "x": 8,
-      "y": 14,
-      "type": "somewhere",
-      "name": "place-road-73",
-      "description": "Road waypoint between City 7 and Castle 1.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-74",
-      "x": 7,
-      "y": 12,
-      "type": "somewhere",
-      "name": "place-road-74",
-      "description": "Road waypoint between City 7 and Castle 8.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-75",
+      "id": "place-waypoint-24",
       "x": 18,
-      "y": 12,
+      "y": 1,
       "type": "somewhere",
-      "name": "place-road-75",
-      "description": "Road waypoint between City 6 and Castle 6.",
+      "name": "place-waypoint-24",
+      "description": "Waypoint between Castle 2 and City 3",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
-      "id": "place-road-76",
+      "id": "place-waypoint-25",
+      "x": 14,
+      "y": 7,
+      "type": "somewhere",
+      "name": "place-waypoint-25",
+      "description": "Waypoint between Castle 2 and City 2",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-26",
+      "x": 2,
+      "y": 8,
+      "type": "somewhere",
+      "name": "place-waypoint-26",
+      "description": "Waypoint between Castle 3 and City 6",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-27",
+      "x": 1,
+      "y": 5,
+      "type": "somewhere",
+      "name": "place-waypoint-27",
+      "description": "Waypoint between Castle 3 and Castle 7",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-28",
+      "x": 10,
+      "y": 7,
+      "type": "somewhere",
+      "name": "place-waypoint-28",
+      "description": "Waypoint between Castle 4 and Castle 5",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-29",
+      "x": 17,
+      "y": 8,
+      "type": "somewhere",
+      "name": "place-waypoint-29",
+      "description": "Waypoint between City 1 and City 2",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-intersection-30",
+      "x": 3,
+      "y": 4,
+      "type": "somewhere",
+      "name": "place-intersection-30",
+      "description": "Road intersection",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-31",
+      "x": 1,
+      "y": 1,
+      "type": "somewhere",
+      "name": "place-waypoint-31",
+      "description": "Waypoint between place-waypoint-16 and Castle 8",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-32",
+      "x": 2,
+      "y": 1,
+      "type": "somewhere",
+      "name": "place-waypoint-32",
+      "description": "Waypoint between place-waypoint-16 and place-waypoint-17",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-33",
+      "x": 4,
+      "y": 2,
+      "type": "somewhere",
+      "name": "place-waypoint-33",
+      "description": "Waypoint between place-waypoint-17 and place-waypoint-18",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-34",
       "x": 19,
-      "y": 12,
+      "y": 6,
       "type": "somewhere",
-      "name": "place-road-76",
-      "description": "Road waypoint between City 6 and Castle 6.",
+      "name": "place-waypoint-34",
+      "description": "Waypoint between place-waypoint-19 and place-waypoint-21",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
-      "id": "place-road-77",
-      "x": 19,
-      "y": 13,
-      "type": "somewhere",
-      "name": "place-road-77",
-      "description": "Road waypoint between City 6 and Castle 6.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-78",
-      "x": 5,
-      "y": 11,
-      "type": "somewhere",
-      "name": "place-road-78",
-      "description": "Road waypoint between Castle 8 and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-79",
-      "x": 5,
-      "y": 10,
-      "type": "somewhere",
-      "name": "place-road-79",
-      "description": "Road waypoint between Castle 8 and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-80",
-      "x": 4,
-      "y": 10,
-      "type": "somewhere",
-      "name": "place-road-80",
-      "description": "Road waypoint between Castle 8 and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-81",
-      "x": 3,
-      "y": 10,
-      "type": "somewhere",
-      "name": "place-road-81",
-      "description": "Road waypoint between Castle 8 and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-82",
-      "x": 2,
-      "y": 10,
-      "type": "somewhere",
-      "name": "place-road-82",
-      "description": "Road waypoint between Castle 8 and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-83",
-      "x": 1,
-      "y": 10,
-      "type": "somewhere",
-      "name": "place-road-83",
-      "description": "Road waypoint between Castle 8 and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-84",
-      "x": 0,
-      "y": 10,
-      "type": "somewhere",
-      "name": "place-road-84",
-      "description": "Road waypoint between Castle 8 and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-85",
-      "x": 15,
-      "y": 1,
-      "type": "somewhere",
-      "name": "place-road-85",
-      "description": "Road waypoint between City 3 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-86",
-      "x": 15,
-      "y": 2,
-      "type": "somewhere",
-      "name": "place-road-86",
-      "description": "Road waypoint between City 3 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-87",
-      "x": 16,
-      "y": 2,
-      "type": "somewhere",
-      "name": "place-road-87",
-      "description": "Road waypoint between City 3 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-88",
-      "x": 16,
-      "y": 3,
-      "type": "somewhere",
-      "name": "place-road-88",
-      "description": "Road waypoint between City 3 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-89",
-      "x": 17,
-      "y": 3,
-      "type": "somewhere",
-      "name": "place-road-89",
-      "description": "Road waypoint between City 3 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-90",
-      "x": 18,
-      "y": 3,
-      "type": "somewhere",
-      "name": "place-road-90",
-      "description": "Road waypoint between City 3 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-91",
-      "x": 18,
-      "y": 4,
-      "type": "somewhere",
-      "name": "place-road-91",
-      "description": "Road waypoint between City 3 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-92",
-      "x": 18,
-      "y": 5,
-      "type": "somewhere",
-      "name": "place-road-92",
-      "description": "Road waypoint between City 3 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-93",
-      "x": 17,
-      "y": 5,
-      "type": "somewhere",
-      "name": "place-road-93",
-      "description": "Road waypoint between City 3 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-94",
-      "x": 17,
-      "y": 13,
-      "type": "somewhere",
-      "name": "place-road-94",
-      "description": "Road waypoint between City 4 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-95",
-      "x": 17,
-      "y": 11,
-      "type": "somewhere",
-      "name": "place-road-95",
-      "description": "Road waypoint between City 4 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-96",
-      "x": 17,
-      "y": 10,
-      "type": "somewhere",
-      "name": "place-road-96",
-      "description": "Road waypoint between City 4 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-97",
-      "x": 17,
-      "y": 9,
-      "type": "somewhere",
-      "name": "place-road-97",
-      "description": "Road waypoint between City 4 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-98",
-      "x": 17,
-      "y": 8,
-      "type": "somewhere",
-      "name": "place-road-98",
-      "description": "Road waypoint between City 4 and City 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-99",
-      "x": 7,
-      "y": 1,
-      "type": "somewhere",
-      "name": "place-road-99",
-      "description": "Road waypoint between City 2 and City 3.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-100",
-      "x": 8,
-      "y": 1,
-      "type": "somewhere",
-      "name": "place-road-100",
-      "description": "Road waypoint between City 2 and City 3.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-101",
+      "id": "place-waypoint-35",
       "x": 9,
-      "y": 1,
+      "y": 0,
       "type": "somewhere",
-      "name": "place-road-101",
-      "description": "Road waypoint between City 2 and City 3.",
+      "name": "place-waypoint-35",
+      "description": "Waypoint between place-waypoint-22 and Castle 5",
       "roads": [],
       "characters": [],
       "items": []
     },
     {
-      "id": "place-road-102",
-      "x": 10,
-      "y": 1,
-      "type": "somewhere",
-      "name": "place-road-102",
-      "description": "Road waypoint between City 2 and City 3.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-103",
-      "x": 11,
-      "y": 1,
-      "type": "somewhere",
-      "name": "place-road-103",
-      "description": "Road waypoint between City 2 and City 3.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-104",
-      "x": 5,
-      "y": 3,
-      "type": "somewhere",
-      "name": "place-road-104",
-      "description": "Road waypoint between City 2 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-105",
-      "x": 5,
-      "y": 4,
-      "type": "somewhere",
-      "name": "place-road-105",
-      "description": "Road waypoint between City 2 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-106",
-      "x": 6,
-      "y": 4,
-      "type": "somewhere",
-      "name": "place-road-106",
-      "description": "Road waypoint between City 2 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-107",
-      "x": 6,
-      "y": 5,
-      "type": "somewhere",
-      "name": "place-road-107",
-      "description": "Road waypoint between City 2 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-108",
-      "x": 6,
-      "y": 6,
-      "type": "somewhere",
-      "name": "place-road-108",
-      "description": "Road waypoint between City 2 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-109",
-      "x": 9,
-      "y": 7,
-      "type": "somewhere",
-      "name": "place-road-109",
-      "description": "Road waypoint between City 2 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-110",
-      "x": 10,
-      "y": 7,
-      "type": "somewhere",
-      "name": "place-road-110",
-      "description": "Road waypoint between City 2 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-111",
-      "x": 12,
-      "y": 7,
-      "type": "somewhere",
-      "name": "place-road-111",
-      "description": "Road waypoint between City 2 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-112",
-      "x": 12,
-      "y": 8,
-      "type": "somewhere",
-      "name": "place-road-112",
-      "description": "Road waypoint between City 2 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-113",
-      "x": 12,
-      "y": 9,
-      "type": "somewhere",
-      "name": "place-road-113",
-      "description": "Road waypoint between City 2 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-114",
-      "x": 12,
-      "y": 10,
-      "type": "somewhere",
-      "name": "place-road-114",
-      "description": "Road waypoint between City 2 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-115",
-      "x": 12,
-      "y": 11,
-      "type": "somewhere",
-      "name": "place-road-115",
-      "description": "Road waypoint between City 2 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-116",
-      "x": 15,
-      "y": 5,
-      "type": "somewhere",
-      "name": "place-road-116",
-      "description": "Road waypoint between City 1 and City 6.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-117",
-      "x": 16,
-      "y": 5,
-      "type": "somewhere",
-      "name": "place-road-117",
-      "description": "Road waypoint between City 1 and City 6.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-118",
-      "x": 7,
-      "y": 15,
-      "type": "somewhere",
-      "name": "place-road-118",
-      "description": "Road waypoint between Castle 1 and Castle 8.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-119",
-      "x": 7,
-      "y": 14,
-      "type": "somewhere",
-      "name": "place-road-119",
-      "description": "Road waypoint between Castle 1 and Castle 8.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-120",
-      "x": 6,
-      "y": 14,
-      "type": "somewhere",
-      "name": "place-road-120",
-      "description": "Road waypoint between Castle 1 and Castle 8.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-121",
-      "x": 6,
-      "y": 13,
-      "type": "somewhere",
-      "name": "place-road-121",
-      "description": "Road waypoint between Castle 1 and Castle 8.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-122",
-      "x": 6,
-      "y": 8,
-      "type": "somewhere",
-      "name": "place-road-122",
-      "description": "Road waypoint between Castle 7 and Castle 8.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-123",
-      "x": 6,
-      "y": 9,
-      "type": "somewhere",
-      "name": "place-road-123",
-      "description": "Road waypoint between Castle 7 and Castle 8.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-124",
-      "x": 6,
-      "y": 10,
-      "type": "somewhere",
-      "name": "place-road-124",
-      "description": "Road waypoint between Castle 7 and Castle 8.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-125",
-      "x": 10,
-      "y": 6,
-      "type": "somewhere",
-      "name": "place-road-125",
-      "description": "Road waypoint between Castle 2 and Castle 7.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-126",
-      "x": 9,
-      "y": 6,
-      "type": "somewhere",
-      "name": "place-road-126",
-      "description": "Road waypoint between Castle 2 and Castle 7.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-127",
-      "x": 8,
-      "y": 6,
-      "type": "somewhere",
-      "name": "place-road-127",
-      "description": "Road waypoint between Castle 2 and Castle 7.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-128",
-      "x": 0,
-      "y": 3,
-      "type": "somewhere",
-      "name": "place-road-128",
-      "description": "Road waypoint between Frontier Outpost and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-129",
-      "x": 0,
-      "y": 4,
-      "type": "somewhere",
-      "name": "place-road-129",
-      "description": "Road waypoint between Frontier Outpost and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-130",
-      "x": 0,
-      "y": 5,
-      "type": "somewhere",
-      "name": "place-road-130",
-      "description": "Road waypoint between Frontier Outpost and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-131",
-      "x": 0,
-      "y": 6,
-      "type": "somewhere",
-      "name": "place-road-131",
-      "description": "Road waypoint between Frontier Outpost and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-132",
-      "x": 0,
-      "y": 7,
-      "type": "somewhere",
-      "name": "place-road-132",
-      "description": "Road waypoint between Frontier Outpost and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-133",
-      "x": 0,
-      "y": 8,
-      "type": "somewhere",
-      "name": "place-road-133",
-      "description": "Road waypoint between Frontier Outpost and Castle 5.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-134",
-      "x": 9,
-      "y": 15,
-      "type": "somewhere",
-      "name": "place-road-134",
-      "description": "Road waypoint between Castle 1 and Castle 3.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-135",
-      "x": 10,
-      "y": 15,
-      "type": "somewhere",
-      "name": "place-road-135",
-      "description": "Road waypoint between Castle 1 and Castle 3.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-136",
-      "x": 11,
-      "y": 15,
-      "type": "somewhere",
-      "name": "place-road-136",
-      "description": "Road waypoint between Castle 1 and Castle 3.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-137",
-      "x": 11,
-      "y": 14,
-      "type": "somewhere",
-      "name": "place-road-137",
-      "description": "Road waypoint between Castle 1 and Castle 3.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-138",
-      "x": 11,
-      "y": 13,
-      "type": "somewhere",
-      "name": "place-road-138",
-      "description": "Road waypoint between Castle 1 and Castle 3.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-139",
-      "x": 11,
-      "y": 11,
-      "type": "somewhere",
-      "name": "place-road-139",
-      "description": "Road waypoint between Castle 1 and Castle 3.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-140",
-      "x": 11,
-      "y": 10,
-      "type": "somewhere",
-      "name": "place-road-140",
-      "description": "Road waypoint between Castle 1 and Castle 3.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-141",
-      "x": 1,
-      "y": 9,
-      "type": "somewhere",
-      "name": "place-road-141",
-      "description": "Road waypoint between Castle 5 and Castle 8.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-142",
-      "x": 2,
-      "y": 9,
-      "type": "somewhere",
-      "name": "place-road-142",
-      "description": "Road waypoint between Castle 5 and Castle 8.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-143",
-      "x": 3,
-      "y": 9,
-      "type": "somewhere",
-      "name": "place-road-143",
-      "description": "Road waypoint between Castle 5 and Castle 8.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-144",
-      "x": 5,
-      "y": 9,
-      "type": "somewhere",
-      "name": "place-road-144",
-      "description": "Supplemental waypoint near (5, 9).",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-145",
-      "x": 3,
-      "y": 8,
-      "type": "somewhere",
-      "name": "place-road-145",
-      "description": "Road waypoint between Castle 5 and City 2.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-146",
-      "x": 3,
-      "y": 7,
-      "type": "somewhere",
-      "name": "place-road-146",
-      "description": "Road waypoint between Castle 5 and City 2.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-147",
-      "x": 3,
-      "y": 6,
-      "type": "somewhere",
-      "name": "place-road-147",
-      "description": "Road waypoint between Castle 5 and City 2.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-148",
-      "x": 4,
-      "y": 6,
-      "type": "somewhere",
-      "name": "place-road-148",
-      "description": "Road waypoint between Castle 5 and City 2.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-149",
-      "x": 4,
-      "y": 5,
-      "type": "somewhere",
-      "name": "place-road-149",
-      "description": "Road waypoint between Castle 5 and City 2.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-150",
-      "x": 4,
-      "y": 4,
-      "type": "somewhere",
-      "name": "place-road-150",
-      "description": "Road waypoint between Castle 5 and City 2.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-151",
-      "x": 18,
-      "y": 14,
-      "type": "somewhere",
-      "name": "place-road-151",
-      "description": "Road waypoint between Castle 6 and City 6.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-152",
-      "x": 18,
-      "y": 13,
-      "type": "somewhere",
-      "name": "place-road-152",
-      "description": "Road waypoint between Castle 6 and City 6.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-153",
-      "x": 7,
-      "y": 11,
-      "type": "somewhere",
-      "name": "place-road-153",
-      "description": "Road waypoint between Castle 8 and City 7.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-154",
-      "x": 8,
-      "y": 11,
-      "type": "somewhere",
-      "name": "place-road-154",
-      "description": "Road waypoint between Castle 8 and City 7.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-155",
-      "x": 9,
-      "y": 11,
-      "type": "somewhere",
-      "name": "place-road-155",
-      "description": "Road waypoint between Castle 8 and City 7.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-156",
-      "x": 14,
-      "y": 7,
-      "type": "somewhere",
-      "name": "place-road-156",
-      "description": "Supplemental waypoint near (14, 7).",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-157",
-      "x": 15,
-      "y": 12,
-      "type": "somewhere",
-      "name": "place-road-157",
-      "description": "Road waypoint between City 6 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-158",
-      "x": 14,
-      "y": 12,
-      "type": "somewhere",
-      "name": "place-road-158",
-      "description": "Road waypoint between City 6 and City 4.",
-      "roads": [],
-      "characters": [],
-      "items": []
-    },
-    {
-      "id": "place-road-159",
+      "id": "place-waypoint-36",
       "x": 13,
-      "y": 12,
+      "y": 1,
       "type": "somewhere",
-      "name": "place-road-159",
-      "description": "Road waypoint between City 6 and City 4.",
+      "name": "place-waypoint-36",
+      "description": "Waypoint between place-waypoint-22 and place-waypoint-23",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-37",
+      "x": 17,
+      "y": 2,
+      "type": "somewhere",
+      "name": "place-waypoint-37",
+      "description": "Waypoint between place-waypoint-23 and place-waypoint-24",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-38",
+      "x": 13,
+      "y": 2,
+      "type": "somewhere",
+      "name": "place-waypoint-38",
+      "description": "Waypoint between Castle 2 and place-waypoint-23",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-39",
+      "x": 15,
+      "y": 4,
+      "type": "somewhere",
+      "name": "place-waypoint-39",
+      "description": "Waypoint between place-waypoint-23 and place-waypoint-25",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-40",
+      "x": 16,
+      "y": 7,
+      "type": "somewhere",
+      "name": "place-waypoint-40",
+      "description": "Waypoint between place-waypoint-25 and City 4",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-41",
+      "x": 0,
+      "y": 4,
+      "type": "somewhere",
+      "name": "place-waypoint-41",
+      "description": "Waypoint between place-waypoint-27 and place-waypoint-16",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-42",
+      "x": 3,
+      "y": 5,
+      "type": "somewhere",
+      "name": "place-waypoint-42",
+      "description": "Waypoint between Castle 4 and place-waypoint-26",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-43",
+      "x": 7,
+      "y": 9,
+      "type": "somewhere",
+      "name": "place-waypoint-43",
+      "description": "Waypoint between place-waypoint-26 and place-waypoint-28",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-44",
+      "x": 15,
+      "y": 6,
+      "type": "somewhere",
+      "name": "place-waypoint-44",
+      "description": "Waypoint between place-waypoint-28 and place-waypoint-23",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-45",
+      "x": 4,
+      "y": 5,
+      "type": "somewhere",
+      "name": "place-waypoint-45",
+      "description": "Waypoint between place-waypoint-18 and place-waypoint-27",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-46",
+      "x": 4,
+      "y": 9,
+      "type": "somewhere",
+      "name": "place-waypoint-46",
+      "description": "Waypoint between place-waypoint-26 and Castle 6",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-47",
+      "x": 1,
+      "y": 0,
+      "type": "somewhere",
+      "name": "place-waypoint-47",
+      "description": "Waypoint between place-waypoint-17 and place-waypoint-16",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-48",
+      "x": 14,
+      "y": 5,
+      "type": "somewhere",
+      "name": "place-waypoint-48",
+      "description": "Waypoint between place-waypoint-23 and place-waypoint-28",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-49",
+      "x": 3,
+      "y": 9,
+      "type": "somewhere",
+      "name": "place-waypoint-49",
+      "description": "Waypoint between Castle 6 and place-waypoint-26",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-50",
+      "x": 18,
+      "y": 8,
+      "type": "somewhere",
+      "name": "place-waypoint-50",
+      "description": "Waypoint between place-waypoint-21 and place-waypoint-29",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-51",
+      "x": 15,
+      "y": 8,
+      "type": "somewhere",
+      "name": "place-waypoint-51",
+      "description": "Waypoint between place-waypoint-29 and place-waypoint-25",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-52",
+      "x": 17,
+      "y": 6,
+      "type": "somewhere",
+      "name": "place-waypoint-52",
+      "description": "Waypoint between place-waypoint-29 and place-waypoint-19",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-53",
+      "x": 20,
+      "y": 1,
+      "type": "somewhere",
+      "name": "place-waypoint-53",
+      "description": "Waypoint between place-waypoint-24 and City 7",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-54",
+      "x": 18,
+      "y": 2,
+      "type": "somewhere",
+      "name": "place-waypoint-54",
+      "description": "Waypoint between City 5 and place-waypoint-24",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-55",
+      "x": 1,
+      "y": 3,
+      "type": "somewhere",
+      "name": "place-waypoint-55",
+      "description": "Waypoint between place-waypoint-16 and place-waypoint-27",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-56",
+      "x": 5,
+      "y": 5,
+      "type": "somewhere",
+      "name": "place-waypoint-56",
+      "description": "Waypoint between place-intersection-30 and place-waypoint-18",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-57",
+      "x": 14,
+      "y": 6,
+      "type": "somewhere",
+      "name": "place-waypoint-57",
+      "description": "Waypoint between City 4 and place-waypoint-25",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-58",
+      "x": 16,
+      "y": 4,
+      "type": "somewhere",
+      "name": "place-waypoint-58",
+      "description": "Waypoint between place-waypoint-23 and City 4",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-59",
+      "x": 3,
+      "y": 6,
+      "type": "somewhere",
+      "name": "place-waypoint-59",
+      "description": "Waypoint between place-waypoint-26 and place-intersection-30",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-60",
+      "x": 1,
+      "y": 2,
+      "type": "somewhere",
+      "name": "place-waypoint-60",
+      "description": "Waypoint between place-intersection-30 and Castle 8",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-61",
+      "x": 4,
+      "y": 1,
+      "type": "somewhere",
+      "name": "place-waypoint-61",
+      "description": "Waypoint between place-waypoint-32 and place-waypoint-17",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-62",
+      "x": 19,
+      "y": 8,
+      "type": "somewhere",
+      "name": "place-waypoint-62",
+      "description": "Waypoint between place-waypoint-34 and place-waypoint-21",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-63",
+      "x": 14,
+      "y": 2,
+      "type": "somewhere",
+      "name": "place-waypoint-63",
+      "description": "Waypoint between place-waypoint-36 and place-waypoint-23",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-64",
+      "x": 9,
+      "y": 8,
+      "type": "somewhere",
+      "name": "place-waypoint-64",
+      "description": "Waypoint between place-waypoint-43 and place-waypoint-28",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-65",
+      "x": 12,
+      "y": 6,
+      "type": "somewhere",
+      "name": "place-waypoint-65",
+      "description": "Waypoint between place-waypoint-28 and place-waypoint-44",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-66",
+      "x": 11,
+      "y": 1,
+      "type": "somewhere",
+      "name": "place-waypoint-66",
+      "description": "Waypoint between place-waypoint-36 and place-waypoint-22",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-67",
+      "x": 2,
+      "y": 5,
+      "type": "somewhere",
+      "name": "place-waypoint-67",
+      "description": "Waypoint between place-waypoint-45 and place-waypoint-27",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-68",
+      "x": 2,
+      "y": 0,
+      "type": "somewhere",
+      "name": "place-waypoint-68",
+      "description": "Waypoint between place-waypoint-17 and place-waypoint-47",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-69",
+      "x": 0,
+      "y": 1,
+      "type": "somewhere",
+      "name": "place-waypoint-69",
+      "description": "Waypoint between place-waypoint-47 and place-waypoint-16",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-70",
+      "x": 9,
+      "y": 9,
+      "type": "somewhere",
+      "name": "place-waypoint-70",
+      "description": "Waypoint between place-waypoint-28 and Castle 6",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-71",
+      "x": 5,
+      "y": 4,
+      "type": "somewhere",
+      "name": "place-waypoint-71",
+      "description": "Waypoint between place-waypoint-45 and place-waypoint-18",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-72",
+      "x": 16,
+      "y": 3,
+      "type": "somewhere",
+      "name": "place-waypoint-72",
+      "description": "Waypoint between place-waypoint-23 and place-waypoint-58",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-73",
+      "x": 3,
+      "y": 7,
+      "type": "somewhere",
+      "name": "place-waypoint-73",
+      "description": "Waypoint between place-waypoint-26 and place-waypoint-59",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-74",
+      "x": 1,
+      "y": 4,
+      "type": "somewhere",
+      "name": "place-waypoint-74",
+      "description": "Waypoint between place-intersection-30 and place-waypoint-60",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-75",
+      "x": 12,
+      "y": 7,
+      "type": "somewhere",
+      "name": "place-waypoint-75",
+      "description": "Waypoint between place-waypoint-28 and place-waypoint-65",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-76",
+      "x": 16,
+      "y": 5,
+      "type": "somewhere",
+      "name": "place-waypoint-76",
+      "description": "Waypoint between place-waypoint-44 and place-waypoint-58",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-77",
+      "x": 16,
+      "y": 2,
+      "type": "somewhere",
+      "name": "place-waypoint-77",
+      "description": "Waypoint between place-waypoint-58 and place-waypoint-23",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-78",
+      "x": 15,
+      "y": 5,
+      "type": "somewhere",
+      "name": "place-waypoint-78",
+      "description": "Waypoint between place-waypoint-58 and place-waypoint-48",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-79",
+      "x": 13,
+      "y": 6,
+      "type": "somewhere",
+      "name": "place-waypoint-79",
+      "description": "Waypoint between place-waypoint-48 and place-waypoint-65",
+      "roads": [],
+      "characters": [],
+      "items": []
+    },
+    {
+      "id": "place-waypoint-80",
+      "x": 11,
+      "y": 7,
+      "type": "somewhere",
+      "name": "place-waypoint-80",
+      "description": "Waypoint between place-waypoint-65 and place-waypoint-28",
       "roads": [],
       "characters": [],
       "items": []
@@ -2139,1076 +1132,1924 @@
     {
       "id": "road-0",
       "from": "place-outpost-0",
-      "to": "place-road-16",
-      "description": "Road segment linking Frontier Outpost to place-road-16 across 1 tiles."
+      "to": "place-waypoint-16",
+      "description": "Road segment linking Frontier Outpost to place-waypoint-16 across 2 tiles."
     },
     {
       "id": "road-1",
-      "from": "place-road-16",
-      "to": "place-road-17",
-      "description": "Road segment linking place-road-16 to place-road-17 across 1 tiles."
+      "from": "place-waypoint-16",
+      "to": "place-castle-7",
+      "description": "Road segment linking place-waypoint-16 to Castle 7 across 1 tiles."
     },
     {
       "id": "road-2",
-      "from": "place-road-17",
-      "to": "place-road-62",
-      "description": "Road segment linking place-road-17 to place-road-62 across 1 tiles."
-    },
-    {
-      "id": "road-3",
-      "from": "place-road-62",
-      "to": "place-road-63",
-      "description": "Road segment linking place-road-62 to place-road-63 across 1 tiles."
+      "from": "place-outpost-0",
+      "to": "place-waypoint-16",
+      "description": "Road segment linking Frontier Outpost to place-waypoint-16 across 2 tiles."
     },
     {
       "id": "road-4",
-      "from": "place-road-63",
-      "to": "place-road-64",
-      "description": "Road segment linking place-road-63 to place-road-64 across 1 tiles."
-    },
-    {
-      "id": "road-5",
-      "from": "place-road-64",
-      "to": "place-road-18",
-      "description": "Road segment linking place-road-64 to place-road-18 across 1 tiles."
+      "from": "place-outpost-0",
+      "to": "place-waypoint-16",
+      "description": "Road segment linking Frontier Outpost to place-waypoint-16 across 2 tiles."
     },
     {
       "id": "road-6",
-      "from": "place-road-18",
-      "to": "place-city-10",
-      "description": "Road segment linking place-road-18 to City 2 across 1 tiles."
-    },
-    {
-      "id": "road-7",
-      "from": "place-city-10",
-      "to": "place-road-19",
-      "description": "Road segment linking City 2 to place-road-19 across 2 tiles."
-    },
-    {
-      "id": "road-8",
-      "from": "place-road-19",
-      "to": "place-road-20",
-      "description": "Road segment linking place-road-19 to place-road-20 across 1 tiles."
+      "from": "place-outpost-0",
+      "to": "place-waypoint-16",
+      "description": "Road segment linking Frontier Outpost to place-waypoint-16 across 2 tiles."
     },
     {
       "id": "road-9",
-      "from": "place-road-20",
-      "to": "place-road-21",
-      "description": "Road segment linking place-road-20 to place-road-21 across 1 tiles."
+      "from": "place-waypoint-18",
+      "to": "place-castle-4",
+      "description": "Road segment linking place-waypoint-18 to Castle 4 across 1 tiles."
     },
     {
       "id": "road-10",
-      "from": "place-road-21",
-      "to": "place-city-9",
-      "description": "Road segment linking place-road-21 to City 1 across 1 tiles."
+      "from": "place-castle-1",
+      "to": "place-waypoint-19",
+      "description": "Road segment linking Castle 1 to place-waypoint-19 across 2 tiles."
     },
     {
       "id": "road-11",
-      "from": "place-city-9",
-      "to": "place-road-22",
-      "description": "Road segment linking City 1 to place-road-22 across 1 tiles."
+      "from": "place-waypoint-19",
+      "to": "place-city-12",
+      "description": "Road segment linking place-waypoint-19 to City 4 across 2 tiles."
     },
     {
       "id": "road-12",
-      "from": "place-road-22",
-      "to": "place-road-23",
-      "description": "Road segment linking place-road-22 to place-road-23 across 1 tiles."
+      "from": "place-castle-1",
+      "to": "place-waypoint-19",
+      "description": "Road segment linking Castle 1 to place-waypoint-19 across 2 tiles."
     },
     {
       "id": "road-13",
-      "from": "place-road-23",
-      "to": "place-road-24",
-      "description": "Road segment linking place-road-23 to place-road-24 across 1 tiles."
+      "from": "place-waypoint-19",
+      "to": "place-city-13",
+      "description": "Road segment linking place-waypoint-19 to City 5 across 2 tiles."
     },
     {
       "id": "road-14",
-      "from": "place-road-24",
-      "to": "place-road-25",
-      "description": "Road segment linking place-road-24 to place-road-25 across 1 tiles."
+      "from": "place-castle-1",
+      "to": "place-waypoint-20",
+      "description": "Road segment linking Castle 1 to place-waypoint-20 across 2 tiles."
     },
     {
       "id": "road-15",
-      "from": "place-road-25",
-      "to": "place-road-26",
-      "description": "Road segment linking place-road-25 to place-road-26 across 1 tiles."
+      "from": "place-waypoint-20",
+      "to": "place-city-15",
+      "description": "Road segment linking place-waypoint-20 to City 7 across 2 tiles."
     },
     {
       "id": "road-16",
-      "from": "place-road-26",
-      "to": "place-road-27",
-      "description": "Road segment linking place-road-26 to place-road-27 across 1 tiles."
-    },
-    {
-      "id": "road-17",
-      "from": "place-road-27",
-      "to": "place-castle-4",
-      "description": "Road segment linking place-road-27 to Castle 4 across 1 tiles."
+      "from": "place-castle-1",
+      "to": "place-waypoint-19",
+      "description": "Road segment linking Castle 1 to place-waypoint-19 across 2 tiles."
     },
     {
       "id": "road-18",
-      "from": "place-castle-4",
-      "to": "place-road-28",
-      "description": "Road segment linking Castle 4 to place-road-28 across 1 tiles."
+      "from": "place-waypoint-21",
+      "to": "place-city-9",
+      "description": "Road segment linking place-waypoint-21 to City 1 across 1 tiles."
     },
     {
       "id": "road-19",
-      "from": "place-road-28",
-      "to": "place-road-29",
-      "description": "Road segment linking place-road-28 to place-road-29 across 1 tiles."
-    },
-    {
-      "id": "road-20",
-      "from": "place-road-29",
-      "to": "place-road-30",
-      "description": "Road segment linking place-road-29 to place-road-30 across 1 tiles."
+      "from": "place-castle-2",
+      "to": "place-waypoint-22",
+      "description": "Road segment linking Castle 2 to place-waypoint-22 across 2 tiles."
     },
     {
       "id": "road-21",
-      "from": "place-road-30",
-      "to": "place-city-11",
-      "description": "Road segment linking place-road-30 to City 3 across 1 tiles."
-    },
-    {
-      "id": "road-22",
-      "from": "place-castle-4",
-      "to": "place-road-31",
-      "description": "Road segment linking Castle 4 to place-road-31 across 2 tiles."
-    },
-    {
-      "id": "road-23",
-      "from": "place-road-31",
-      "to": "place-road-32",
-      "description": "Road segment linking place-road-31 to place-road-32 across 1 tiles."
+      "from": "place-castle-2",
+      "to": "place-waypoint-22",
+      "description": "Road segment linking Castle 2 to place-waypoint-22 across 2 tiles."
     },
     {
       "id": "road-24",
-      "from": "place-road-32",
-      "to": "place-road-33",
-      "description": "Road segment linking place-road-32 to place-road-33 across 1 tiles."
+      "from": "place-waypoint-24",
+      "to": "place-city-11",
+      "description": "Road segment linking place-waypoint-24 to City 3 across 1 tiles."
     },
     {
       "id": "road-25",
-      "from": "place-road-33",
-      "to": "place-road-34",
-      "description": "Road segment linking place-road-33 to place-road-34 across 1 tiles."
-    },
-    {
-      "id": "road-26",
-      "from": "place-road-34",
-      "to": "place-road-35",
-      "description": "Road segment linking place-road-34 to place-road-35 across 1 tiles."
-    },
-    {
-      "id": "road-27",
-      "from": "place-road-35",
-      "to": "place-castle-2",
-      "description": "Road segment linking place-road-35 to Castle 2 across 1 tiles."
-    },
-    {
-      "id": "road-28",
       "from": "place-castle-2",
-      "to": "place-road-65",
-      "description": "Road segment linking Castle 2 to place-road-65 across 1 tiles."
-    },
-    {
-      "id": "road-29",
-      "from": "place-road-65",
-      "to": "place-road-36",
-      "description": "Road segment linking place-road-65 to place-road-36 across 1 tiles."
-    },
-    {
-      "id": "road-30",
-      "from": "place-road-36",
-      "to": "place-road-37",
-      "description": "Road segment linking place-road-36 to place-road-37 across 1 tiles."
+      "to": "place-waypoint-22",
+      "description": "Road segment linking Castle 2 to place-waypoint-22 across 2 tiles."
     },
     {
       "id": "road-31",
-      "from": "place-road-37",
-      "to": "place-city-13",
-      "description": "Road segment linking place-road-37 to City 5 across 1 tiles."
+      "from": "place-waypoint-25",
+      "to": "place-city-10",
+      "description": "Road segment linking place-waypoint-25 to City 2 across 1 tiles."
     },
     {
       "id": "road-32",
       "from": "place-castle-2",
-      "to": "place-road-38",
-      "description": "Road segment linking Castle 2 to place-road-38 across 1 tiles."
-    },
-    {
-      "id": "road-33",
-      "from": "place-road-38",
-      "to": "place-road-39",
-      "description": "Road segment linking place-road-38 to place-road-39 across 1 tiles."
-    },
-    {
-      "id": "road-34",
-      "from": "place-road-39",
-      "to": "place-road-40",
-      "description": "Road segment linking place-road-39 to place-road-40 across 1 tiles."
-    },
-    {
-      "id": "road-35",
-      "from": "place-road-40",
-      "to": "place-road-41",
-      "description": "Road segment linking place-road-40 to place-road-41 across 1 tiles."
+      "to": "place-waypoint-22",
+      "description": "Road segment linking Castle 2 to place-waypoint-22 across 2 tiles."
     },
     {
       "id": "road-36",
-      "from": "place-road-41",
-      "to": "place-road-66",
-      "description": "Road segment linking place-road-41 to place-road-66 across 1 tiles."
+      "from": "place-castle-3",
+      "to": "place-waypoint-26",
+      "description": "Road segment linking Castle 3 to place-waypoint-26 across 2 tiles."
     },
     {
       "id": "road-37",
-      "from": "place-road-66",
-      "to": "place-castle-3",
-      "description": "Road segment linking place-road-66 to Castle 3 across 1 tiles."
+      "from": "place-waypoint-26",
+      "to": "place-city-14",
+      "description": "Road segment linking place-waypoint-26 to City 6 across 2 tiles."
     },
     {
       "id": "road-38",
       "from": "place-castle-3",
-      "to": "place-road-42",
-      "description": "Road segment linking Castle 3 to place-road-42 across 1 tiles."
-    },
-    {
-      "id": "road-39",
-      "from": "place-road-42",
-      "to": "place-road-67",
-      "description": "Road segment linking place-road-42 to place-road-67 across 1 tiles."
+      "to": "place-waypoint-27",
+      "description": "Road segment linking Castle 3 to place-waypoint-27 across 2 tiles."
     },
     {
       "id": "road-40",
-      "from": "place-road-67",
-      "to": "place-road-68",
-      "description": "Road segment linking place-road-67 to place-road-68 across 1 tiles."
+      "from": "place-waypoint-16",
+      "to": "place-castle-7",
+      "description": "Road segment linking place-waypoint-16 to Castle 7 across 1 tiles."
     },
     {
       "id": "road-41",
-      "from": "place-road-68",
-      "to": "place-city-15",
-      "description": "Road segment linking place-road-68 to City 7 across 1 tiles."
-    },
-    {
-      "id": "road-42",
-      "from": "place-city-15",
-      "to": "place-road-43",
-      "description": "Road segment linking City 7 to place-road-43 across 1 tiles."
-    },
-    {
-      "id": "road-43",
-      "from": "place-road-43",
-      "to": "place-road-44",
-      "description": "Road segment linking place-road-43 to place-road-44 across 1 tiles."
+      "from": "place-castle-3",
+      "to": "place-waypoint-27",
+      "description": "Road segment linking Castle 3 to place-waypoint-27 across 2 tiles."
     },
     {
       "id": "road-44",
-      "from": "place-road-44",
-      "to": "place-road-45",
-      "description": "Road segment linking place-road-44 to place-road-45 across 1 tiles."
-    },
-    {
-      "id": "road-45",
-      "from": "place-road-45",
-      "to": "place-city-12",
-      "description": "Road segment linking place-road-45 to City 4 across 1 tiles."
+      "from": "place-castle-3",
+      "to": "place-waypoint-27",
+      "description": "Road segment linking Castle 3 to place-waypoint-27 across 2 tiles."
     },
     {
       "id": "road-46",
-      "from": "place-castle-3",
-      "to": "place-road-69",
-      "description": "Road segment linking Castle 3 to place-road-69 across 2 tiles."
-    },
-    {
-      "id": "road-47",
-      "from": "place-road-69",
-      "to": "place-road-70",
-      "description": "Road segment linking place-road-69 to place-road-70 across 1 tiles."
-    },
-    {
-      "id": "road-48",
-      "from": "place-road-70",
-      "to": "place-road-71",
-      "description": "Road segment linking place-road-70 to place-road-71 across 1 tiles."
-    },
-    {
-      "id": "road-49",
-      "from": "place-road-71",
-      "to": "place-castle-7",
-      "description": "Road segment linking place-road-71 to Castle 7 across 1 tiles."
-    },
-    {
-      "id": "road-50",
-      "from": "place-city-15",
-      "to": "place-road-46",
-      "description": "Road segment linking City 7 to place-road-46 across 1 tiles."
-    },
-    {
-      "id": "road-51",
-      "from": "place-road-46",
-      "to": "place-road-47",
-      "description": "Road segment linking place-road-46 to place-road-47 across 1 tiles."
+      "from": "place-waypoint-18",
+      "to": "place-castle-4",
+      "description": "Road segment linking place-waypoint-18 to Castle 4 across 1 tiles."
     },
     {
       "id": "road-52",
-      "from": "place-road-47",
-      "to": "place-road-72",
-      "description": "Road segment linking place-road-47 to place-road-72 across 1 tiles."
-    },
-    {
-      "id": "road-53",
-      "from": "place-road-72",
-      "to": "place-road-73",
-      "description": "Road segment linking place-road-72 to place-road-73 across 1 tiles."
+      "from": "place-castle-4",
+      "to": "place-waypoint-18",
+      "description": "Road segment linking Castle 4 to place-waypoint-18 across 1 tiles."
     },
     {
       "id": "road-54",
-      "from": "place-road-73",
-      "to": "place-castle-1",
-      "description": "Road segment linking place-road-73 to Castle 1 across 1 tiles."
+      "from": "place-waypoint-17",
+      "to": "place-castle-8",
+      "description": "Road segment linking place-waypoint-17 to Castle 8 across 2 tiles."
     },
     {
       "id": "road-55",
-      "from": "place-city-15",
-      "to": "place-road-74",
-      "description": "Road segment linking City 7 to place-road-74 across 3 tiles."
-    },
-    {
-      "id": "road-56",
-      "from": "place-road-74",
-      "to": "place-road-48",
-      "description": "Road segment linking place-road-74 to place-road-48 across 1 tiles."
-    },
-    {
-      "id": "road-57",
-      "from": "place-road-48",
-      "to": "place-castle-8",
-      "description": "Road segment linking place-road-48 to Castle 8 across 1 tiles."
-    },
-    {
-      "id": "road-58",
-      "from": "place-city-13",
-      "to": "place-road-49",
-      "description": "Road segment linking City 5 to place-road-49 across 1 tiles."
+      "from": "place-castle-4",
+      "to": "place-waypoint-18",
+      "description": "Road segment linking Castle 4 to place-waypoint-18 across 1 tiles."
     },
     {
       "id": "road-59",
-      "from": "place-road-49",
-      "to": "place-road-50",
-      "description": "Road segment linking place-road-49 to place-road-50 across 1 tiles."
-    },
-    {
-      "id": "road-60",
-      "from": "place-road-50",
-      "to": "place-road-51",
-      "description": "Road segment linking place-road-50 to place-road-51 across 1 tiles."
-    },
-    {
-      "id": "road-61",
-      "from": "place-road-51",
-      "to": "place-road-52",
-      "description": "Road segment linking place-road-51 to place-road-52 across 1 tiles."
+      "from": "place-castle-4",
+      "to": "place-waypoint-18",
+      "description": "Road segment linking Castle 4 to place-waypoint-18 across 1 tiles."
     },
     {
       "id": "road-62",
-      "from": "place-road-52",
-      "to": "place-road-53",
-      "description": "Road segment linking place-road-52 to place-road-53 across 1 tiles."
-    },
-    {
-      "id": "road-63",
-      "from": "place-road-53",
-      "to": "place-city-14",
-      "description": "Road segment linking place-road-53 to City 6 across 1 tiles."
-    },
-    {
-      "id": "road-64",
-      "from": "place-city-14",
-      "to": "place-road-54",
-      "description": "Road segment linking City 6 to place-road-54 across 1 tiles."
-    },
-    {
-      "id": "road-65",
-      "from": "place-road-54",
-      "to": "place-road-75",
-      "description": "Road segment linking place-road-54 to place-road-75 across 1 tiles."
-    },
-    {
-      "id": "road-66",
-      "from": "place-road-75",
-      "to": "place-road-76",
-      "description": "Road segment linking place-road-75 to place-road-76 across 1 tiles."
-    },
-    {
-      "id": "road-67",
-      "from": "place-road-76",
-      "to": "place-road-77",
-      "description": "Road segment linking place-road-76 to place-road-77 across 1 tiles."
+      "from": "place-waypoint-16",
+      "to": "place-castle-7",
+      "description": "Road segment linking place-waypoint-16 to Castle 7 across 1 tiles."
     },
     {
       "id": "road-68",
-      "from": "place-road-77",
-      "to": "place-castle-6",
-      "description": "Road segment linking place-road-77 to Castle 6 across 1 tiles."
-    },
-    {
-      "id": "road-69",
-      "from": "place-castle-8",
-      "to": "place-road-78",
-      "description": "Road segment linking Castle 8 to place-road-78 across 1 tiles."
+      "from": "place-waypoint-26",
+      "to": "place-city-14",
+      "description": "Road segment linking place-waypoint-26 to City 6 across 2 tiles."
     },
     {
       "id": "road-70",
-      "from": "place-road-78",
-      "to": "place-road-79",
-      "description": "Road segment linking place-road-78 to place-road-79 across 1 tiles."
+      "from": "place-waypoint-16",
+      "to": "place-castle-7",
+      "description": "Road segment linking place-waypoint-16 to Castle 7 across 1 tiles."
     },
     {
       "id": "road-71",
-      "from": "place-road-79",
-      "to": "place-road-80",
-      "description": "Road segment linking place-road-79 to place-road-80 across 1 tiles."
-    },
-    {
-      "id": "road-72",
-      "from": "place-road-80",
-      "to": "place-road-81",
-      "description": "Road segment linking place-road-80 to place-road-81 across 1 tiles."
-    },
-    {
-      "id": "road-73",
-      "from": "place-road-81",
-      "to": "place-road-82",
-      "description": "Road segment linking place-road-81 to place-road-82 across 1 tiles."
+      "from": "place-city-9",
+      "to": "place-waypoint-21",
+      "description": "Road segment linking City 1 to place-waypoint-21 across 1 tiles."
     },
     {
       "id": "road-74",
-      "from": "place-road-82",
-      "to": "place-road-83",
-      "description": "Road segment linking place-road-82 to place-road-83 across 1 tiles."
+      "from": "place-waypoint-25",
+      "to": "place-city-10",
+      "description": "Road segment linking place-waypoint-25 to City 2 across 1 tiles."
     },
     {
       "id": "road-75",
-      "from": "place-road-83",
-      "to": "place-road-84",
-      "description": "Road segment linking place-road-83 to place-road-84 across 1 tiles."
-    },
-    {
-      "id": "road-76",
-      "from": "place-road-84",
-      "to": "place-castle-5",
-      "description": "Road segment linking place-road-84 to Castle 5 across 1 tiles."
+      "from": "place-city-10",
+      "to": "place-waypoint-25",
+      "description": "Road segment linking City 2 to place-waypoint-25 across 1 tiles."
     },
     {
       "id": "road-77",
-      "from": "place-city-12",
-      "to": "place-road-55",
-      "description": "Road segment linking City 4 to place-road-55 across 1 tiles."
-    },
-    {
-      "id": "road-78",
-      "from": "place-road-55",
-      "to": "place-road-56",
-      "description": "Road segment linking place-road-55 to place-road-56 across 1 tiles."
-    },
-    {
-      "id": "road-79",
-      "from": "place-road-56",
-      "to": "place-road-57",
-      "description": "Road segment linking place-road-56 to place-road-57 across 1 tiles."
+      "from": "place-city-10",
+      "to": "place-waypoint-25",
+      "description": "Road segment linking City 2 to place-waypoint-25 across 1 tiles."
     },
     {
       "id": "road-80",
-      "from": "place-road-57",
-      "to": "place-road-58",
-      "description": "Road segment linking place-road-57 to place-road-58 across 1 tiles."
+      "from": "place-waypoint-19",
+      "to": "place-castle-1",
+      "description": "Road segment linking place-waypoint-19 to Castle 1 across 2 tiles."
     },
     {
       "id": "road-81",
-      "from": "place-road-58",
-      "to": "place-road-59",
-      "description": "Road segment linking place-road-58 to place-road-59 across 1 tiles."
-    },
-    {
-      "id": "road-82",
-      "from": "place-road-59",
-      "to": "place-city-14",
-      "description": "Road segment linking place-road-59 to City 6 across 1 tiles."
+      "from": "place-city-11",
+      "to": "place-waypoint-24",
+      "description": "Road segment linking City 3 to place-waypoint-24 across 1 tiles."
     },
     {
       "id": "road-83",
-      "from": "place-city-9",
-      "to": "place-city-11",
-      "description": "Road segment linking City 1 to City 3 across 9 tiles."
-    },
-    {
-      "id": "road-84",
       "from": "place-city-11",
-      "to": "place-road-85",
-      "description": "Road segment linking City 3 to place-road-85 across 1 tiles."
+      "to": "place-waypoint-24",
+      "description": "Road segment linking City 3 to place-waypoint-24 across 1 tiles."
     },
     {
       "id": "road-85",
-      "from": "place-road-85",
-      "to": "place-road-86",
-      "description": "Road segment linking place-road-85 to place-road-86 across 1 tiles."
-    },
-    {
-      "id": "road-86",
-      "from": "place-road-86",
-      "to": "place-road-87",
-      "description": "Road segment linking place-road-86 to place-road-87 across 1 tiles."
+      "from": "place-city-11",
+      "to": "place-waypoint-24",
+      "description": "Road segment linking City 3 to place-waypoint-24 across 1 tiles."
     },
     {
       "id": "road-87",
-      "from": "place-road-87",
-      "to": "place-road-88",
-      "description": "Road segment linking place-road-87 to place-road-88 across 1 tiles."
+      "from": "place-waypoint-20",
+      "to": "place-castle-1",
+      "description": "Road segment linking place-waypoint-20 to Castle 1 across 2 tiles."
     },
     {
       "id": "road-88",
-      "from": "place-road-88",
-      "to": "place-road-89",
-      "description": "Road segment linking place-road-88 to place-road-89 across 1 tiles."
+      "from": "place-city-12",
+      "to": "place-waypoint-19",
+      "description": "Road segment linking City 4 to place-waypoint-19 across 2 tiles."
     },
     {
       "id": "road-89",
-      "from": "place-road-89",
-      "to": "place-road-90",
-      "description": "Road segment linking place-road-89 to place-road-90 across 1 tiles."
+      "from": "place-waypoint-19",
+      "to": "place-city-13",
+      "description": "Road segment linking place-waypoint-19 to City 5 across 2 tiles."
     },
     {
       "id": "road-90",
-      "from": "place-road-90",
-      "to": "place-road-91",
-      "description": "Road segment linking place-road-90 to place-road-91 across 1 tiles."
-    },
-    {
-      "id": "road-91",
-      "from": "place-road-91",
-      "to": "place-road-92",
-      "description": "Road segment linking place-road-91 to place-road-92 across 1 tiles."
+      "from": "place-city-12",
+      "to": "place-waypoint-19",
+      "description": "Road segment linking City 4 to place-waypoint-19 across 2 tiles."
     },
     {
       "id": "road-92",
-      "from": "place-road-92",
-      "to": "place-road-93",
-      "description": "Road segment linking place-road-92 to place-road-93 across 1 tiles."
-    },
-    {
-      "id": "road-93",
-      "from": "place-road-93",
-      "to": "place-city-13",
-      "description": "Road segment linking place-road-93 to City 5 across 2 tiles."
-    },
-    {
-      "id": "road-94",
-      "from": "place-city-12",
-      "to": "place-road-94",
-      "description": "Road segment linking City 4 to place-road-94 across 6 tiles."
+      "from": "place-waypoint-21",
+      "to": "place-city-9",
+      "description": "Road segment linking place-waypoint-21 to City 1 across 1 tiles."
     },
     {
       "id": "road-95",
-      "from": "place-road-94",
-      "to": "place-road-95",
-      "description": "Road segment linking place-road-94 to place-road-95 across 2 tiles."
-    },
-    {
-      "id": "road-96",
-      "from": "place-road-95",
-      "to": "place-road-96",
-      "description": "Road segment linking place-road-95 to place-road-96 across 1 tiles."
-    },
-    {
-      "id": "road-97",
-      "from": "place-road-96",
-      "to": "place-road-97",
-      "description": "Road segment linking place-road-96 to place-road-97 across 1 tiles."
+      "from": "place-city-15",
+      "to": "place-waypoint-20",
+      "description": "Road segment linking City 7 to place-waypoint-20 across 2 tiles."
     },
     {
       "id": "road-98",
-      "from": "place-road-97",
-      "to": "place-road-98",
-      "description": "Road segment linking place-road-97 to place-road-98 across 1 tiles."
-    },
-    {
-      "id": "road-99",
-      "from": "place-road-98",
-      "to": "place-city-13",
-      "description": "Road segment linking place-road-98 to City 5 across 1 tiles."
-    },
-    {
-      "id": "road-100",
-      "from": "place-city-10",
-      "to": "place-road-99",
-      "description": "Road segment linking City 2 to place-road-99 across 5 tiles."
-    },
-    {
-      "id": "road-101",
-      "from": "place-road-99",
-      "to": "place-road-100",
-      "description": "Road segment linking place-road-99 to place-road-100 across 1 tiles."
-    },
-    {
-      "id": "road-102",
-      "from": "place-road-100",
-      "to": "place-road-101",
-      "description": "Road segment linking place-road-100 to place-road-101 across 1 tiles."
+      "from": "place-waypoint-21",
+      "to": "place-city-9",
+      "description": "Road segment linking place-waypoint-21 to City 1 across 1 tiles."
     },
     {
       "id": "road-103",
-      "from": "place-road-101",
-      "to": "place-road-102",
-      "description": "Road segment linking place-road-101 to place-road-102 across 1 tiles."
+      "from": "place-waypoint-27",
+      "to": "place-castle-3",
+      "description": "Road segment linking place-waypoint-27 to Castle 3 across 2 tiles."
     },
     {
       "id": "road-104",
-      "from": "place-road-102",
-      "to": "place-road-103",
-      "description": "Road segment linking place-road-102 to place-road-103 across 1 tiles."
-    },
-    {
-      "id": "road-105",
-      "from": "place-road-103",
-      "to": "place-city-11",
-      "description": "Road segment linking place-road-103 to City 3 across 5 tiles."
-    },
-    {
-      "id": "road-106",
-      "from": "place-city-10",
-      "to": "place-road-104",
-      "description": "Road segment linking City 2 to place-road-104 across 1 tiles."
-    },
-    {
-      "id": "road-107",
-      "from": "place-road-104",
-      "to": "place-road-105",
-      "description": "Road segment linking place-road-104 to place-road-105 across 1 tiles."
+      "from": "place-waypoint-27",
+      "to": "place-waypoint-27",
+      "description": "Road segment linking place-waypoint-27 to place-waypoint-27 across 0 tiles."
     },
     {
       "id": "road-108",
-      "from": "place-road-105",
-      "to": "place-road-106",
-      "description": "Road segment linking place-road-105 to place-road-106 across 1 tiles."
-    },
-    {
-      "id": "road-109",
-      "from": "place-road-106",
-      "to": "place-road-107",
-      "description": "Road segment linking place-road-106 to place-road-107 across 1 tiles."
-    },
-    {
-      "id": "road-110",
-      "from": "place-road-107",
-      "to": "place-road-108",
-      "description": "Road segment linking place-road-107 to place-road-108 across 1 tiles."
+      "from": "place-waypoint-19",
+      "to": "place-city-12",
+      "description": "Road segment linking place-waypoint-19 to City 4 across 2 tiles."
     },
     {
       "id": "road-111",
-      "from": "place-road-108",
-      "to": "place-road-60",
-      "description": "Road segment linking place-road-108 to place-road-60 across 1 tiles."
-    },
-    {
-      "id": "road-112",
-      "from": "place-road-60",
-      "to": "place-road-61",
-      "description": "Road segment linking place-road-60 to place-road-61 across 1 tiles."
-    },
-    {
-      "id": "road-113",
-      "from": "place-road-61",
-      "to": "place-road-109",
-      "description": "Road segment linking place-road-61 to place-road-109 across 2 tiles."
+      "from": "place-city-12",
+      "to": "place-city-12",
+      "description": "Road segment linking City 4 to City 4 across 0 tiles."
     },
     {
       "id": "road-114",
-      "from": "place-road-109",
-      "to": "place-road-110",
-      "description": "Road segment linking place-road-109 to place-road-110 across 1 tiles."
+      "from": "place-waypoint-16",
+      "to": "place-waypoint-31",
+      "description": "Road segment linking place-waypoint-16 to place-waypoint-31 across 2 tiles."
     },
     {
       "id": "road-115",
-      "from": "place-road-110",
-      "to": "place-road-111",
-      "description": "Road segment linking place-road-110 to place-road-111 across 2 tiles."
-    },
-    {
-      "id": "road-116",
-      "from": "place-road-111",
-      "to": "place-road-112",
-      "description": "Road segment linking place-road-111 to place-road-112 across 1 tiles."
-    },
-    {
-      "id": "road-117",
-      "from": "place-road-112",
-      "to": "place-road-113",
-      "description": "Road segment linking place-road-112 to place-road-113 across 1 tiles."
+      "from": "place-waypoint-31",
+      "to": "place-castle-8",
+      "description": "Road segment linking place-waypoint-31 to Castle 8 across 2 tiles."
     },
     {
       "id": "road-118",
-      "from": "place-road-113",
-      "to": "place-road-114",
-      "description": "Road segment linking place-road-113 to place-road-114 across 1 tiles."
+      "from": "place-waypoint-17",
+      "to": "place-waypoint-33",
+      "description": "Road segment linking place-waypoint-17 to place-waypoint-33 across 2 tiles."
     },
     {
       "id": "road-119",
-      "from": "place-road-114",
-      "to": "place-road-115",
-      "description": "Road segment linking place-road-114 to place-road-115 across 1 tiles."
-    },
-    {
-      "id": "road-120",
-      "from": "place-road-115",
-      "to": "place-city-12",
-      "description": "Road segment linking place-road-115 to City 4 across 3 tiles."
-    },
-    {
-      "id": "road-121",
-      "from": "place-city-9",
-      "to": "place-road-116",
-      "description": "Road segment linking City 1 to place-road-116 across 14 tiles."
+      "from": "place-waypoint-33",
+      "to": "place-waypoint-18",
+      "description": "Road segment linking place-waypoint-33 to place-waypoint-18 across 2 tiles."
     },
     {
       "id": "road-122",
-      "from": "place-road-116",
-      "to": "place-road-117",
-      "description": "Road segment linking place-road-116 to place-road-117 across 1 tiles."
+      "from": "place-waypoint-22",
+      "to": "place-waypoint-35",
+      "description": "Road segment linking place-waypoint-22 to place-waypoint-35 across 2 tiles."
     },
     {
       "id": "road-123",
-      "from": "place-road-117",
-      "to": "place-city-14",
-      "description": "Road segment linking place-road-117 to City 6 across 7 tiles."
-    },
-    {
-      "id": "road-124",
-      "from": "place-castle-1",
-      "to": "place-road-118",
-      "description": "Road segment linking Castle 1 to place-road-118 across 1 tiles."
-    },
-    {
-      "id": "road-125",
-      "from": "place-road-118",
-      "to": "place-road-119",
-      "description": "Road segment linking place-road-118 to place-road-119 across 1 tiles."
+      "from": "place-waypoint-35",
+      "to": "place-castle-5",
+      "description": "Road segment linking place-waypoint-35 to Castle 5 across 1 tiles."
     },
     {
       "id": "road-126",
-      "from": "place-road-119",
-      "to": "place-road-120",
-      "description": "Road segment linking place-road-119 to place-road-120 across 1 tiles."
+      "from": "place-waypoint-23",
+      "to": "place-waypoint-37",
+      "description": "Road segment linking place-waypoint-23 to place-waypoint-37 across 2 tiles."
     },
     {
       "id": "road-127",
-      "from": "place-road-120",
-      "to": "place-road-121",
-      "description": "Road segment linking place-road-120 to place-road-121 across 1 tiles."
-    },
-    {
-      "id": "road-128",
-      "from": "place-road-121",
-      "to": "place-castle-8",
-      "description": "Road segment linking place-road-121 to Castle 8 across 2 tiles."
-    },
-    {
-      "id": "road-129",
-      "from": "place-castle-7",
-      "to": "place-road-122",
-      "description": "Road segment linking Castle 7 to place-road-122 across 3 tiles."
+      "from": "place-waypoint-37",
+      "to": "place-waypoint-24",
+      "description": "Road segment linking place-waypoint-37 to place-waypoint-24 across 2 tiles."
     },
     {
       "id": "road-130",
-      "from": "place-road-122",
-      "to": "place-road-123",
-      "description": "Road segment linking place-road-122 to place-road-123 across 1 tiles."
+      "from": "place-waypoint-23",
+      "to": "place-waypoint-37",
+      "description": "Road segment linking place-waypoint-23 to place-waypoint-37 across 2 tiles."
     },
     {
       "id": "road-131",
-      "from": "place-road-123",
-      "to": "place-road-124",
-      "description": "Road segment linking place-road-123 to place-road-124 across 1 tiles."
+      "from": "place-waypoint-37",
+      "to": "place-city-13",
+      "description": "Road segment linking place-waypoint-37 to City 5 across 1 tiles."
     },
     {
       "id": "road-132",
-      "from": "place-road-124",
-      "to": "place-castle-8",
-      "description": "Road segment linking place-road-124 to Castle 8 across 1 tiles."
+      "from": "place-castle-2",
+      "to": "place-waypoint-38",
+      "description": "Road segment linking Castle 2 to place-waypoint-38 across 2 tiles."
     },
     {
       "id": "road-133",
-      "from": "place-castle-2",
-      "to": "place-road-125",
-      "description": "Road segment linking Castle 2 to place-road-125 across 4 tiles."
-    },
-    {
-      "id": "road-134",
-      "from": "place-road-125",
-      "to": "place-road-126",
-      "description": "Road segment linking place-road-125 to place-road-126 across 1 tiles."
+      "from": "place-waypoint-38",
+      "to": "place-waypoint-23",
+      "description": "Road segment linking place-waypoint-38 to place-waypoint-23 across 2 tiles."
     },
     {
       "id": "road-135",
-      "from": "place-road-126",
-      "to": "place-road-127",
-      "description": "Road segment linking place-road-126 to place-road-127 across 1 tiles."
-    },
-    {
-      "id": "road-136",
-      "from": "place-road-127",
-      "to": "place-castle-7",
-      "description": "Road segment linking place-road-127 to Castle 7 across 1 tiles."
-    },
-    {
-      "id": "road-137",
-      "from": "place-outpost-0",
-      "to": "place-road-128",
-      "description": "Road segment linking Frontier Outpost to place-road-128 across 3 tiles."
+      "from": "place-city-13",
+      "to": "place-waypoint-19",
+      "description": "Road segment linking City 5 to place-waypoint-19 across 2 tiles."
     },
     {
       "id": "road-138",
-      "from": "place-road-128",
-      "to": "place-road-129",
-      "description": "Road segment linking place-road-128 to place-road-129 across 1 tiles."
-    },
-    {
-      "id": "road-139",
-      "from": "place-road-129",
-      "to": "place-road-130",
-      "description": "Road segment linking place-road-129 to place-road-130 across 1 tiles."
+      "from": "place-waypoint-23",
+      "to": "place-waypoint-39",
+      "description": "Road segment linking place-waypoint-23 to place-waypoint-39 across 2 tiles."
     },
     {
       "id": "road-140",
-      "from": "place-road-130",
-      "to": "place-road-131",
-      "description": "Road segment linking place-road-130 to place-road-131 across 1 tiles."
+      "from": "place-waypoint-25",
+      "to": "place-waypoint-40",
+      "description": "Road segment linking place-waypoint-25 to place-waypoint-40 across 2 tiles."
     },
     {
       "id": "road-141",
-      "from": "place-road-131",
-      "to": "place-road-132",
-      "description": "Road segment linking place-road-131 to place-road-132 across 1 tiles."
+      "from": "place-waypoint-40",
+      "to": "place-city-12",
+      "description": "Road segment linking place-waypoint-40 to City 4 across 1 tiles."
     },
     {
       "id": "road-142",
-      "from": "place-road-132",
-      "to": "place-road-133",
-      "description": "Road segment linking place-road-132 to place-road-133 across 1 tiles."
+      "from": "place-waypoint-27",
+      "to": "place-waypoint-41",
+      "description": "Road segment linking place-waypoint-27 to place-waypoint-41 across 2 tiles."
     },
     {
       "id": "road-143",
-      "from": "place-road-133",
-      "to": "place-castle-5",
-      "description": "Road segment linking place-road-133 to Castle 5 across 1 tiles."
+      "from": "place-waypoint-41",
+      "to": "place-waypoint-16",
+      "description": "Road segment linking place-waypoint-41 to place-waypoint-16 across 2 tiles."
     },
     {
       "id": "road-144",
-      "from": "place-castle-1",
-      "to": "place-road-134",
-      "description": "Road segment linking Castle 1 to place-road-134 across 1 tiles."
+      "from": "place-waypoint-27",
+      "to": "place-waypoint-41",
+      "description": "Road segment linking place-waypoint-27 to place-waypoint-41 across 2 tiles."
     },
     {
       "id": "road-145",
-      "from": "place-road-134",
-      "to": "place-road-135",
-      "description": "Road segment linking place-road-134 to place-road-135 across 1 tiles."
+      "from": "place-waypoint-41",
+      "to": "place-waypoint-16",
+      "description": "Road segment linking place-waypoint-41 to place-waypoint-16 across 2 tiles."
     },
     {
       "id": "road-146",
-      "from": "place-road-135",
-      "to": "place-road-136",
-      "description": "Road segment linking place-road-135 to place-road-136 across 1 tiles."
+      "from": "place-waypoint-16",
+      "to": "place-waypoint-31",
+      "description": "Road segment linking place-waypoint-16 to place-waypoint-31 across 2 tiles."
     },
     {
       "id": "road-147",
-      "from": "place-road-136",
-      "to": "place-road-137",
-      "description": "Road segment linking place-road-136 to place-road-137 across 1 tiles."
-    },
-    {
-      "id": "road-148",
-      "from": "place-road-137",
-      "to": "place-road-138",
-      "description": "Road segment linking place-road-137 to place-road-138 across 1 tiles."
-    },
-    {
-      "id": "road-149",
-      "from": "place-road-138",
-      "to": "place-road-139",
-      "description": "Road segment linking place-road-138 to place-road-139 across 2 tiles."
-    },
-    {
-      "id": "road-150",
-      "from": "place-road-139",
-      "to": "place-road-140",
-      "description": "Road segment linking place-road-139 to place-road-140 across 1 tiles."
-    },
-    {
-      "id": "road-151",
-      "from": "place-road-140",
-      "to": "place-castle-3",
-      "description": "Road segment linking place-road-140 to Castle 3 across 1 tiles."
-    },
-    {
-      "id": "road-152",
-      "from": "place-castle-5",
-      "to": "place-road-141",
-      "description": "Road segment linking Castle 5 to place-road-141 across 1 tiles."
-    },
-    {
-      "id": "road-153",
-      "from": "place-road-141",
-      "to": "place-road-142",
-      "description": "Road segment linking place-road-141 to place-road-142 across 1 tiles."
-    },
-    {
-      "id": "road-154",
-      "from": "place-road-142",
-      "to": "place-road-143",
-      "description": "Road segment linking place-road-142 to place-road-143 across 1 tiles."
-    },
-    {
-      "id": "road-155",
-      "from": "place-road-143",
-      "to": "place-road-144",
-      "description": "Road segment linking place-road-143 to place-road-144 across 2 tiles."
+      "from": "place-waypoint-31",
+      "to": "place-castle-8",
+      "description": "Road segment linking place-waypoint-31 to Castle 8 across 2 tiles."
     },
     {
       "id": "road-156",
-      "from": "place-road-144",
-      "to": "place-castle-8",
-      "description": "Road segment linking place-road-144 to Castle 8 across 3 tiles."
+      "from": "place-waypoint-22",
+      "to": "place-waypoint-35",
+      "description": "Road segment linking place-waypoint-22 to place-waypoint-35 across 2 tiles."
     },
     {
       "id": "road-157",
-      "from": "place-castle-5",
-      "to": "place-road-145",
-      "description": "Road segment linking Castle 5 to place-road-145 across 4 tiles."
+      "from": "place-waypoint-35",
+      "to": "place-castle-5",
+      "description": "Road segment linking place-waypoint-35 to Castle 5 across 1 tiles."
     },
     {
       "id": "road-158",
-      "from": "place-road-145",
-      "to": "place-road-146",
-      "description": "Road segment linking place-road-145 to place-road-146 across 1 tiles."
+      "from": "place-waypoint-18",
+      "to": "place-waypoint-33",
+      "description": "Road segment linking place-waypoint-18 to place-waypoint-33 across 2 tiles."
     },
     {
       "id": "road-159",
-      "from": "place-road-146",
-      "to": "place-road-147",
-      "description": "Road segment linking place-road-146 to place-road-147 across 1 tiles."
-    },
-    {
-      "id": "road-160",
-      "from": "place-road-147",
-      "to": "place-road-148",
-      "description": "Road segment linking place-road-147 to place-road-148 across 1 tiles."
-    },
-    {
-      "id": "road-161",
-      "from": "place-road-148",
-      "to": "place-road-149",
-      "description": "Road segment linking place-road-148 to place-road-149 across 1 tiles."
+      "from": "place-waypoint-33",
+      "to": "place-waypoint-17",
+      "description": "Road segment linking place-waypoint-33 to place-waypoint-17 across 2 tiles."
     },
     {
       "id": "road-162",
-      "from": "place-road-149",
-      "to": "place-road-150",
-      "description": "Road segment linking place-road-149 to place-road-150 across 1 tiles."
+      "from": "place-waypoint-27",
+      "to": "place-castle-3",
+      "description": "Road segment linking place-waypoint-27 to Castle 3 across 2 tiles."
     },
     {
       "id": "road-163",
-      "from": "place-road-150",
-      "to": "place-city-10",
-      "description": "Road segment linking place-road-150 to City 2 across 1 tiles."
-    },
-    {
-      "id": "road-164",
-      "from": "place-castle-6",
-      "to": "place-road-151",
-      "description": "Road segment linking Castle 6 to place-road-151 across 1 tiles."
+      "from": "place-castle-3",
+      "to": "place-waypoint-26",
+      "description": "Road segment linking Castle 3 to place-waypoint-26 across 2 tiles."
     },
     {
       "id": "road-165",
-      "from": "place-road-151",
-      "to": "place-road-152",
-      "description": "Road segment linking place-road-151 to place-road-152 across 1 tiles."
+      "from": "place-waypoint-46",
+      "to": "place-castle-6",
+      "description": "Road segment linking place-waypoint-46 to Castle 6 across 2 tiles."
     },
     {
       "id": "road-166",
-      "from": "place-road-152",
-      "to": "place-city-14",
-      "description": "Road segment linking place-road-152 to City 6 across 3 tiles."
+      "from": "place-waypoint-18",
+      "to": "place-waypoint-33",
+      "description": "Road segment linking place-waypoint-18 to place-waypoint-33 across 2 tiles."
     },
     {
       "id": "road-167",
-      "from": "place-castle-7",
-      "to": "place-castle-3",
-      "description": "Road segment linking Castle 7 to Castle 3 across 5 tiles."
-    },
-    {
-      "id": "road-168",
-      "from": "place-castle-8",
-      "to": "place-road-153",
-      "description": "Road segment linking Castle 8 to place-road-153 across 1 tiles."
-    },
-    {
-      "id": "road-169",
-      "from": "place-road-153",
-      "to": "place-road-154",
-      "description": "Road segment linking place-road-153 to place-road-154 across 1 tiles."
-    },
-    {
-      "id": "road-170",
-      "from": "place-road-154",
-      "to": "place-road-155",
-      "description": "Road segment linking place-road-154 to place-road-155 across 1 tiles."
-    },
-    {
-      "id": "road-171",
-      "from": "place-road-155",
-      "to": "place-city-15",
-      "description": "Road segment linking place-road-155 to City 7 across 2 tiles."
-    },
-    {
-      "id": "road-172",
-      "from": "place-city-11",
-      "to": "place-castle-4",
-      "description": "Road segment linking City 3 to Castle 4 across 4 tiles."
-    },
-    {
-      "id": "road-173",
-      "from": "place-city-13",
-      "to": "place-road-156",
-      "description": "Road segment linking City 5 to place-road-156 across 3 tiles."
-    },
-    {
-      "id": "road-174",
-      "from": "place-road-156",
-      "to": "place-castle-2",
-      "description": "Road segment linking place-road-156 to Castle 2 across 1 tiles."
-    },
-    {
-      "id": "road-175",
-      "from": "place-city-14",
-      "to": "place-road-157",
-      "description": "Road segment linking City 6 to place-road-157 across 1 tiles."
-    },
-    {
-      "id": "road-176",
-      "from": "place-road-157",
-      "to": "place-road-158",
-      "description": "Road segment linking place-road-157 to place-road-158 across 1 tiles."
+      "from": "place-waypoint-33",
+      "to": "place-waypoint-17",
+      "description": "Road segment linking place-waypoint-33 to place-waypoint-17 across 2 tiles."
     },
     {
       "id": "road-177",
-      "from": "place-road-158",
-      "to": "place-road-159",
-      "description": "Road segment linking place-road-158 to place-road-159 across 1 tiles."
+      "from": "place-waypoint-49",
+      "to": "place-waypoint-26",
+      "description": "Road segment linking place-waypoint-49 to place-waypoint-26 across 2 tiles."
     },
     {
       "id": "road-178",
-      "from": "place-road-159",
+      "from": "place-castle-8",
+      "to": "place-waypoint-31",
+      "description": "Road segment linking Castle 8 to place-waypoint-31 across 2 tiles."
+    },
+    {
+      "id": "road-179",
+      "from": "place-waypoint-31",
+      "to": "place-waypoint-16",
+      "description": "Road segment linking place-waypoint-31 to place-waypoint-16 across 2 tiles."
+    },
+    {
+      "id": "road-180",
+      "from": "place-waypoint-21",
+      "to": "place-waypoint-50",
+      "description": "Road segment linking place-waypoint-21 to place-waypoint-50 across 2 tiles."
+    },
+    {
+      "id": "road-181",
+      "from": "place-waypoint-50",
+      "to": "place-waypoint-29",
+      "description": "Road segment linking place-waypoint-50 to place-waypoint-29 across 1 tiles."
+    },
+    {
+      "id": "road-182",
+      "from": "place-waypoint-29",
+      "to": "place-waypoint-51",
+      "description": "Road segment linking place-waypoint-29 to place-waypoint-51 across 2 tiles."
+    },
+    {
+      "id": "road-183",
+      "from": "place-waypoint-51",
+      "to": "place-waypoint-25",
+      "description": "Road segment linking place-waypoint-51 to place-waypoint-25 across 2 tiles."
+    },
+    {
+      "id": "road-184",
+      "from": "place-waypoint-25",
+      "to": "place-waypoint-40",
+      "description": "Road segment linking place-waypoint-25 to place-waypoint-40 across 2 tiles."
+    },
+    {
+      "id": "road-185",
+      "from": "place-waypoint-40",
       "to": "place-city-12",
-      "description": "Road segment linking place-road-159 to City 4 across 3 tiles."
+      "description": "Road segment linking place-waypoint-40 to City 4 across 1 tiles."
+    },
+    {
+      "id": "road-186",
+      "from": "place-waypoint-25",
+      "to": "place-waypoint-40",
+      "description": "Road segment linking place-waypoint-25 to place-waypoint-40 across 2 tiles."
+    },
+    {
+      "id": "road-187",
+      "from": "place-waypoint-40",
+      "to": "place-waypoint-29",
+      "description": "Road segment linking place-waypoint-40 to place-waypoint-29 across 2 tiles."
+    },
+    {
+      "id": "road-188",
+      "from": "place-waypoint-29",
+      "to": "place-waypoint-52",
+      "description": "Road segment linking place-waypoint-29 to place-waypoint-52 across 2 tiles."
+    },
+    {
+      "id": "road-189",
+      "from": "place-waypoint-52",
+      "to": "place-waypoint-19",
+      "description": "Road segment linking place-waypoint-52 to place-waypoint-19 across 1 tiles."
+    },
+    {
+      "id": "road-190",
+      "from": "place-waypoint-24",
+      "to": "place-waypoint-37",
+      "description": "Road segment linking place-waypoint-24 to place-waypoint-37 across 2 tiles."
+    },
+    {
+      "id": "road-191",
+      "from": "place-waypoint-37",
+      "to": "place-city-13",
+      "description": "Road segment linking place-waypoint-37 to City 5 across 1 tiles."
+    },
+    {
+      "id": "road-192",
+      "from": "place-waypoint-24",
+      "to": "place-waypoint-53",
+      "description": "Road segment linking place-waypoint-24 to place-waypoint-53 across 2 tiles."
+    },
+    {
+      "id": "road-193",
+      "from": "place-waypoint-53",
+      "to": "place-city-15",
+      "description": "Road segment linking place-waypoint-53 to City 7 across 1 tiles."
+    },
+    {
+      "id": "road-195",
+      "from": "place-city-15",
+      "to": "place-waypoint-20",
+      "description": "Road segment linking City 7 to place-waypoint-20 across 2 tiles."
+    },
+    {
+      "id": "road-198",
+      "from": "place-city-13",
+      "to": "place-waypoint-54",
+      "description": "Road segment linking City 5 to place-waypoint-54 across 2 tiles."
+    },
+    {
+      "id": "road-199",
+      "from": "place-waypoint-54",
+      "to": "place-waypoint-24",
+      "description": "Road segment linking place-waypoint-54 to place-waypoint-24 across 1 tiles."
+    },
+    {
+      "id": "road-200",
+      "from": "place-waypoint-24",
+      "to": "place-waypoint-53",
+      "description": "Road segment linking place-waypoint-24 to place-waypoint-53 across 2 tiles."
+    },
+    {
+      "id": "road-201",
+      "from": "place-waypoint-53",
+      "to": "place-city-15",
+      "description": "Road segment linking place-waypoint-53 to City 7 across 1 tiles."
+    },
+    {
+      "id": "road-202",
+      "from": "place-waypoint-20",
+      "to": "place-castle-1",
+      "description": "Road segment linking place-waypoint-20 to Castle 1 across 2 tiles."
+    },
+    {
+      "id": "road-203",
+      "from": "place-castle-1",
+      "to": "place-waypoint-19",
+      "description": "Road segment linking Castle 1 to place-waypoint-19 across 2 tiles."
+    },
+    {
+      "id": "road-206",
+      "from": "place-city-15",
+      "to": "place-waypoint-54",
+      "description": "Road segment linking City 7 to place-waypoint-54 across 2 tiles."
+    },
+    {
+      "id": "road-207",
+      "from": "place-waypoint-54",
+      "to": "place-waypoint-24",
+      "description": "Road segment linking place-waypoint-54 to place-waypoint-24 across 1 tiles."
+    },
+    {
+      "id": "road-208",
+      "from": "place-waypoint-24",
+      "to": "place-waypoint-37",
+      "description": "Road segment linking place-waypoint-24 to place-waypoint-37 across 2 tiles."
+    },
+    {
+      "id": "road-209",
+      "from": "place-waypoint-37",
+      "to": "place-waypoint-23",
+      "description": "Road segment linking place-waypoint-37 to place-waypoint-23 across 2 tiles."
+    },
+    {
+      "id": "road-210",
+      "from": "place-waypoint-16",
+      "to": "place-waypoint-55",
+      "description": "Road segment linking place-waypoint-16 to place-waypoint-55 across 2 tiles."
+    },
+    {
+      "id": "road-211",
+      "from": "place-waypoint-55",
+      "to": "place-waypoint-27",
+      "description": "Road segment linking place-waypoint-55 to place-waypoint-27 across 2 tiles."
+    },
+    {
+      "id": "road-214",
+      "from": "place-waypoint-27",
+      "to": "place-waypoint-42",
+      "description": "Road segment linking place-waypoint-27 to place-waypoint-42 across 2 tiles."
+    },
+    {
+      "id": "road-215",
+      "from": "place-waypoint-42",
+      "to": "place-intersection-30",
+      "description": "Road segment linking place-waypoint-42 to place-intersection-30 across 1 tiles."
+    },
+    {
+      "id": "road-217",
+      "from": "place-waypoint-56",
+      "to": "place-waypoint-18",
+      "description": "Road segment linking place-waypoint-56 to place-waypoint-18 across 2 tiles."
+    },
+    {
+      "id": "road-218",
+      "from": "place-city-12",
+      "to": "place-waypoint-57",
+      "description": "Road segment linking City 4 to place-waypoint-57 across 2 tiles."
+    },
+    {
+      "id": "road-219",
+      "from": "place-waypoint-57",
+      "to": "place-waypoint-25",
+      "description": "Road segment linking place-waypoint-57 to place-waypoint-25 across 1 tiles."
+    },
+    {
+      "id": "road-221",
+      "from": "place-waypoint-58",
+      "to": "place-city-12",
+      "description": "Road segment linking place-waypoint-58 to City 4 across 2 tiles."
+    },
+    {
+      "id": "road-223",
+      "from": "place-waypoint-59",
+      "to": "place-intersection-30",
+      "description": "Road segment linking place-waypoint-59 to place-intersection-30 across 2 tiles."
+    },
+    {
+      "id": "road-226",
+      "from": "place-waypoint-16",
+      "to": "place-waypoint-31",
+      "description": "Road segment linking place-waypoint-16 to place-waypoint-31 across 2 tiles."
+    },
+    {
+      "id": "road-227",
+      "from": "place-waypoint-31",
+      "to": "place-waypoint-32",
+      "description": "Road segment linking place-waypoint-31 to place-waypoint-32 across 1 tiles."
+    },
+    {
+      "id": "road-228",
+      "from": "place-waypoint-32",
+      "to": "place-waypoint-61",
+      "description": "Road segment linking place-waypoint-32 to place-waypoint-61 across 2 tiles."
+    },
+    {
+      "id": "road-229",
+      "from": "place-waypoint-61",
+      "to": "place-waypoint-17",
+      "description": "Road segment linking place-waypoint-61 to place-waypoint-17 across 1 tiles."
+    },
+    {
+      "id": "road-230",
+      "from": "place-waypoint-19",
+      "to": "place-castle-1",
+      "description": "Road segment linking place-waypoint-19 to Castle 1 across 2 tiles."
+    },
+    {
+      "id": "road-231",
+      "from": "place-castle-1",
+      "to": "place-waypoint-34",
+      "description": "Road segment linking Castle 1 to place-waypoint-34 across 1 tiles."
+    },
+    {
+      "id": "road-232",
+      "from": "place-waypoint-34",
+      "to": "place-waypoint-62",
+      "description": "Road segment linking place-waypoint-34 to place-waypoint-62 across 2 tiles."
+    },
+    {
+      "id": "road-233",
+      "from": "place-waypoint-62",
+      "to": "place-waypoint-21",
+      "description": "Road segment linking place-waypoint-62 to place-waypoint-21 across 1 tiles."
+    },
+    {
+      "id": "road-234",
+      "from": "place-waypoint-22",
+      "to": "place-castle-2",
+      "description": "Road segment linking place-waypoint-22 to Castle 2 across 2 tiles."
+    },
+    {
+      "id": "road-235",
+      "from": "place-castle-2",
+      "to": "place-waypoint-36",
+      "description": "Road segment linking Castle 2 to place-waypoint-36 across 1 tiles."
+    },
+    {
+      "id": "road-236",
+      "from": "place-waypoint-36",
+      "to": "place-waypoint-63",
+      "description": "Road segment linking place-waypoint-36 to place-waypoint-63 across 2 tiles."
+    },
+    {
+      "id": "road-237",
+      "from": "place-waypoint-63",
+      "to": "place-waypoint-23",
+      "description": "Road segment linking place-waypoint-63 to place-waypoint-23 across 1 tiles."
+    },
+    {
+      "id": "road-238",
+      "from": "place-waypoint-22",
+      "to": "place-castle-2",
+      "description": "Road segment linking place-waypoint-22 to Castle 2 across 2 tiles."
+    },
+    {
+      "id": "road-239",
+      "from": "place-castle-2",
+      "to": "place-waypoint-36",
+      "description": "Road segment linking Castle 2 to place-waypoint-36 across 1 tiles."
+    },
+    {
+      "id": "road-240",
+      "from": "place-waypoint-36",
+      "to": "place-waypoint-63",
+      "description": "Road segment linking place-waypoint-36 to place-waypoint-63 across 2 tiles."
+    },
+    {
+      "id": "road-241",
+      "from": "place-waypoint-63",
+      "to": "place-waypoint-23",
+      "description": "Road segment linking place-waypoint-63 to place-waypoint-23 across 1 tiles."
+    },
+    {
+      "id": "road-242",
+      "from": "place-waypoint-23",
+      "to": "place-waypoint-37",
+      "description": "Road segment linking place-waypoint-23 to place-waypoint-37 across 2 tiles."
+    },
+    {
+      "id": "road-243",
+      "from": "place-waypoint-37",
+      "to": "place-city-13",
+      "description": "Road segment linking place-waypoint-37 to City 5 across 1 tiles."
+    },
+    {
+      "id": "road-244",
+      "from": "place-waypoint-22",
+      "to": "place-castle-2",
+      "description": "Road segment linking place-waypoint-22 to Castle 2 across 2 tiles."
+    },
+    {
+      "id": "road-245",
+      "from": "place-castle-2",
+      "to": "place-waypoint-36",
+      "description": "Road segment linking Castle 2 to place-waypoint-36 across 1 tiles."
+    },
+    {
+      "id": "road-246",
+      "from": "place-waypoint-36",
+      "to": "place-waypoint-63",
+      "description": "Road segment linking place-waypoint-36 to place-waypoint-63 across 2 tiles."
+    },
+    {
+      "id": "road-247",
+      "from": "place-waypoint-63",
+      "to": "place-waypoint-23",
+      "description": "Road segment linking place-waypoint-63 to place-waypoint-23 across 1 tiles."
+    },
+    {
+      "id": "road-248",
+      "from": "place-waypoint-39",
+      "to": "place-waypoint-48",
+      "description": "Road segment linking place-waypoint-39 to place-waypoint-48 across 2 tiles."
+    },
+    {
+      "id": "road-249",
+      "from": "place-waypoint-48",
+      "to": "place-waypoint-25",
+      "description": "Road segment linking place-waypoint-48 to place-waypoint-25 across 2 tiles."
+    },
+    {
+      "id": "road-251",
+      "from": "place-waypoint-56",
+      "to": "place-waypoint-42",
+      "description": "Road segment linking place-waypoint-56 to place-waypoint-42 across 2 tiles."
+    },
+    {
+      "id": "road-252",
+      "from": "place-waypoint-42",
+      "to": "place-castle-3",
+      "description": "Road segment linking place-waypoint-42 to Castle 3 across 2 tiles."
+    },
+    {
+      "id": "road-253",
+      "from": "place-castle-3",
+      "to": "place-waypoint-26",
+      "description": "Road segment linking Castle 3 to place-waypoint-26 across 2 tiles."
+    },
+    {
+      "id": "road-257",
+      "from": "place-waypoint-64",
+      "to": "place-waypoint-28",
+      "description": "Road segment linking place-waypoint-64 to place-waypoint-28 across 2 tiles."
+    },
+    {
+      "id": "road-262",
+      "from": "place-waypoint-23",
+      "to": "place-waypoint-38",
+      "description": "Road segment linking place-waypoint-23 to place-waypoint-38 across 2 tiles."
+    },
+    {
+      "id": "road-263",
+      "from": "place-waypoint-38",
+      "to": "place-waypoint-36",
+      "description": "Road segment linking place-waypoint-38 to place-waypoint-36 across 1 tiles."
+    },
+    {
+      "id": "road-264",
+      "from": "place-waypoint-36",
+      "to": "place-waypoint-66",
+      "description": "Road segment linking place-waypoint-36 to place-waypoint-66 across 2 tiles."
+    },
+    {
+      "id": "road-265",
+      "from": "place-waypoint-66",
+      "to": "place-waypoint-22",
+      "description": "Road segment linking place-waypoint-66 to place-waypoint-22 across 1 tiles."
+    },
+    {
+      "id": "road-266",
+      "from": "place-waypoint-18",
+      "to": "place-waypoint-56",
+      "description": "Road segment linking place-waypoint-18 to place-waypoint-56 across 2 tiles."
+    },
+    {
+      "id": "road-267",
+      "from": "place-waypoint-56",
+      "to": "place-waypoint-45",
+      "description": "Road segment linking place-waypoint-56 to place-waypoint-45 across 1 tiles."
+    },
+    {
+      "id": "road-268",
+      "from": "place-waypoint-45",
+      "to": "place-waypoint-67",
+      "description": "Road segment linking place-waypoint-45 to place-waypoint-67 across 2 tiles."
+    },
+    {
+      "id": "road-269",
+      "from": "place-waypoint-67",
+      "to": "place-waypoint-27",
+      "description": "Road segment linking place-waypoint-67 to place-waypoint-27 across 1 tiles."
+    },
+    {
+      "id": "road-270",
+      "from": "place-waypoint-26",
+      "to": "place-waypoint-49",
+      "description": "Road segment linking place-waypoint-26 to place-waypoint-49 across 2 tiles."
+    },
+    {
+      "id": "road-271",
+      "from": "place-waypoint-49",
+      "to": "place-waypoint-46",
+      "description": "Road segment linking place-waypoint-49 to place-waypoint-46 across 1 tiles."
+    },
+    {
+      "id": "road-272",
+      "from": "place-waypoint-17",
+      "to": "place-waypoint-68",
+      "description": "Road segment linking place-waypoint-17 to place-waypoint-68 across 2 tiles."
+    },
+    {
+      "id": "road-273",
+      "from": "place-waypoint-68",
+      "to": "place-waypoint-47",
+      "description": "Road segment linking place-waypoint-68 to place-waypoint-47 across 1 tiles."
+    },
+    {
+      "id": "road-274",
+      "from": "place-waypoint-47",
+      "to": "place-waypoint-69",
+      "description": "Road segment linking place-waypoint-47 to place-waypoint-69 across 2 tiles."
+    },
+    {
+      "id": "road-275",
+      "from": "place-waypoint-69",
+      "to": "place-waypoint-16",
+      "description": "Road segment linking place-waypoint-69 to place-waypoint-16 across 1 tiles."
+    },
+    {
+      "id": "road-276",
+      "from": "place-castle-5",
+      "to": "place-waypoint-66",
+      "description": "Road segment linking Castle 5 to place-waypoint-66 across 2 tiles."
+    },
+    {
+      "id": "road-277",
+      "from": "place-waypoint-66",
+      "to": "place-waypoint-36",
+      "description": "Road segment linking place-waypoint-66 to place-waypoint-36 across 2 tiles."
+    },
+    {
+      "id": "road-278",
+      "from": "place-waypoint-36",
+      "to": "place-waypoint-63",
+      "description": "Road segment linking place-waypoint-36 to place-waypoint-63 across 2 tiles."
+    },
+    {
+      "id": "road-279",
+      "from": "place-waypoint-63",
+      "to": "place-waypoint-23",
+      "description": "Road segment linking place-waypoint-63 to place-waypoint-23 across 1 tiles."
+    },
+    {
+      "id": "road-287",
+      "from": "place-waypoint-49",
+      "to": "place-waypoint-26",
+      "description": "Road segment linking place-waypoint-49 to place-waypoint-26 across 2 tiles."
+    },
+    {
+      "id": "road-288",
+      "from": "place-castle-6",
+      "to": "place-waypoint-46",
+      "description": "Road segment linking Castle 6 to place-waypoint-46 across 2 tiles."
+    },
+    {
+      "id": "road-289",
+      "from": "place-waypoint-46",
+      "to": "place-waypoint-49",
+      "description": "Road segment linking place-waypoint-46 to place-waypoint-49 across 1 tiles."
+    },
+    {
+      "id": "road-290",
+      "from": "place-waypoint-24",
+      "to": "place-waypoint-53",
+      "description": "Road segment linking place-waypoint-24 to place-waypoint-53 across 2 tiles."
+    },
+    {
+      "id": "road-291",
+      "from": "place-waypoint-53",
+      "to": "place-city-15",
+      "description": "Road segment linking place-waypoint-53 to City 7 across 1 tiles."
+    },
+    {
+      "id": "road-292",
+      "from": "place-waypoint-19",
+      "to": "place-castle-1",
+      "description": "Road segment linking place-waypoint-19 to Castle 1 across 2 tiles."
+    },
+    {
+      "id": "road-293",
+      "from": "place-castle-1",
+      "to": "place-waypoint-34",
+      "description": "Road segment linking Castle 1 to place-waypoint-34 across 1 tiles."
+    },
+    {
+      "id": "road-294",
+      "from": "place-waypoint-34",
+      "to": "place-waypoint-62",
+      "description": "Road segment linking place-waypoint-34 to place-waypoint-62 across 2 tiles."
+    },
+    {
+      "id": "road-295",
+      "from": "place-waypoint-62",
+      "to": "place-waypoint-21",
+      "description": "Road segment linking place-waypoint-62 to place-waypoint-21 across 1 tiles."
+    },
+    {
+      "id": "road-296",
+      "from": "place-waypoint-19",
+      "to": "place-castle-1",
+      "description": "Road segment linking place-waypoint-19 to Castle 1 across 2 tiles."
+    },
+    {
+      "id": "road-297",
+      "from": "place-castle-1",
+      "to": "place-waypoint-34",
+      "description": "Road segment linking Castle 1 to place-waypoint-34 across 1 tiles."
+    },
+    {
+      "id": "road-298",
+      "from": "place-waypoint-34",
+      "to": "place-waypoint-62",
+      "description": "Road segment linking place-waypoint-34 to place-waypoint-62 across 2 tiles."
+    },
+    {
+      "id": "road-299",
+      "from": "place-waypoint-62",
+      "to": "place-waypoint-21",
+      "description": "Road segment linking place-waypoint-62 to place-waypoint-21 across 1 tiles."
+    },
+    {
+      "id": "road-300",
+      "from": "place-waypoint-27",
+      "to": "place-waypoint-42",
+      "description": "Road segment linking place-waypoint-27 to place-waypoint-42 across 2 tiles."
+    },
+    {
+      "id": "road-301",
+      "from": "place-waypoint-42",
+      "to": "place-waypoint-45",
+      "description": "Road segment linking place-waypoint-42 to place-waypoint-45 across 1 tiles."
+    },
+    {
+      "id": "road-302",
+      "from": "place-waypoint-45",
+      "to": "place-waypoint-71",
+      "description": "Road segment linking place-waypoint-45 to place-waypoint-71 across 2 tiles."
+    },
+    {
+      "id": "road-303",
+      "from": "place-waypoint-71",
+      "to": "place-waypoint-18",
+      "description": "Road segment linking place-waypoint-71 to place-waypoint-18 across 1 tiles."
+    },
+    {
+      "id": "road-304",
+      "from": "place-intersection-30",
+      "to": "place-waypoint-45",
+      "description": "Road segment linking place-intersection-30 to place-waypoint-45 across 2 tiles."
+    },
+    {
+      "id": "road-305",
+      "from": "place-waypoint-45",
+      "to": "place-waypoint-56",
+      "description": "Road segment linking place-waypoint-45 to place-waypoint-56 across 1 tiles."
+    },
+    {
+      "id": "road-306",
+      "from": "place-waypoint-23",
+      "to": "place-waypoint-72",
+      "description": "Road segment linking place-waypoint-23 to place-waypoint-72 across 2 tiles."
+    },
+    {
+      "id": "road-307",
+      "from": "place-waypoint-72",
+      "to": "place-waypoint-58",
+      "description": "Road segment linking place-waypoint-72 to place-waypoint-58 across 1 tiles."
+    },
+    {
+      "id": "road-308",
+      "from": "place-waypoint-26",
+      "to": "place-waypoint-73",
+      "description": "Road segment linking place-waypoint-26 to place-waypoint-73 across 2 tiles."
+    },
+    {
+      "id": "road-309",
+      "from": "place-waypoint-73",
+      "to": "place-waypoint-59",
+      "description": "Road segment linking place-waypoint-73 to place-waypoint-59 across 1 tiles."
+    },
+    {
+      "id": "road-310",
+      "from": "place-intersection-30",
+      "to": "place-waypoint-74",
+      "description": "Road segment linking place-intersection-30 to place-waypoint-74 across 2 tiles."
+    },
+    {
+      "id": "road-311",
+      "from": "place-waypoint-74",
+      "to": "place-waypoint-60",
+      "description": "Road segment linking place-waypoint-74 to place-waypoint-60 across 2 tiles."
+    },
+    {
+      "id": "road-312",
+      "from": "place-waypoint-60",
+      "to": "place-waypoint-32",
+      "description": "Road segment linking place-waypoint-60 to place-waypoint-32 across 2 tiles."
+    },
+    {
+      "id": "road-313",
+      "from": "place-waypoint-32",
+      "to": "place-castle-8",
+      "description": "Road segment linking place-waypoint-32 to Castle 8 across 1 tiles."
+    },
+    {
+      "id": "road-314",
+      "from": "place-castle-4",
+      "to": "place-waypoint-71",
+      "description": "Road segment linking Castle 4 to place-waypoint-71 across 2 tiles."
+    },
+    {
+      "id": "road-315",
+      "from": "place-waypoint-71",
+      "to": "place-waypoint-56",
+      "description": "Road segment linking place-waypoint-71 to place-waypoint-56 across 1 tiles."
+    },
+    {
+      "id": "road-316",
+      "from": "place-waypoint-26",
+      "to": "place-waypoint-49",
+      "description": "Road segment linking place-waypoint-26 to place-waypoint-49 across 2 tiles."
+    },
+    {
+      "id": "road-317",
+      "from": "place-waypoint-49",
+      "to": "place-waypoint-46",
+      "description": "Road segment linking place-waypoint-49 to place-waypoint-46 across 1 tiles."
+    },
+    {
+      "id": "road-318",
+      "from": "place-waypoint-46",
+      "to": "place-castle-6",
+      "description": "Road segment linking place-waypoint-46 to Castle 6 across 2 tiles."
+    },
+    {
+      "id": "road-319",
+      "from": "place-castle-6",
+      "to": "place-waypoint-43",
+      "description": "Road segment linking Castle 6 to place-waypoint-43 across 1 tiles."
+    },
+    {
+      "id": "road-320",
+      "from": "place-waypoint-43",
+      "to": "place-waypoint-70",
+      "description": "Road segment linking place-waypoint-43 to place-waypoint-70 across 2 tiles."
+    },
+    {
+      "id": "road-321",
+      "from": "place-waypoint-70",
+      "to": "place-waypoint-64",
+      "description": "Road segment linking place-waypoint-70 to place-waypoint-64 across 1 tiles."
+    },
+    {
+      "id": "road-322",
+      "from": "place-waypoint-28",
+      "to": "place-waypoint-75",
+      "description": "Road segment linking place-waypoint-28 to place-waypoint-75 across 2 tiles."
+    },
+    {
+      "id": "road-323",
+      "from": "place-waypoint-75",
+      "to": "place-waypoint-65",
+      "description": "Road segment linking place-waypoint-75 to place-waypoint-65 across 1 tiles."
+    },
+    {
+      "id": "road-324",
+      "from": "place-waypoint-65",
+      "to": "place-waypoint-57",
+      "description": "Road segment linking place-waypoint-65 to place-waypoint-57 across 2 tiles."
+    },
+    {
+      "id": "road-325",
+      "from": "place-waypoint-57",
+      "to": "place-waypoint-44",
+      "description": "Road segment linking place-waypoint-57 to place-waypoint-44 across 1 tiles."
+    },
+    {
+      "id": "road-326",
+      "from": "place-waypoint-44",
+      "to": "place-waypoint-76",
+      "description": "Road segment linking place-waypoint-44 to place-waypoint-76 across 2 tiles."
+    },
+    {
+      "id": "road-327",
+      "from": "place-waypoint-76",
+      "to": "place-waypoint-58",
+      "description": "Road segment linking place-waypoint-76 to place-waypoint-58 across 1 tiles."
+    },
+    {
+      "id": "road-328",
+      "from": "place-waypoint-58",
+      "to": "place-waypoint-77",
+      "description": "Road segment linking place-waypoint-58 to place-waypoint-77 across 2 tiles."
+    },
+    {
+      "id": "road-329",
+      "from": "place-waypoint-77",
+      "to": "place-waypoint-23",
+      "description": "Road segment linking place-waypoint-77 to place-waypoint-23 across 1 tiles."
+    },
+    {
+      "id": "road-330",
+      "from": "place-waypoint-23",
+      "to": "place-waypoint-72",
+      "description": "Road segment linking place-waypoint-23 to place-waypoint-72 across 2 tiles."
+    },
+    {
+      "id": "road-331",
+      "from": "place-waypoint-72",
+      "to": "place-waypoint-58",
+      "description": "Road segment linking place-waypoint-72 to place-waypoint-58 across 1 tiles."
+    },
+    {
+      "id": "road-332",
+      "from": "place-waypoint-58",
+      "to": "place-waypoint-78",
+      "description": "Road segment linking place-waypoint-58 to place-waypoint-78 across 2 tiles."
+    },
+    {
+      "id": "road-333",
+      "from": "place-waypoint-78",
+      "to": "place-waypoint-48",
+      "description": "Road segment linking place-waypoint-78 to place-waypoint-48 across 1 tiles."
+    },
+    {
+      "id": "road-334",
+      "from": "place-waypoint-48",
+      "to": "place-waypoint-79",
+      "description": "Road segment linking place-waypoint-48 to place-waypoint-79 across 2 tiles."
+    },
+    {
+      "id": "road-335",
+      "from": "place-waypoint-79",
+      "to": "place-waypoint-65",
+      "description": "Road segment linking place-waypoint-79 to place-waypoint-65 across 1 tiles."
+    },
+    {
+      "id": "road-336",
+      "from": "place-waypoint-65",
+      "to": "place-waypoint-80",
+      "description": "Road segment linking place-waypoint-65 to place-waypoint-80 across 2 tiles."
+    },
+    {
+      "id": "road-337",
+      "from": "place-waypoint-80",
+      "to": "place-waypoint-28",
+      "description": "Road segment linking place-waypoint-80 to place-waypoint-28 across 1 tiles."
+    },
+    {
+      "id": "road-338",
+      "from": "place-waypoint-28",
+      "to": "place-waypoint-64",
+      "description": "Road segment linking place-waypoint-28 to place-waypoint-64 across 2 tiles."
+    },
+    {
+      "id": "road-339",
+      "from": "place-waypoint-64",
+      "to": "place-waypoint-70",
+      "description": "Road segment linking place-waypoint-64 to place-waypoint-70 across 1 tiles."
+    },
+    {
+      "id": "road-340",
+      "from": "place-waypoint-70",
+      "to": "place-waypoint-43",
+      "description": "Road segment linking place-waypoint-70 to place-waypoint-43 across 2 tiles."
+    },
+    {
+      "id": "road-341",
+      "from": "place-waypoint-43",
+      "to": "place-castle-6",
+      "description": "Road segment linking place-waypoint-43 to Castle 6 across 1 tiles."
+    },
+    {
+      "id": "road-342",
+      "from": "place-castle-6",
+      "to": "place-waypoint-46",
+      "description": "Road segment linking Castle 6 to place-waypoint-46 across 2 tiles."
+    },
+    {
+      "id": "road-343",
+      "from": "place-waypoint-46",
+      "to": "place-waypoint-49",
+      "description": "Road segment linking place-waypoint-46 to place-waypoint-49 across 1 tiles."
+    }
+  ],
+  "areas": [
+    {
+      "area": "Whispering Glade",
+      "description": "Nestled beneath the towering emerald canopies, Whispering Glade is an enchanting forest alive with the soft rustle of leaves and the melodic chirping of hidden sprites. Tall, ancient trees enshrouded in twinkling, bioluminescent vines rise majestically, creating a canopy that filters gentle shafts of ethereal light down to the soft, moss-covered ground. Streams of crystalline water weave through the underbrush, their banks adorned with vibrant wildflowers that pulse with a mysterious, magical energy, offering adventurers both a sense of wonder and tranquility in this secluded haven.",
+      "tileType": "forest",
+      "x": 0,
+      "y": 0,
+      "width": 7,
+      "height": 6,
+      "tiles": [
+        {
+          "x": 4,
+          "y": 0
+        },
+        {
+          "x": 3,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 5
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 5
+        }
+      ],
+      "color": "hsl(5, 65%, 50%)"
+    },
+    {
+      "area": "Whispering Glade",
+      "description": "Nestled in the heart of the landscape, the Whispering Glade is a serene expanse where soft grasses sway gently beneath the whispers of a cool breeze. Dappled sunlight filters through the delicate canopy of ancient trees, their trunks adorned with vibrant moss and the occasional glimmer of enchanted flowers bursting into life. This tranquil haven is known for the harmonious melodies of unseen creatures, hinting at hidden magic and secrets waiting to be discovered within its lush boundaries.",
+      "tileType": "meadow",
+      "x": 14,
+      "y": 0,
+      "width": 7,
+      "height": 8,
+      "tiles": [
+        {
+          "x": 19,
+          "y": 1
+        },
+        {
+          "x": 20,
+          "y": 1
+        },
+        {
+          "x": 18,
+          "y": 1
+        },
+        {
+          "x": 19,
+          "y": 2
+        },
+        {
+          "x": 19,
+          "y": 0
+        },
+        {
+          "x": 20,
+          "y": 2
+        },
+        {
+          "x": 20,
+          "y": 0
+        },
+        {
+          "x": 18,
+          "y": 2
+        },
+        {
+          "x": 18,
+          "y": 0
+        },
+        {
+          "x": 19,
+          "y": 3
+        },
+        {
+          "x": 20,
+          "y": 3
+        },
+        {
+          "x": 17,
+          "y": 2
+        },
+        {
+          "x": 18,
+          "y": 3
+        },
+        {
+          "x": 19,
+          "y": 4
+        },
+        {
+          "x": 20,
+          "y": 4
+        },
+        {
+          "x": 16,
+          "y": 2
+        },
+        {
+          "x": 17,
+          "y": 3
+        },
+        {
+          "x": 18,
+          "y": 4
+        },
+        {
+          "x": 19,
+          "y": 5
+        },
+        {
+          "x": 20,
+          "y": 5
+        },
+        {
+          "x": 15,
+          "y": 2
+        },
+        {
+          "x": 16,
+          "y": 3
+        },
+        {
+          "x": 17,
+          "y": 4
+        },
+        {
+          "x": 18,
+          "y": 5
+        },
+        {
+          "x": 19,
+          "y": 6
+        },
+        {
+          "x": 20,
+          "y": 6
+        },
+        {
+          "x": 14,
+          "y": 2
+        },
+        {
+          "x": 15,
+          "y": 3
+        },
+        {
+          "x": 16,
+          "y": 4
+        },
+        {
+          "x": 17,
+          "y": 5
+        },
+        {
+          "x": 18,
+          "y": 6
+        },
+        {
+          "x": 19,
+          "y": 7
+        }
+      ],
+      "color": "hsl(142.50799989700317, 65%, 50%)"
+    },
+    {
+      "area": "Glimmering Thicket",
+      "description": "The Glimmering Thicket is a mystical patchwork of vibrant wildflowers and shimmering grasses that seem to dance in the light of a perpetual twilight. Twisting paths weave through this enchanting realm, where bioluminescent fungi cast an ethereal glow, illuminating the air with a faint, enchanting light. This enchanting thicket is home to playful spirits and elusive creatures, making it a place of wonder and mystery, where every corner holds the promise of a new discovery.",
+      "tileType": "forest",
+      "x": 9,
+      "y": 0,
+      "width": 5,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 11,
+          "y": 0
+        },
+        {
+          "x": 12,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 11,
+          "y": 1
+        },
+        {
+          "x": 13,
+          "y": 0
+        },
+        {
+          "x": 12,
+          "y": 1
+        },
+        {
+          "x": 9,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 1
+        },
+        {
+          "x": 13,
+          "y": 1
+        },
+        {
+          "x": 9,
+          "y": 1
+        },
+        {
+          "x": 13,
+          "y": 2
+        }
+      ],
+      "color": "hsl(22.015999794006348, 77%, 52%)"
+    },
+    {
+      "area": "Verdant Vale",
+      "description": "Sprawling under the canopy of the Whispering Glade, Verdant Vale unfolds like a lush tapestry of vibrant life. Rolling hills of emerald grass sway gently in the breeze, punctuated by patches of vividly colored blossoms and glimmering dew-kissed ferns. Meandering streams carve through the vale, their crystal-clear waters echoing with the laughter of nearby cascading fountains, while the warm golden light filtering through the treetops casts a serene glow upon this idyllic sanctuary, inviting wanderers to pause and revel in its natural beauty.",
+      "tileType": "meadow",
+      "x": 0,
+      "y": 4,
+      "width": 10,
+      "height": 6,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 1,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "x": 2,
+          "y": 8
+        },
+        {
+          "x": 1,
+          "y": 9
+        },
+        {
+          "x": 1,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 3,
+          "y": 8
+        },
+        {
+          "x": 2,
+          "y": 9
+        },
+        {
+          "x": 2,
+          "y": 7
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 9
+        },
+        {
+          "x": 3,
+          "y": 7
+        },
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 0,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 9
+        },
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 9
+        },
+        {
+          "x": 6,
+          "y": 9
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 8,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 9
+        }
+      ],
+      "color": "hsl(318.52399998903275, 86%, 51%)"
+    },
+    {
+      "area": "Starlit Vale",
+      "description": "Beyond the edges of the Whispering Glade lies the enchanting Starlit Vale, a sprawling expanse where rolling hills cradle vibrant patches of wildflowers that shimmer like scattered gemstones under the night sky. A gentle, silvery mist weaves through the vale, carrying the sweet fragrance of blooming nightshade and the soft glow of luminescent fungi that light the paths less traveled. This magical area is known for its breathtaking celestial views, where starlight seems to dance upon the landscape, inviting wanderers to ponder their dreams amidst the etherial beauty of the dusk-lit terrain.",
+      "tileType": "meadow",
+      "x": 11,
+      "y": 4,
+      "width": 10,
+      "height": 6,
+      "tiles": [
+        {
+          "x": 15,
+          "y": 7
+        },
+        {
+          "x": 16,
+          "y": 7
+        },
+        {
+          "x": 14,
+          "y": 7
+        },
+        {
+          "x": 15,
+          "y": 8
+        },
+        {
+          "x": 15,
+          "y": 6
+        },
+        {
+          "x": 17,
+          "y": 7
+        },
+        {
+          "x": 16,
+          "y": 8
+        },
+        {
+          "x": 16,
+          "y": 6
+        },
+        {
+          "x": 13,
+          "y": 7
+        },
+        {
+          "x": 14,
+          "y": 8
+        },
+        {
+          "x": 14,
+          "y": 6
+        },
+        {
+          "x": 15,
+          "y": 5
+        },
+        {
+          "x": 18,
+          "y": 7
+        },
+        {
+          "x": 17,
+          "y": 8
+        },
+        {
+          "x": 17,
+          "y": 6
+        },
+        {
+          "x": 16,
+          "y": 5
+        },
+        {
+          "x": 12,
+          "y": 7
+        },
+        {
+          "x": 13,
+          "y": 8
+        },
+        {
+          "x": 13,
+          "y": 6
+        },
+        {
+          "x": 15,
+          "y": 4
+        },
+        {
+          "x": 18,
+          "y": 8
+        },
+        {
+          "x": 12,
+          "y": 8
+        },
+        {
+          "x": 19,
+          "y": 8
+        },
+        {
+          "x": 11,
+          "y": 8
+        },
+        {
+          "x": 20,
+          "y": 8
+        },
+        {
+          "x": 20,
+          "y": 9
+        },
+        {
+          "x": 20,
+          "y": 7
+        }
+      ],
+      "color": "hsl(207.03199994564056, 77%, 62%)"
     }
   ]
 }

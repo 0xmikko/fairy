@@ -4,7 +4,7 @@ import { MapDisplay } from "../game/map.display";
 
 async function main(): Promise<void> {
   console.log("Creating map...");
-  const creator = new MapCreator(DEFAULT_MAP_GENERATION_CONFIG);
+  const creator = await MapCreator.create(DEFAULT_MAP_GENERATION_CONFIG);
   const map = creator.getMap();
 
   console.log(`Map created: ${map.tiles.width}x${map.tiles.height}`);
@@ -13,13 +13,9 @@ async function main(): Promise<void> {
 
   const display = new MapDisplay(map);
 
-  console.log("Saving PNG...");
-  await display.savePNG("map.png");
-  console.log("PNG saved to map.png");
-
   console.log("Saving JSON...");
-  await display.saveJSON("map.json");
-  console.log("JSON saved to map.json");
+  await display.saveSVG("map.svg");
+  console.log("SVG saved to map.svg");
 
   console.log("Done!");
 }

@@ -2,6 +2,8 @@ import type { CreatePlaceDTO, Place, Road } from "@core/place";
 
 export type TileType = "ground" | "water";
 
+export type AreaTileType = "ground" | "forest" | "meadow";
+
 export interface Coordinate {
   readonly x: number;
   readonly y: number;
@@ -13,10 +15,23 @@ export interface TileGrid {
   readonly tiles: ReadonlyArray<ReadonlyArray<TileType>>;
 }
 
+export interface MapArea {
+  readonly area: string;
+  readonly description: string;
+  readonly tileType: AreaTileType;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  readonly tiles: ReadonlyArray<Coordinate>;
+  readonly color: string;
+}
+
 export interface GameMap {
   readonly tiles: TileGrid;
   readonly places: ReadonlyArray<Place>;
   readonly roads: ReadonlyArray<Road>;
+  readonly areas: ReadonlyArray<MapArea>;
 }
 
 export interface MapGenerationConfig {
@@ -31,7 +46,7 @@ export interface MapGenerationConfig {
 
 export const DEFAULT_MAP_GENERATION_CONFIG: MapGenerationConfig = {
   width: 21,
-  height: 16,
+  height: 10,
   castles: 8,
   cities: 7,
   roadSegmentLength: 3,
