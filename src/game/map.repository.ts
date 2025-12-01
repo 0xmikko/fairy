@@ -1,9 +1,4 @@
-import type {
-  ManagedTransaction,
-  Node,
-  Relationship,
-} from "neo4j-driver";
-
+import { Graph } from "graphology";
 import type { Character, CharacterId } from "@core/character";
 import type { InventoryItem } from "@core/inventory";
 import type { AreaTileType, GameMap, MapArea, TileGrid, TileType } from "@core/map";
@@ -17,770 +12,429 @@ import type {
   RoadId,
 } from "@core/place";
 import { createPlace, createRoad } from "@core/place";
-import { Neo4jRepository, Neo4jClient } from "@utils/neo4j";
+import { GraphStore } from "@utils/graph-store";
 
-interface PlaceNodeProperties {
-  readonly id: PlaceId;
-  readonly name: string;
-  readonly description: string;
-  readonly type: PlaceType;
-  readonly x: number;
-  readonly y: number;
+// Types matching the node attributes in Graphology
+interface PlaceAttributes {
+  nodeType: "Place";
+  id: PlaceId;
+  name: string;
+  description: string;
+  type: PlaceType;
+  x: number;
+  y: number;
 }
 
-interface PlaceWithId extends CreatePlaceDTO {
-  readonly id: PlaceId;
+interface RoadAttributes {
+  edgeType: "ROAD";
+  id: RoadId;
+  description: string;
 }
 
-interface RoadRelationshipProperties {
-  readonly id: RoadId;
-  readonly description: string;
+interface AreaAttributes {
+  nodeType: "Area";
+  id: string;
+  name: string;
+  description: string;
+  tileType: AreaTileType;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  color: string;
+  tiles: [number, number][]; // JSON serializable
 }
 
-interface PlaceAggregate {
-  readonly base: PlaceWithId;
-  readonly roads: Road[];
-  readonly items: InventoryItem[];
+interface MapAttributes {
+  nodeType: "Map";
+  id: string;
+  width: number;
+  height: number;
+  tiles: TileType[][];
 }
 
-interface CharacterAggregate {
-  readonly id: CharacterId;
-  readonly name: string;
-  readonly description: string;
-  readonly class: Character["class"];
-  readonly attributes: Character["attributes"];
-  readonly hp: number;
-  readonly experience: number;
-  readonly gold: number;
-  readonly level: number;
-  readonly inventory: InventoryItem[];
-  readonly spells: Character["spells"];
+interface ItemAttributes extends InventoryItem {
+  nodeType: "Item";
+  effects?: Record<string, number>;
 }
 
-interface ItemNodeProperties extends InventoryItem {
-  readonly effects?: Record<string, number>;
+interface CharacterAttributes extends Omit<Character, "place" | "inventory" | "spells"> {
+  nodeType: "Character";
+  spells: Character["spells"];
 }
 
-export class MapRepository extends Neo4jRepository {
-  public constructor(client: Neo4jClient) {
-    super(client);
+export class MapRepository {
+  private readonly store: GraphStore;
+
+  public constructor(store: GraphStore) {
+    this.store = store;
+  }
+
+  private get graph(): Graph {
+    return this.store.getGraph();
   }
 
   public async saveTileGrid(tiles: TileGrid): Promise<void> {
-    await this.runWrite(async (transaction) => {
-      await transaction.run(
-        `
-        MERGE (map:Map { id: $mapId })
-        SET map.width = $width,
-            map.height = $height,
-            map.tiles = $tiles
-        `,
-        {
-          mapId: "Map",
-          width: tiles.width,
-          height: tiles.height,
-          tiles: tiles.tiles,
-        },
-      );
+    const mapId = "Map";
+    if (this.graph.hasNode(mapId)) {
+      this.graph.dropNode(mapId);
+    }
+    
+    this.graph.addNode(mapId, {
+      nodeType: "Map",
+      id: mapId,
+      width: tiles.width,
+      height: tiles.height,
+      tiles: tiles.tiles,
     });
+    
+    await this.store.save();
   }
 
   public async getMap(): Promise<GameMap> {
-    return this.runRead(async (transaction) => {
-      const mapResult = await transaction.run<{
-        tiles: unknown;
-        width: number | null;
-        height: number | null;
-      }>(
-        `
-        MATCH (map:Map { id: $mapId })
-        RETURN map.tiles AS tiles,
-               map.width AS width,
-               map.height AS height
-        `,
-        { mapId: "Map" },
-      );
+    const mapId = "Map";
+    
+    // Load Map Node
+    let width = 20;
+    let height = 10;
+    let tiles: TileType[][] = this.createDefaultTiles(width, height);
 
-      const mapRecord = mapResult.records[0];
+    if (this.graph.hasNode(mapId)) {
+      const attrs = this.graph.getNodeAttributes(mapId) as MapAttributes;
+      width = attrs.width;
+      height = attrs.height;
+      tiles = attrs.tiles;
+    }
 
-      const tilesRaw = mapRecord?.get("tiles");
-      const widthRaw = mapRecord?.get("width");
-      const heightRaw = mapRecord?.get("height");
+    const tileGrid: TileGrid = {
+      width,
+      height,
+      tiles: tiles.map((row) => row.slice()),
+    };
 
-      const width = typeof widthRaw === "number" ? widthRaw : 20;
-      const height = typeof heightRaw === "number" ? heightRaw : 10;
+    // Load Places and connected entities
+    const places: Place[] = [];
+    
+    this.graph.forEachNode((nodeId, attrs) => {
+      if (attrs.nodeType === "Place") {
+        const placeAttrs = attrs as PlaceAttributes;
+        const placeId = placeAttrs.id;
+        
+        // Get Roads
+        const roads: Road[] = [];
+        this.graph.forEachOutboundEdge(placeId, (edgeId, edgeAttrs, _source, targetId) => {
+          if (edgeAttrs.edgeType === "ROAD") {
+            // Note: In the graph, we might represent a road as one directed edge or two?
+            // The original Neo4j implementation used directed edges but checked for roads where from=place OR to=place.
+            // Let's assume we store roads as directed edges from 'from' to 'to'.
+            // Wait, we need to find ALL roads connected to this place.
+            // In Graphology, we can iterate all edges connected to the node.
+          }
+        });
+        
+        // Actually, it's better to just construct the Place object fully by querying connections.
+      }
+    });
 
-      const tileRows = this.parseTileRows(tilesRaw, width, height);
-      const tileGrid: TileGrid = {
-        width,
-        height,
-        tiles: tileRows.map((row) => row.slice()),
-      };
+    // To match the structure of loadPlaces + attachRoads + attachItems + loadCharacters
+    // It's easier to iterate places first.
 
-      const placeAggregates = await this.loadPlaces(transaction);
-      await this.attachRoads(transaction, placeAggregates);
-      await this.attachPlaceItems(transaction, placeAggregates);
-      const charactersByPlace = await this.loadCharacters(transaction);
-
-      const places: Place[] = [];
-
-      for (const [placeId, aggregate] of placeAggregates.entries()) {
-        const characters: Character[] = [];
-        const roads = aggregate.roads.map((road) => ({ ...road }));
-        const items = aggregate.items.map((item) => ({ ...item }));
-
+    const placeAggregates = new Map<PlaceId, Place>();
+    
+    this.graph.forEachNode((nodeId, attrs) => {
+      if (attrs.nodeType === "Place") {
+        const p = attrs as PlaceAttributes;
         const place: Place = {
-          id: placeId,
-          x: aggregate.base.x,
-          y: aggregate.base.y,
-          type: aggregate.base.type,
-          name: aggregate.base.name,
-          description: aggregate.base.description,
-          roads,
-          characters,
-          items,
+          id: p.id,
+          x: p.x,
+          y: p.y,
+          type: p.type,
+          name: p.name,
+          description: p.description,
+          roads: [],
+          characters: [],
+          items: [],
         };
-
-        const characterAggregates = charactersByPlace.get(placeId) ?? [];
-
-        for (const characterAggregate of characterAggregates) {
-          const characterInventory = characterAggregate.inventory.map((item) => ({ ...item }));
-          const characterSpells = characterAggregate.spells.map((spell) => ({ ...spell }));
-
-          const character: Character = {
-            id: characterAggregate.id,
-            name: characterAggregate.name,
-            description: characterAggregate.description,
-            place,
-            class: characterAggregate.class,
-            attributes: { ...characterAggregate.attributes },
-            hp: characterAggregate.hp,
-            experience: characterAggregate.experience,
-            gold: characterAggregate.gold,
-            level: characterAggregate.level,
-            inventory: characterInventory,
-            spells: characterSpells,
-          };
-
-          characters.push(character);
-        }
-
+        placeAggregates.set(p.id, place);
         places.push(place);
       }
-
-      const roads = Array.from(placeAggregates.values()).flatMap((aggregate) => aggregate.roads);
-
-      return {
-        tiles: tileGrid,
-        places,
-        roads,
-        areas: [], // Areas are not persisted in Neo4j yet
-      };
     });
+
+    // Attach Roads
+    // We iterate all edges of type ROAD
+    this.graph.forEachEdge((edgeId, attrs, source, target) => {
+      if (attrs.edgeType === "ROAD") {
+        const roadAttrs = attrs as RoadAttributes;
+        const road: Road = {
+          id: roadAttrs.id,
+          description: roadAttrs.description,
+          from: source as PlaceId,
+          to: target as PlaceId,
+        };
+        
+        const fromPlace = placeAggregates.get(source as PlaceId);
+        const toPlace = placeAggregates.get(target as PlaceId);
+        
+        if (fromPlace) fromPlace.roads.push(road);
+        // If road is bidirectional in our model but stored as directed edge, we might need to add it to 'to' place as well?
+        // In MapCreator, road has 'from' and 'to'. 
+        // In Neo4j repository:
+        // MATCH (from:Place)-[road:ROAD]->(to:Place)
+        // RETURN from.id AS fromId, to.id AS toId, road
+        // Then it adds the road to `aggregates.get(fromId)`.
+        // It does NOT add it to `toId`? 
+        // Checking Neo4jRepo: `const aggregate = aggregates.get(fromId);` ... `aggregate.roads.push(road);`
+        // It seems it only adds to the 'from' place's road list in the repo implementation?
+        // Let's check usage. `place.roads` usually contains roads starting from there.
+        // But `MapCreator.traverseFromPlace` filters: `road.from === placeId || road.to === placeId`.
+        // So the repo logic might be incomplete if it only adds to 'from'.
+        // However, the previous implementation:
+        // `aggregate.roads.push(road)` was inside a loop over `from`...
+        // Wait, `attachRoads` iterates ALL roads.
+        // And it attaches the road to the `from` place.
+        // Does it attach to the `to` place?
+        // The loop: `const aggregate = aggregates.get(fromId); if (aggregate) ...`
+        // It seems it ONLY attached to `fromId`.
+        // This implies `place.roads` only contains outgoing roads?
+        // If so, I'll replicate that.
+        
+        if (fromPlace) {
+           if (!fromPlace.roads.some(r => r.id === road.id)) {
+             fromPlace.roads.push(road);
+           }
+        }
+      }
+    });
+
+    // Attach Items
+    this.graph.forEachEdge((edgeId, attrs, source, target) => {
+      if (attrs.edgeType === "HAS_ITEM") {
+        const place = placeAggregates.get(source as PlaceId);
+        if (place) {
+          const itemAttrs = this.graph.getNodeAttributes(target) as ItemAttributes;
+          const item: InventoryItem = {
+            id: itemAttrs.id,
+            name: itemAttrs.name,
+            type: itemAttrs.type,
+            effects: itemAttrs.effects,
+          };
+          place.items.push(item);
+        }
+      }
+    });
+
+    // Attach Characters
+    this.graph.forEachEdge((edgeId, attrs, source, target) => {
+      if (attrs.edgeType === "AT") {
+        // source is Character, target is Place
+        const characterId = source as CharacterId;
+        const placeId = target as PlaceId;
+        const place = placeAggregates.get(placeId);
+        
+        if (place) {
+          const charAttrs = this.graph.getNodeAttributes(characterId) as CharacterAttributes;
+          
+          // Get Inventory for Character
+          const inventory: InventoryItem[] = [];
+          this.graph.forEachOutboundEdge(characterId, (eId, eAttrs, _src, itemNodeId) => {
+             if (eAttrs.edgeType === "OWNS") {
+               const itemAttrs = this.graph.getNodeAttributes(itemNodeId) as ItemAttributes;
+               inventory.push({
+                 id: itemAttrs.id,
+                 name: itemAttrs.name,
+                 type: itemAttrs.type,
+                 effects: itemAttrs.effects,
+               });
+             }
+          });
+
+          const character: Character = {
+            id: charAttrs.id,
+            name: charAttrs.name,
+            description: charAttrs.description,
+            place,
+            class: charAttrs.class,
+            attributes: charAttrs.attributes,
+            hp: charAttrs.hp,
+            experience: charAttrs.experience,
+            gold: charAttrs.gold,
+            level: charAttrs.level,
+            inventory,
+            spells: charAttrs.spells || [],
+          };
+          
+          place.characters.push(character);
+        }
+      }
+    });
+
+    // Load Areas
+    const areas: MapArea[] = [];
+    this.graph.forEachNode((nodeId, attrs) => {
+      if (attrs.nodeType === "Area") {
+        const a = attrs as AreaAttributes;
+        areas.push({
+          area: a.name, // 'name' stored as 'area' property in interface but 'name' in neo4j prop
+          description: a.description,
+          tileType: a.tileType,
+          x: a.x,
+          y: a.y,
+          width: a.width,
+          height: a.height,
+          color: a.color,
+          tiles: a.tiles.map(([x, y]) => ({ x, y })),
+        });
+      }
+    });
+
+    return {
+      tiles: tileGrid,
+      places,
+      roads: Array.from(placeAggregates.values()).flatMap(p => p.roads),
+      areas,
+    };
   }
 
   public async loadGeneratedMap(): Promise<GameMap | undefined> {
-    return this.runRead(async (transaction) => {
-      const mapResult = await transaction.run<{
-        tiles: unknown;
-        width: number | null;
-        height: number | null;
-      }>(
-        `
-        MATCH (map:Map { id: $mapId })
-        RETURN map.tiles AS tiles,
-               map.width AS width,
-               map.height AS height
-        `,
-        { mapId: "Map" },
-      );
-
-      const mapRecord = mapResult.records[0];
-
-      if (mapRecord === undefined) {
-        return undefined;
-      }
-
-      const tilesRaw = mapRecord.get("tiles");
-      const widthRaw = mapRecord.get("width");
-      const heightRaw = mapRecord.get("height");
-
-      const width = typeof widthRaw === "number" ? widthRaw : 20;
-      const height = typeof heightRaw === "number" ? heightRaw : 10;
-
-      const tileRows = this.parseTileRows(tilesRaw, width, height);
-      const tileGrid: TileGrid = {
-        width,
-        height,
-        tiles: tileRows.map((row) => row.slice()),
-      };
-
-      const placeAggregates = await this.loadPlaces(transaction);
-      await this.attachRoads(transaction, placeAggregates);
-      await this.attachPlaceItems(transaction, placeAggregates);
-      const charactersByPlace = await this.loadCharacters(transaction);
-
-      const places: Place[] = [];
-
-      for (const [placeId, aggregate] of placeAggregates.entries()) {
-        const characters: Character[] = [];
-        const roads = aggregate.roads.map((road) => ({ ...road }));
-        const items = aggregate.items.map((item) => ({ ...item }));
-
-        const place: Place = {
-          id: placeId,
-          x: aggregate.base.x,
-          y: aggregate.base.y,
-          type: aggregate.base.type,
-          name: aggregate.base.name,
-          description: aggregate.base.description,
-          roads,
-          characters,
-          items,
-        };
-
-        const characterAggregates = charactersByPlace.get(placeId) ?? [];
-
-        for (const characterAggregate of characterAggregates) {
-          const characterInventory = characterAggregate.inventory.map((item) => ({ ...item }));
-          const characterSpells = characterAggregate.spells.map((spell) => ({ ...spell }));
-
-          const character: Character = {
-            id: characterAggregate.id,
-            name: characterAggregate.name,
-            description: characterAggregate.description,
-            place,
-            class: characterAggregate.class,
-            attributes: { ...characterAggregate.attributes },
-            hp: characterAggregate.hp,
-            experience: characterAggregate.experience,
-            gold: characterAggregate.gold,
-            level: characterAggregate.level,
-            inventory: characterInventory,
-            spells: characterSpells,
-          };
-
-          characters.push(character);
-        }
-
-        places.push(place);
-      }
-
-      // Load areas
-      const areas = await this.loadAreas(transaction);
-
-      return {
-        tiles: tileGrid,
-        places,
-        roads: Array.from(placeAggregates.values()).flatMap((aggregate) => aggregate.roads),
-        areas,
-      };
-    });
+    // If map node exists, return map.
+    if (this.graph.hasNode("Map")) {
+      return this.getMap();
+    }
+    return undefined;
   }
 
   public async saveGeneratedMap(map: GameMap): Promise<void> {
-    await this.runWrite(async (transaction) => {
-      await transaction.run(
-        `
-        MERGE (map:Map { id: $mapId })
-        SET map.width = $width,
-            map.height = $height,
-            map.tiles = $tiles
-        `,
-        {
-          mapId: "Map",
-          width: map.tiles.width,
-          height: map.tiles.height,
-          tiles: map.tiles.tiles,
-        },
-      );
+    await this.saveTileGrid(map.tiles);
 
-      // Save places
-      for (const place of map.places) {
-        await this.assertPlaceDoesNotExist(transaction, place.id);
-        await this.createPlace(transaction, {
-          id: place.id,
-          name: place.name,
-          description: place.description,
-          type: place.type,
-          x: place.x,
-          y: place.y,
-        });
+    // Save Places
+    for (const place of map.places) {
+      if (this.graph.hasNode(place.id)) {
+         // Check if it matches exactly or just update it?
+         // Implementation said "assertPlaceDoesNotExist".
+         // But here we are saving a generated map, potentially overwriting?
+         // "saveGeneratedMap" usually happens once.
+         // Neo4j used MERGE for Map but create for places.
+         // I will assume we can overwrite or skip if exists. 
+         // But assertPlaceDoesNotExist implies it shouldn't exist.
+         // I'll throw if exists to match behavior.
+         throw new Error(`Place with id "${place.id}" already exists.`);
       }
+      this.createPlaceNode(place);
+    }
 
-      // Save roads
-      for (const road of map.roads) {
-        await this.assertRoadEndpointsExist(transaction, road);
-        await this.assertRoadDoesNotExist(transaction, road.id);
-        await this.createRoad(transaction, road);
-      }
+    // Save Roads
+    for (const road of map.roads) {
+       // Check endpoints
+       if (!this.graph.hasNode(road.from) || !this.graph.hasNode(road.to)) {
+          throw new Error(`Road "${road.id}" references missing places.`);
+       }
+       // Check existence
+       // Roads edges are identified by some ID? Graphology edges have IDs.
+       // We can use road.id as edge key.
+       if (this.graph.hasEdge(road.id)) {
+          throw new Error(`Road with id "${road.id}" already exists.`);
+       }
+       
+       this.graph.addEdgeWithKey(road.id, road.from, road.to, {
+         edgeType: "ROAD",
+         id: road.id,
+         description: road.description
+       });
+    }
 
-      // Save areas
-      for (const area of map.areas) {
-        await this.createArea(transaction, area);
-      }
+    // Save Areas
+    for (const area of map.areas) {
+       const areaId = area.area; // Using name as ID? In Neo4j repo: `areaId: area.area`.
+       if (!this.graph.hasNode(areaId)) {
+         this.graph.addNode(areaId, {
+           nodeType: "Area",
+           id: areaId,
+           name: area.area,
+           description: area.description,
+           tileType: area.tileType,
+           x: area.x,
+           y: area.y,
+           width: area.width,
+           height: area.height,
+           color: area.color,
+           tiles: area.tiles.map(t => [t.x, t.y]),
+         });
+       }
+    }
 
-      // Create LOCATED_AT relationships from places to areas
-      for (const place of map.places) {
-        const placeArea = map.areas.find((area) => {
+    // LOCATED_AT
+    for (const place of map.places) {
+       const placeArea = map.areas.find((area) => {
           return area.tiles.some((tile) => tile.x === place.x && tile.y === place.y);
-        });
-
-        if (placeArea !== undefined) {
-          await this.createLocatedAtRelationship(transaction, place.id, placeArea.area);
-        }
-      }
-    });
+       });
+       if (placeArea) {
+          const areaId = placeArea.area;
+          // Check if edge exists? Neo4j uses MERGE.
+          // We can create a unique key for the edge or just add it.
+          // Let's generate a key.
+          const edgeKey = `LOCATED_AT_${place.id}_${areaId}`;
+          if (!this.graph.hasEdge(edgeKey)) {
+             this.graph.addEdgeWithKey(edgeKey, place.id, areaId, { edgeType: "LOCATED_AT" });
+          }
+       }
+    }
+    
+    await this.store.save();
   }
 
   public async addPlace(placeDTO: CreatePlaceDTO): Promise<Place> {
     const place = createPlace(placeDTO);
-
-    await this.runWrite(async (transaction) => {
-      await this.assertPlaceDoesNotExist(transaction, place.id);
-      await this.createPlace(transaction, {
-        id: place.id,
-        name: place.name,
-        description: place.description,
-        type: place.type,
-        x: place.x,
-        y: place.y,
-      });
-    });
-
+    if (this.graph.hasNode(place.id)) {
+      throw new Error(`Place with id "${place.id}" already exists.`);
+    }
+    
+    this.createPlaceNode(place);
+    await this.store.save();
+    
     return place;
   }
 
   public async addRoad(roadDTO: CreateRoadDTO): Promise<Road> {
     const road = createRoad(roadDTO);
+    
+    if (road.from === road.to) throw new Error(`Road "${road.id}" must connect two distinct places.`);
+    if (!this.graph.hasNode(road.from) || !this.graph.hasNode(road.to)) throw new Error(`Road "${road.id}" references missing places.`);
+    if (this.graph.hasEdge(road.id)) throw new Error(`Road with id "${road.id}" already exists.`);
 
-    await this.runWrite(async (transaction) => {
-      await this.assertRoadEndpointsExist(transaction, road);
-      await this.assertRoadDoesNotExist(transaction, road.id);
-      await this.createRoad(transaction, road);
+    this.graph.addEdgeWithKey(road.id, road.from, road.to, {
+      edgeType: "ROAD",
+      id: road.id,
+      description: road.description
     });
-
+    
+    await this.store.save();
+    
     return road;
   }
 
-  private async createPlace(transaction: ManagedTransaction, place: PlaceWithId): Promise<void> {
-    await transaction.run(
-      `
-      CREATE (place:Place {
-        id: $id,
-        name: $name,
-        description: $description,
-        type: $type,
-        x: $x,
-        y: $y
-      })
-      `,
-      {
-        id: place.id,
-        name: place.name,
-        description: place.description,
-        type: place.type,
-        x: place.x,
-        y: place.y,
-      },
-    );
+  // Helper to create place node
+  private createPlaceNode(place: Place) {
+    this.graph.addNode(place.id, {
+      nodeType: "Place",
+      id: place.id,
+      name: place.name,
+      description: place.description,
+      type: place.type,
+      x: place.x,
+      y: place.y,
+    });
   }
 
-  private async createRoad(transaction: ManagedTransaction, road: Road): Promise<void> {
-    await transaction.run(
-      `
-      MATCH (from:Place { id: $fromId })
-      MATCH (to:Place { id: $toId })
-      MERGE (from)-[relation:ROAD { id: $roadId }]->(to)
-      SET relation.description = $description
-      `,
-      {
-        fromId: road.from,
-        toId: road.to,
-        roadId: road.id,
-        description: road.description,
-      },
-    );
-  }
-
-  private async createArea(transaction: ManagedTransaction, area: MapArea): Promise<void> {
-    await transaction.run(
-      `
-      MERGE (area:Area { id: $areaId })
-      SET area.name = $name,
-          area.description = $description,
-          area.tileType = $tileType,
-          area.x = $x,
-          area.y = $y,
-          area.width = $width,
-          area.height = $height,
-          area.color = $color,
-          area.tiles = $tiles
-      `,
-      {
-        areaId: area.area,
-        name: area.area,
-        description: area.description,
-        tileType: area.tileType,
-        x: area.x,
-        y: area.y,
-        width: area.width,
-        height: area.height,
-        color: area.color,
-        tiles: area.tiles.map((tile) => [tile.x, tile.y]),
-      },
-    );
-  }
-
-  private async createLocatedAtRelationship(
-    transaction: ManagedTransaction,
-    placeId: PlaceId,
-    areaId: string
-  ): Promise<void> {
-    await transaction.run(
-      `
-      MATCH (place:Place { id: $placeId })
-      MATCH (area:Area { id: $areaId })
-      MERGE (place)-[:LOCATED_AT]->(area)
-      `,
-      {
-        placeId,
-        areaId,
-      },
-    );
-  }
-
-  private async assertPlaceDoesNotExist(
-    transaction: ManagedTransaction,
-    placeId: PlaceId,
-  ): Promise<void> {
-    const result = await transaction.run(
-      `
-      OPTIONAL MATCH (existing:Place { id: $placeId })
-      RETURN existing IS NOT NULL AS exists
-      `,
-      { placeId },
-    );
-
-    const exists = (result.records[0]?.get("exists") as boolean | undefined) ?? false;
-
-    if (exists) {
-      throw new Error(`Place with id "${placeId}" already exists.`);
-    }
-  }
-
-  private async assertRoadDoesNotExist(
-    transaction: ManagedTransaction,
-    roadId: RoadId,
-  ): Promise<void> {
-    const result = await transaction.run(
-      `
-      OPTIONAL MATCH ()-[existing:ROAD { id: $roadId }]-()
-      RETURN existing IS NOT NULL AS exists
-      `,
-      { roadId },
-    );
-
-    const exists = (result.records[0]?.get("exists") as boolean | undefined) ?? false;
-
-    if (exists) {
-      throw new Error(`Road with id "${roadId}" already exists.`);
-    }
-  }
-
-  private async assertRoadEndpointsExist(
-    transaction: ManagedTransaction,
-    road: Road,
-  ): Promise<void> {
-    if (road.from === road.to) {
-      throw new Error(`Road "${road.id}" must connect two distinct places.`);
-    }
-
-    const placeIds = Array.from(new Set<PlaceId>([road.from, road.to]));
-    const result = await transaction.run(
-      `
-      MATCH (place:Place)
-      WHERE place.id IN $placeIds
-      RETURN collect(place.id) AS ids
-      `,
-      { placeIds },
-    );
-
-    const existingIds = (result.records[0]?.get("ids") as ReadonlyArray<PlaceId> | undefined) ?? [];
-    const missing = placeIds.filter((id) => !existingIds.includes(id));
-
-    if (missing.length > 0) {
-      throw new Error(`Road "${road.id}" references missing places: [${missing.join(", ")}].`);
-    }
-  }
-
-  private async loadPlaces(transaction: ManagedTransaction): Promise<Map<PlaceId, PlaceAggregate>> {
-    const result = await transaction.run<{ place: Node }>(
-      `
-      MATCH (place:Place)
-      RETURN place
-      `,
-    );
-
-    const aggregates = new Map<PlaceId, PlaceAggregate>();
-
-    for (const record of result.records) {
-      const placeNode = record.get("place");
-      const properties = placeNode.properties as PlaceNodeProperties;
-
-      aggregates.set(properties.id, {
-        base: {
-          id: properties.id,
-          name: properties.name,
-          description: properties.description,
-          type: properties.type,
-          x: properties.x,
-          y: properties.y,
-        },
-        roads: [],
-        items: [],
-      });
-    }
-
-    return aggregates;
-  }
-
-  private async attachRoads(
-    transaction: ManagedTransaction,
-    aggregates: Map<PlaceId, PlaceAggregate>,
-  ): Promise<void> {
-    const result = await transaction.run<{
-      fromId: PlaceId;
-      toId: PlaceId;
-      road: Relationship;
-    }>(
-      `
-      MATCH (from:Place)-[road:ROAD]->(to:Place)
-      RETURN from.id AS fromId, to.id AS toId, road
-      `,
-    );
-
-    for (const record of result.records) {
-      const fromId = record.get("fromId");
-      const toId = record.get("toId");
-      const roadRelationship = record.get("road");
-      const properties = roadRelationship.properties as RoadRelationshipProperties;
-      const aggregate = aggregates.get(fromId);
-
-      if (aggregate === undefined) {
-        continue;
-      }
-
-      const road: Road = {
-        id: properties.id,
-        description: properties.description,
-        from: fromId,
-        to: toId,
-      };
-
-      if (!aggregate.roads.some((existing) => existing.id === road.id)) {
-        aggregate.roads.push(road);
-      }
-    }
-  }
-
-  private async attachPlaceItems(
-    transaction: ManagedTransaction,
-    aggregates: Map<PlaceId, PlaceAggregate>,
-  ): Promise<void> {
-    const result = await transaction.run<{
-      placeId: PlaceId;
-      item: Node;
-    }>(
-      `
-      MATCH (place:Place)-[:HAS_ITEM]->(item:Item)
-      RETURN place.id AS placeId, item
-      `,
-    );
-
-    for (const record of result.records) {
-      const placeId = record.get("placeId");
-      const aggregate = aggregates.get(placeId);
-
-      if (aggregate === undefined) {
-        continue;
-      }
-
-      const itemNode = record.get("item");
-      const item = this.mapItemNode(itemNode);
-
-      if (!aggregate.items.some((existing) => existing.id === item.id)) {
-        aggregate.items.push(item);
-      }
-    }
-  }
-
-  private async loadCharacters(
-    transaction: ManagedTransaction,
-  ): Promise<Map<PlaceId, CharacterAggregate[]>> {
-    const result = await transaction.run<{
-      character: Node;
-      placeId: PlaceId;
-      inventoryItems: ReadonlyArray<Node | null>;
-    }>(
-      `
-      MATCH (character:Character)-[:AT]->(place:Place)
-      OPTIONAL MATCH (character)-[:OWNS]->(inventoryItem:Item)
-      WITH character, place, collect(inventoryItem) AS inventoryItems
-      RETURN character, place.id AS placeId, inventoryItems
-      `,
-    );
-
-    const charactersByPlace = new Map<PlaceId, CharacterAggregate[]>();
-
-    for (const record of result.records) {
-      const placeId = record.get("placeId");
-      const characterNode = record.get("character");
-      const characterProperties = characterNode.properties as {
-        readonly id: CharacterId;
-        readonly name: string;
-        readonly description: string;
-        readonly class: Character["class"];
-        readonly attributes: Character["attributes"];
-        readonly hp: number;
-        readonly experience: number;
-        readonly gold: number;
-        readonly level: number;
-        readonly spells?: Character["spells"];
-      };
-      const inventoryNodes = record.get("inventoryItems");
-
-      const inventory = (inventoryNodes ?? [])
-        .filter((node): node is Node => node !== null)
-        .map((node) => this.mapItemNode(node));
-
-      const spells = (characterProperties.spells ?? []).map((spell) => ({
-        id: spell.id,
-        name: spell.name,
-        level: spell.level,
-        effects: spell.effects,
-      }));
-
-      const characterAggregate: CharacterAggregate = {
-        id: characterProperties.id,
-        name: characterProperties.name,
-        description: characterProperties.description,
-        class: characterProperties.class,
-        attributes: { ...characterProperties.attributes },
-        hp: characterProperties.hp,
-        experience: characterProperties.experience,
-        gold: characterProperties.gold,
-        level: characterProperties.level,
-        inventory,
-        spells,
-      };
-
-      const list = charactersByPlace.get(placeId);
-
-      if (list === undefined) {
-        charactersByPlace.set(placeId, [characterAggregate]);
-      } else {
-        list.push(characterAggregate);
-      }
-    }
-
-    return charactersByPlace;
-  }
-
-  private mapItemNode(node: Node): InventoryItem {
-    const properties = node.properties as ItemNodeProperties;
-
-    return {
-      id: properties.id,
-      name: properties.name,
-      type: properties.type,
-      effects:
-        properties.effects === undefined ? undefined : { ...properties.effects },
-    };
-  }
-
-  private parseTileRows(value: unknown, width: number, height: number): TileType[][] {
-    if (!Array.isArray(value)) {
-      return this.createDefaultTiles(width, height);
-    }
-
-    const rows = value.map((row) => this.parseTileRow(row, width));
-
-    if (rows.length >= height) {
-      return rows.slice(0, height);
-    }
-
-    const filler = this.createDefaultTiles(width, height - rows.length);
-    return rows.concat(filler);
-  }
-
-  private parseTileRow(value: unknown, width: number): TileType[] {
-    if (!Array.isArray(value)) {
-      return this.createDefaultRow(width);
-    }
-
-    const row = value.map((entry) => this.toTileType(entry));
-
-    if (row.length >= width) {
-      return row.slice(0, width);
-    }
-
-    return row.concat(this.createDefaultRow(width - row.length));
-  }
-
-  private toTileType(candidate: unknown): TileType {
-    return candidate === "water" ? "water" : "ground";
-  }
-
+  // Helper for default tiles
   private createDefaultTiles(width: number, height: number): TileType[][] {
-    return Array.from({ length: height }, () => this.createDefaultRow(width));
+    return Array.from({ length: height }, () => Array.from({ length: width }, () => "ground" as TileType));
   }
 
-  private createDefaultRow(width: number): TileType[] {
-    return Array.from({ length: width }, () => "ground" as TileType);
-  }
-
-  private async loadAreas(transaction: ManagedTransaction): Promise<MapArea[]> {
-    const result = await transaction.run<{ area: Node }>(
-      `
-      MATCH (area:Area)
-      RETURN area
-      `,
-    );
-
-    const areas: MapArea[] = [];
-
-    for (const record of result.records) {
-      const areaNode = record.get("area");
-      const properties = areaNode.properties as {
-        readonly id: string;
-        readonly name: string;
-        readonly description: string;
-        readonly tileType: AreaTileType;
-        readonly x: number;
-        readonly y: number;
-        readonly width: number;
-        readonly height: number;
-        readonly color: string;
-        readonly tiles: ReadonlyArray<[number, number]>;
-      };
-
-      const tiles = (properties.tiles ?? []).map(([x, y]) => ({ x, y }));
-
-      areas.push({
-        area: properties.name,
-        description: properties.description,
-        tileType: properties.tileType,
-        x: properties.x,
-        y: properties.y,
-        width: properties.width,
-        height: properties.height,
-        tiles,
-        color: properties.color,
-      });
-    }
-
-    return areas;
+  // Helper to run writes/reads is no longer needed as we interact with store directly.
+  // We can add methods to access the store directly if needed.
+  public async runWrite<Result>(work: (graph: Graph) => Promise<Result>): Promise<Result> {
+     const result = await work(this.graph);
+     await this.store.save();
+     return result;
   }
 }
-

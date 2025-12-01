@@ -48,68 +48,25 @@ export class MapCreator {
   private readonly map: GameMap;
 
   /**
-   * Generate descriptions for all places in the map
-   */
-  public async generatePlaceDescriptions(): Promise<void> {
-    console.log("\n=== Starting Place Description Generation ===");
-    
-    try {
-      // Import the workflow dynamically
-      const { placeDescriptionWorkflow } = await import("../mastra/workflows/place-description-workflow");
-      
-      const run = await placeDescriptionWorkflow.createRunAsync();
-      const result = await run.start({
-        inputData: {
-          map: this.map,
-        },
-      });
-      
-      if (result.status === "success") {
-        const output = result.result as {
-          updatedPlaces: Array<{
-            id: string;
-            name: string;
-            description: string;
-            imagePath?: string;
-          }>;
-        };
-        
-        console.log(`\n✓ Generated descriptions for ${output.updatedPlaces.length} places`);
-        
-        // Update the map with new names and descriptions
-        for (const updated of output.updatedPlaces) {
-          const place = this.map.places.find((p) => p.id === updated.id);
-          if (place) {
-            (place as { name: string }).name = updated.name;
-            (place as { description: string }).description = updated.description;
-          }
-        }
-      } else {
-        console.error("Place description workflow failed:", result.status);
-      }
-    } catch (error) {
-      console.error("Error generating place descriptions:", error);
-    }
-  }
-
-  /**
    * Recursively traverse the graph and print all routes
    */
   public traverseGraphRecursively(): void {
     console.log("\n=== Graph Traversal ===");
     const visited = new Set<PlaceId>();
     const path: string[] = [];
-    
+
     // Start from the outpost (first place)
     const startPlace = this.map.places[0];
     if (startPlace) {
       this.traverseFromPlace(startPlace.id, visited, path, 0);
     }
-    
+
     console.log("\n=== Traversal Complete ===");
-    console.log(`Total places visited: ${visited.size}/${this.map.places.length}`);
+    console.log(
+      `Total places visited: ${visited.size}/${this.map.places.length}`
+    );
   }
-  
+
   /**
    * Recursive DFS traversal from a given place
    */
@@ -123,40 +80,41 @@ export class MapCreator {
     if (visited.has(placeId)) {
       return;
     }
-    
+
     visited.add(placeId);
-    
+
     const place = this.map.places.find((p) => p.id === placeId);
     if (!place) {
       return;
     }
-    
+
     // Format place info
     const indent = "  ".repeat(depth);
-    const typeLabel = place.type === "somewhere" 
-      ? "Waypoint" 
-      : place.type.charAt(0).toUpperCase() + place.type.slice(1);
+    const typeLabel =
+      place.type === "somewhere"
+        ? "Waypoint"
+        : place.type.charAt(0).toUpperCase() + place.type.slice(1);
     const placeInfo = `[${place.x},${place.y}]: ${typeLabel} ${place.name}`;
-    
+
     console.log(`${indent}${placeInfo}`);
     path.push(placeInfo);
-    
+
     // Get all roads connected to this place
     const connectedRoads = this.map.roads.filter(
       (road) => road.from === placeId || road.to === placeId
     );
-    
+
     // Traverse to connected places
     for (const road of connectedRoads) {
       const nextPlaceId = road.from === placeId ? road.to : road.from;
       const nextPlace = this.map.places.find((p) => p.id === nextPlaceId);
-      
+
       if (nextPlace && !visited.has(nextPlaceId)) {
         console.log(`${indent}  -> via road ${road.id}`);
         this.traverseFromPlace(nextPlaceId, visited, path, depth + 1);
       }
     }
-    
+
     path.pop();
   }
 
@@ -296,10 +254,10 @@ export class MapCreator {
     };
 
     MapCreator.createWaypointsAndRoads(waypointContext);
-    
+
     // Detect road intersections and create waypoints at crossings
     MapCreator.detectAndFixIntersections(waypointContext);
-    
+
     // Ensure no road segment is too long by adding waypoints
     MapCreator.ensureMaximumRoadSegmentLength(waypointContext, 2);
 
@@ -321,16 +279,19 @@ export class MapCreator {
    * Creates a new MapCreator instance with AI-enhanced tile generation
    */
   public static async create(config: MapGenerationConfig): Promise<MapCreator> {
-    console.log("DEBUG - Map generation config:", JSON.stringify(config, null, 2));
-    
+    console.log(
+      "DEBUG - Map generation config:",
+      JSON.stringify(config, null, 2)
+    );
+
     const tiles = await MapCreator.createTilesWithAgent(config);
-    
+
     // Print tiles as symbols for debug
     const tilesAsSymbols = tiles
       .map((row) => row.map((tile) => (tile === "water" ? "W" : "G")).join(""))
       .join("\n");
     console.log("DEBUG - Generated tiles:\n" + tilesAsSymbols);
-    
+
     // Generate areas from the tiles before creating the map
     // We need to create a temporary tile grid snapshot for area generation
     const tempTileGrid = MapCreator.createTileGridSnapshot(config, tiles);
@@ -339,15 +300,12 @@ export class MapCreator {
       tiles,
       tempTileGrid
     );
-    
+
     const creator = new MapCreator(config, tiles, areas);
-    
+
     // Traverse the graph recursively to check all routes
     creator.traverseGraphRecursively();
-    
-    // Generate descriptions for places
-    await creator.generatePlaceDescriptions();
-    
+
     return creator;
   }
 
@@ -376,7 +334,7 @@ export class MapCreator {
     try {
       // Use the basic workflow (validated workflow has issues with Mastra's chaining)
       const workflow = mastra.getWorkflow("mapTileImprovementWorkflow");
-      
+
       if (workflow === undefined) {
         throw new Error("No map tile generation workflow found");
       }
@@ -413,13 +371,18 @@ export class MapCreator {
         { length: config.height },
         (_, rowIndex) => {
           const sourceRow =
-            Array.isArray(generatedTiles[rowIndex]) && generatedTiles[rowIndex] !== undefined
+            Array.isArray(generatedTiles[rowIndex]) &&
+            generatedTiles[rowIndex] !== undefined
               ? (generatedTiles[rowIndex] as ReadonlyArray<unknown>)
               : [];
 
           const row: TileType[] = [];
 
-          for (let columnIndex = 0; columnIndex < config.width; columnIndex += 1) {
+          for (
+            let columnIndex = 0;
+            columnIndex < config.width;
+            columnIndex += 1
+          ) {
             const candidate = sourceRow[columnIndex];
 
             if (candidate === "ground" || candidate === "water") {
@@ -866,7 +829,6 @@ export class MapCreator {
     };
   }
 
-
   /**
    * Generates named areas from tiles using the area naming workflow
    */
@@ -882,17 +844,21 @@ export class MapCreator {
       const workflow = mastra.getWorkflow("mapAreaNamingWorkflow");
 
       if (workflow === undefined) {
-        console.warn("Area naming workflow not found, skipping area generation");
+        console.warn(
+          "Area naming workflow not found, skipping area generation"
+        );
         return [];
       }
 
       console.log("Executing area naming workflow...");
-      
+
       // Execute the workflow
       const run = await workflow.createRunAsync();
       const result = await run.start({
         inputData: {
-          tiles: tiles.map((row) => row.map((tile) => tile === "water" ? "water" : "ground")),
+          tiles: tiles.map((row) =>
+            row.map((tile) => (tile === "water" ? "water" : "ground"))
+          ),
           mapWidth: config.width,
           mapHeight: config.height,
         },
@@ -914,7 +880,7 @@ export class MapCreator {
       }
 
       console.log("Workflow result:", JSON.stringify(result.result, null, 2));
-      
+
       const areas = result.result?.areas;
 
       if (areas === undefined) {
@@ -948,7 +914,9 @@ export class MapCreator {
         color: area.color,
       }));
 
-      console.log(`Generated ${validatedAreas.length} named areas from map tiles`);
+      console.log(
+        `Generated ${validatedAreas.length} named areas from map tiles`
+      );
       return validatedAreas;
     } catch (error) {
       console.error(
@@ -960,7 +928,6 @@ export class MapCreator {
       return [];
     }
   }
-
 
   private static manhattanDistance(a: Coordinate, b: Coordinate): number {
     return Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
@@ -982,7 +949,7 @@ export class MapCreator {
 
     // Track which connections we've already created
     const createdConnections = new Set<string>();
-    
+
     // Track waypoints by coordinate for reuse
     const waypointsByCoordinate = new Map<string, Place>();
 
@@ -1007,7 +974,7 @@ export class MapCreator {
         // Skip if connection already exists
         const connectionKey1 = `${fromPlace.id}:${toPlace.id}`;
         const connectionKey2 = `${toPlace.id}:${fromPlace.id}`;
-        
+
         if (
           createdConnections.has(connectionKey1) ||
           createdConnections.has(connectionKey2)
@@ -1125,13 +1092,16 @@ export class MapCreator {
       } else {
         // Create new waypoint
         const key = context.coordinateKey(coord);
-        
+
         // Skip if coordinate is occupied by a major place
         if (context.occupied.has(key)) {
           const existingPlace = context.places.find(
             (p) => p.x === coord.x && p.y === coord.y
           );
-          if (existingPlace !== undefined && existingPlace.type !== "somewhere") {
+          if (
+            existingPlace !== undefined &&
+            existingPlace.type !== "somewhere"
+          ) {
             continue;
           }
         }
@@ -1167,7 +1137,10 @@ export class MapCreator {
       }
 
       // Create road from previous place to this waypoint (avoid self-loops)
-      if (waypointPlace !== undefined && previousPlace.id !== waypointPlace.id) {
+      if (
+        waypointPlace !== undefined &&
+        previousPlace.id !== waypointPlace.id
+      ) {
         const road: Road = {
           id: context.nextRoadId(),
           from: previousPlace.id,
@@ -1211,7 +1184,7 @@ export class MapCreator {
         const searchCoord = { x: coord.x + dx, y: coord.y + dy };
         const key = coordinateKey(searchCoord);
         const waypoint = waypointsByCoordinate.get(key);
-        
+
         if (waypoint !== undefined) {
           return waypoint;
         }
@@ -1229,15 +1202,15 @@ export class MapCreator {
   ): void {
     // Build road segments (each road is a line segment between two places)
     const roadSegments: RoadSegment[] = [];
-    
+
     for (const road of context.roads) {
       const fromPlace = context.placesById.get(road.from);
       const toPlace = context.placesById.get(road.to);
-      
+
       if (fromPlace === undefined || toPlace === undefined) {
         continue;
       }
-      
+
       roadSegments.push({
         road,
         from: { x: fromPlace.x, y: fromPlace.y },
@@ -1286,7 +1259,7 @@ export class MapCreator {
 
         if (intersection !== undefined) {
           const key = context.coordinateKey(intersection);
-          
+
           if (!processedIntersections.has(key)) {
             intersectionsToCreate.push({
               coord: intersection,
@@ -1301,10 +1274,10 @@ export class MapCreator {
 
     // Create intersection waypoints and split roads
     const roadsToSplit = new Map<Road, Place[]>();
-    
+
     for (const intersection of intersectionsToCreate) {
       const key = context.coordinateKey(intersection.coord);
-      
+
       // Check if there's already a place at this intersection
       const existingPlace = context.places.find(
         (p) => p.x === intersection.coord.x && p.y === intersection.coord.y
@@ -1331,7 +1304,10 @@ export class MapCreator {
 
         context.addPlace(intersectionPlace);
         context.placesById.set(intersectionPlace.id, intersectionPlace);
-        context.coordinatesByPlace.set(intersectionPlace.id, intersection.coord);
+        context.coordinatesByPlace.set(
+          intersectionPlace.id,
+          intersection.coord
+        );
       }
 
       // Track which roads need to be split at which intersections
@@ -1341,7 +1317,7 @@ export class MapCreator {
       if (!roadsToSplit.has(intersection.road2)) {
         roadsToSplit.set(intersection.road2, []);
       }
-      
+
       roadsToSplit.get(intersection.road1)?.push(intersectionPlace);
       roadsToSplit.get(intersection.road2)?.push(intersectionPlace);
     }
@@ -1386,13 +1362,13 @@ export class MapCreator {
       const y4 = p4.y;
 
       const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
-      
+
       if (denom === 0) {
         return undefined; // Parallel or coincident
       }
 
       const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / denom;
-      
+
       const x = Math.round(x1 + t * (x2 - x1));
       const y = Math.round(y1 + t * (y2 - y1));
 
@@ -1406,7 +1382,11 @@ export class MapCreator {
    * Calculate direction/orientation of ordered triplet (p, q, r)
    * Returns positive if counter-clockwise, negative if clockwise, 0 if collinear
    */
-  private static direction(p: Coordinate, q: Coordinate, r: Coordinate): number {
+  private static direction(
+    p: Coordinate,
+    q: Coordinate,
+    r: Coordinate
+  ): number {
     return (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
   }
 
@@ -1560,7 +1540,10 @@ export class MapCreator {
 
     const fromCoord = { x: fromPlace.x, y: fromPlace.y };
     const toCoord = { x: toPlace.x, y: toPlace.y };
-    const intersectionCoord = { x: intersectionPlace.x, y: intersectionPlace.y };
+    const intersectionCoord = {
+      x: intersectionPlace.x,
+      y: intersectionPlace.y,
+    };
 
     // Check if intersection is actually between the road endpoints
     const distFromToIntersection = MapCreator.manhattanDistance(
@@ -1607,5 +1590,3 @@ export class MapCreator {
     }
   }
 }
-
-

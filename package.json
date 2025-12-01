@@ -8,7 +8,9 @@
     "dev": "mastra dev",
     "build": "mastra build",
     "start": "mastra start",
-    "generate_image": "bun /src/scripts/generate_image.ts"
+    "generate_image": "bun /src/scripts/generate_image.ts",
+    "generate-place": "bun src/scripts/generate-place.ts",
+    "generate-place:forward": "bun src/scripts/generate-place.ts forward"
   },
   "keywords": [],
   "author": "",
@@ -25,7 +27,6 @@
     "@mastra/loggers": "^0.10.19",
     "@mastra/memory": "^0.15.11",
     "graphology": "^0.26.0",
-    "neo4j-driver": "^6.0.1",
     "sharp": "^0.34.5",
     "zod": "^4.1.12"
   },

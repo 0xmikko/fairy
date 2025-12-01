@@ -1,5 +1,6 @@
 import type { GameMap } from "@core/map";
 import type { PlaceId } from "@core/place";
+import { monsters } from "@core/monster";
 import { createStep, createWorkflow } from "@mastra/core/workflows";
 import fs from "fs/promises";
 import path from "path";
@@ -8,22 +9,6 @@ import { gameDesignerAgent } from "../agents/game-designer-agent";
 import { diffusersTool } from "../tools/diffusers-tool";
 
 const MAX_MAJOR_PLACES_DEBUG = 3;
-
-const placeDescriptionSchema = z.object({
-  name: z
-    .string()
-    .describe(
-      "The name of the place (e.g., 'The Whispering Oak Tavern' or 'Somewhere near the Ancient Ruins')"
-    ),
-  description: z
-    .string()
-    .describe("A vivid D&D-style description of the place (2-3 sentences)"),
-  character: z
-    .string()
-    .describe(
-      "A character present at this location with an action they are performing (e.g., 'A weathered merchant examining ancient maps' or 'A hooded ranger sharpening their blade')"
-    ),
-});
 
 const inputSchema = z.object({
   map: z.any().describe("The game map with places, roads, and areas"),
@@ -36,6 +21,14 @@ const outputSchema = z.object({
       name: z.string(),
       description: z.string(),
       character: z.string(),
+      monster: z
+        .object({
+          name: z.string(),
+          description: z.string(),
+          interactionStory: z.string(),
+          visualDescription: z.string(),
+        })
+        .optional(),
       imagePath: z.string().optional(),
     })
   ),
@@ -43,11 +36,17 @@ const outputSchema = z.object({
 
 /**
  * Generate an image for a place using the diffusers tool
+ * Includes the monster in the scene to create a cohesive story
  */
 async function generatePlaceImage(
   placeName: string,
   description: string,
-  placeId: PlaceId
+  placeId: PlaceId,
+  monster?: {
+    name: string;
+    visualDescription: string;
+    interactionStory: string;
+  }
 ): Promise<string> {
   const imagesDir = path.join(process.cwd(), "images");
 
@@ -55,10 +54,21 @@ async function generatePlaceImage(
   await fs.mkdir(imagesDir, { recursive: true });
 
   try {
-    // Create a concise prompt for image generation
+    // Create a comprehensive image prompt that includes both place and monster
     // Take first sentence of description for brevity
     const firstSentence = description.split(".")[0];
-    const imagePrompt = `${placeName}, ${firstSentence}`;
+
+    let imagePrompt: string;
+
+    // Add monster to the scene if present - make it the focal point of the story
+    if (monster) {
+      // Create a story-driven image prompt that prominently features the monster
+      // The monster should be clearly visible and integrated into the scene
+      imagePrompt = `${placeName}, ${firstSentence}. Prominently featured in the scene: ${monster.name}, ${monster.visualDescription}. The monster is the main focus of this encounter, creating tension and narrative. Dark fantasy atmosphere, detailed composition, dramatic lighting, RPG game art style, cinematic framing`;
+    } else {
+      // Fallback if no monster - still atmospheric
+      imagePrompt = `${placeName}, ${firstSentence}. Dark fantasy atmosphere, detailed, atmospheric lighting, RPG game art style`;
+    }
 
     console.log(`  🎨 Generating image with prompt: "${imagePrompt}"`);
 
@@ -116,6 +126,12 @@ const generatePlaceDescriptions = createStep({
       name: string;
       description: string;
       character: string;
+      monster?: {
+        name: string;
+        description: string;
+        interactionStory: string;
+        visualDescription: string;
+      };
       imagePath?: string;
     }> = [];
 
@@ -186,6 +202,10 @@ const generatePlaceDescriptions = createStep({
           ? `\n\nIMPORTANT: These names are already used - DO NOT reuse them:\n- ${Array.from(usedNames).join("\n- ")}`
           : "";
 
+      // Select a random monster from available monsters
+      const randomMonster =
+        monsters[Math.floor(Math.random() * monsters.length)];
+
       // Generate appropriate prompt based on place type
       let prompt = "";
       if (place.type === "somewhere") {
@@ -218,17 +238,58 @@ Write like a dungeon master narrating to players. Be creative and immersive!`;
       prompt +=
         ". Add dark and mysterious atmosphere, somewhere with horrors. Like in Tolkien's Middle-earth.";
 
+      // Add monster generation prompt
+      const monsterPrompt = `
+      
+<monster_encounter>
+A ${randomMonster.name} (${randomMonster.description}) is present at this location. This monster encounter must maximize player engagement and time spent.
+
+Generate a compelling monster encounter with:
+
+1. **Monster Name**: Use "${randomMonster.name}" or create a unique variant/individual name that fits the location
+2. **Monster Description**: A vivid 2-3 sentence description of how this monster appears in this specific location. Include physical details, behavior, and atmosphere.
+3. **Interaction Story**: A detailed, engaging story (3-5 sentences) describing HOW the monster wants to interact with players. This is CRITICAL for engagement.
+
+The interaction story should follow these engagement principles:
+- Create CHOICES: The monster should offer players meaningful decisions (negotiate, fight, solve puzzle, trade, play games, etc.)
+- Build SUSPENSE: Don't immediately attack - create intrigue, mystery, or social interaction first
+- Offer REWARDS: Hint at potential rewards (treasure, information, safe passage, power) for successful interaction
+- Create CONSEQUENCES: Show what happens based on player choices (both positive and negative outcomes)
+- Add DEPTH: Give the monster personality, motivation, or a unique hook (guarding something, playing a game, asking for help, testing players, etc.)
+
+Examples of engaging interaction patterns from successful RPG encounters:
+- A wizard appears and offers a deal: "Drink from this bottle and I'll make you rich" (with a bottle labeled "POISON" floating in air)
+- A dragon sleeps near a treasure chest - players must decide: wake it for combat, sneak past, or try to negotiate
+- Four creatures approach asking "Are you Gloks?" and demand money - players can pay, refuse, or fight
+- A creature offers to play dice: "If I win, I'll swallow you. If you win, I'll show you the treasure door"
+- A monster guards a secret door behind darkness - players must discover it through exploration
+- A creature asks a riddle for 300 coins - wrong answer loses money, correct answer gains treasure
+
+4. **Visual Description**: A detailed description (2-3 sentences) for image generation. This is CRITICAL - the monster MUST be clearly visible and prominent in the generated image. Describe:
+   - The monster's physical appearance, size, and distinctive features
+   - The monster's pose and position in the scene (foreground, center, guarding something, etc.)
+   - How the monster relates to the location (guarding treasure, blocking path, observing from shadows, etc.)
+   - The mood and atmosphere created by the monster's presence
+   - Any visual elements that hint at the interaction story (gestures, objects, expressions)
+   
+   IMPORTANT: Write the visual description so the monster is the FOCAL POINT of the image. Use phrases like "prominently featured", "clearly visible", "in the foreground", "dominating the scene" to ensure the monster appears in the generated picture. The image should tell a story - showing both the place AND the monster together.
+
+Remember: The goal is TIME SPENT. Create an encounter that makes players want to explore all options, think about consequences, and engage deeply with the monster rather than immediately fighting. The image must show the monster clearly so players can see what they're encountering.
+</monster_encounter>`;
+
       console.log(
         `\n${"  ".repeat(depth)}Processing: [${place.x},${place.y}] ${place.type} (${place.name})`
       );
-      console.log("DEBUG - Prompt:", prompt);
+      console.log("DEBUG - Prompt:", prompt + monsterPrompt);
 
       try {
         const response = await agent.generate(
           [
             {
               role: "user",
-              content: [{ type: "text" as const, text: prompt }],
+              content: [
+                { type: "text" as const, text: prompt + monsterPrompt },
+              ],
             },
           ],
           {
@@ -249,16 +310,49 @@ Write like a dungeon master narrating to players. Be creative and immersive!`;
                     description:
                       "A character present at this location with an action they are performing",
                   },
+                  monster: {
+                    type: "object" as const,
+                    properties: {
+                      name: {
+                        type: "string" as const,
+                        description:
+                          "The name of the monster (use the provided monster name or create a variant)",
+                      },
+                      description: {
+                        type: "string" as const,
+                        description:
+                          "A vivid 2-3 sentence description of how the monster appears in this location",
+                      },
+                      interactionStory: {
+                        type: "string" as const,
+                        description:
+                          "A detailed 3-5 sentence story describing how the monster wants to interact with players, including choices, suspense, rewards, and consequences",
+                      },
+                      visualDescription: {
+                        type: "string" as const,
+                        description:
+                          "A detailed 2-3 sentence description for image generation, describing appearance, pose, environment, lighting, and mood",
+                      },
+                    },
+                    required: [
+                      "name" as const,
+                      "description" as const,
+                      "interactionStory" as const,
+                      "visualDescription" as const,
+                    ],
+                    additionalProperties: false as const,
+                  },
                 },
                 required: [
                   "name" as const,
                   "description" as const,
                   "character" as const,
+                  "monster" as const,
                 ],
                 additionalProperties: false as const,
               },
             },
-            modelSettings: { temperature: 1 },
+            modelSettings: { temperature: 1.8 },
           }
         );
 
@@ -271,6 +365,12 @@ Write like a dungeon master narrating to players. Be creative and immersive!`;
           name: string;
           description: string;
           character: string;
+          monster: {
+            name: string;
+            description: string;
+            interactionStory: string;
+            visualDescription: string;
+          };
         };
 
         // Add name to used names
@@ -279,14 +379,22 @@ Write like a dungeon master narrating to players. Be creative and immersive!`;
         console.log(`${"  ".repeat(depth)}✓ Generated: "${result.name}"`);
         console.log(`${"  ".repeat(depth)}  ${result.description}`);
         console.log(`${"  ".repeat(depth)}  👤 ${result.character}`);
+        console.log(
+          `${"  ".repeat(depth)}  👹 Monster: ${result.monster.name}`
+        );
+        console.log(`${"  ".repeat(depth)}     ${result.monster.description}`);
+        console.log(
+          `${"  ".repeat(depth)}     Interaction: ${result.monster.interactionStory.substring(0, 100)}...`
+        );
 
-        // Generate image
+        // Generate image with monster included
         let imagePath: string | undefined;
         try {
           imagePath = await generatePlaceImage(
             result.name,
             result.description,
-            place.id
+            place.id,
+            result.monster
           );
         } catch (imageError) {
           console.error(
@@ -300,6 +408,7 @@ Write like a dungeon master narrating to players. Be creative and immersive!`;
           name: result.name,
           description: result.description,
           character: result.character,
+          monster: result.monster,
           imagePath,
         });
 
@@ -324,6 +433,15 @@ Write like a dungeon master narrating to players. Be creative and immersive!`;
           name: place.name,
           description: place.description,
           character: "A shadowy figure watches from the distance",
+          monster: {
+            name: "Unknown Threat",
+            description:
+              "Something dangerous lurks in the shadows, watching and waiting.",
+            interactionStory:
+              "The creature remains hidden, observing the players. It will reveal itself when the time is right, testing their courage and wisdom before making its move.",
+            visualDescription:
+              "Dark shadows and ominous presence, barely visible threat lurking in the background, mysterious and foreboding atmosphere",
+          },
         });
       }
 
